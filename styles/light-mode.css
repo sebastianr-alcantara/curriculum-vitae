@@ -476,8 +476,8 @@ body {
 }
 
 :where(.contenedor .main #sec-journey .journey-content) .journey-legend :where(.journey-legend-group) .journey-legend-covid::before {
-    border-color: #A94E49;
-    background: rgba(170, 69, 67, 0.22);
+    border-color: #9A5A53;
+    background: rgba(150, 82, 75, 0.18);
 }
 
 :where(.contenedor .main #sec-journey .journey-content) .journey-column-headings {
@@ -485,13 +485,13 @@ body {
 }
 
 :where(.contenedor .main #sec-journey .journey-content .journey-timeline) .timeline-covid-band {
-    border-block: 1px solid #A94E49;
-    background: rgba(170, 69, 67, 0.22);
-    color: #7A2524;
+    border-block: 1px solid #9A5A53;
+    background: rgba(150, 82, 75, 0.18);
+    color: #713C36;
 }
 
 :where(.contenedor .main #sec-journey .journey-content .journey-timeline) .timeline-covid-band span {
-    background: #FFF2F1;
+    background: #F5E9E7;
 }
 
 :where(.contenedor .main #sec-journey .journey-content .journey-timeline) .timeline-axis::before {

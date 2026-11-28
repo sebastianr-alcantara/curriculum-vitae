@@ -119,19 +119,19 @@ html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-timeline 
 }
 
 html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-content .journey-timeline) .timeline-covid-band {
-    border-color: #D18B83;
-    background: rgba(150, 67, 65, 0.3);
-    color: #FBE4E0;
+    border-color: #C88F85;
+    background: rgba(151, 87, 78, 0.3);
+    color: #F7E6E2;
 }
 
 html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-timeline) .timeline-covid-band span {
-    background: #5E3435;
-    color: #FBE4E0;
+    background: #543D3D;
+    color: #F7E6E2;
 }
 
 html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-content .journey-legend) .journey-legend-covid::before {
-    border-color: #D18B83;
-    background: rgba(150, 67, 65, 0.3);
+    border-color: #C88F85;
+    background: rgba(151, 87, 78, 0.3);
 }
 
 html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-legend) .journey-legend-private::before {
