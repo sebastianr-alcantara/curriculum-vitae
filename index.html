@@ -136,37 +136,37 @@
                     <h2 class="section-heading" id="journey-title">Mi trayectoria</h2>
                     <p class="journey-intro">Desde 2017, mi formación en Ingeniería Geográfica y experiencia en GIS, drenaje pluvial, catastro y desarrollo inmobiliario. Selecciona un periodo para conocer sus detalles.</p>
                 </div>
-                <div class="journey-content">
+                <div class="journey-content" role="region" aria-label="Cronología de educación, cursos y experiencia" tabindex="0">
                     <div class="journey-legend" aria-label="Leyenda de trayectoria">
                         <div class="journey-legend-group" role="group" aria-label="Experiencia">
                             <strong>Experiencia</strong>
-                            <span class="journey-legend-private">Sector Privado</span>
-                            <span class="journey-legend-public">Sector Público</span>
+                            <div class="journey-legend-items">
+                                <span class="journey-legend-private">Sector Privado</span>
+                                <span class="journey-legend-public">Sector Público</span>
+                            </div>
                         </div>
                         <div class="journey-legend-group" role="group" aria-label="Formación y logros">
                             <strong>Formación y logros</strong>
-                            <span class="journey-legend-education">Educación</span>
-                            <span class="journey-legend-milestone">Hito</span>
-                            <span class="journey-legend-course">Cursos</span>
+                            <div class="journey-legend-items">
+                                <span class="journey-legend-education">Educación</span>
+                                <span class="journey-legend-milestone">Hito</span>
+                                <span class="journey-legend-course">Cursos</span>
+                            </div>
                         </div>
                         <div class="journey-legend-group" role="group" aria-label="Contexto">
                             <strong>Contexto</strong>
-                            <button id="show-covid-context" type="button" aria-pressed="true" aria-controls="timeline-covid-context"><span class="journey-legend-covid">COVID-19</span></button>
-                            <button id="show-el-nino-context" type="button" aria-pressed="true" aria-controls="timeline-el-nino-context"><span class="journey-legend-el-nino">Lluvias intensas · FEN</span></button>
+                            <div class="journey-legend-items">
+                                <button id="show-covid-context" type="button" aria-pressed="true" aria-controls="timeline-covid-context"><span class="journey-legend-covid">COVID-19</span></button>
+                                <button id="show-el-nino-context" type="button" aria-pressed="true" aria-controls="timeline-el-nino-context"><span class="journey-legend-el-nino">Lluvias intensas · FEN</span></button>
+                            </div>
                         </div>
-                        <div class="journey-legend-group journey-zoom" role="group" aria-label="Zoom de trayectoria">
-                            <strong>Zoom</strong>
-                            <button id="journey-zoom-out" type="button" aria-label="Alejar trayectoria" aria-controls="journey-timeline">−</button>
-                            <output id="journey-zoom-level" aria-label="Nivel de zoom" aria-live="polite">100%</output>
-                            <button id="journey-zoom-in" type="button" aria-label="Acercar trayectoria" aria-controls="journey-timeline">+</button>
-                        </div>
-                        <p class="journey-scroll-hint">Desliza horizontalmente para ver toda la trayectoria.</p>
+                        <p class="journey-scroll-hint">Pellizca para zoom; desliza para recorrer. Teclado: + / -.</p>
                     </div>
+                    <section id="journey-context-detail" class="journey-context-detail" aria-labelledby="journey-context-title" tabindex="-1" hidden>
+                        <button class="journey-context-close" type="button">Cerrar</button>
+                        <div class="journey-context-content"></div>
+                    </section>
                     <div id="journey-timeline" class="journey-timeline">
-                        <section id="journey-context-detail" class="journey-context-detail" aria-labelledby="journey-context-title" tabindex="-1" hidden>
-                            <button class="journey-context-close" type="button">Cerrar</button>
-                            <div class="journey-context-content"></div>
-                        </section>
                         <button id="timeline-covid-trigger" class="timeline-band-button" type="button" aria-controls="journey-context-detail" aria-expanded="false"></button>
                         <div id="timeline-covid-context" class="timeline-covid-band">
                             <span>COVID-19 · Restricciones iniciales</span>

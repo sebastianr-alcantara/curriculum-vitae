@@ -614,6 +614,7 @@ body {
 }
 
 :where(.contenedor .main #sec-journey) .journey-content {
+    position: relative;
     flex: 1;
     min-height: 0;
     overflow-x: hidden;
@@ -691,24 +692,18 @@ body {
 
 :where(.contenedor .main #sec-journey .journey-content .journey-legend) .journey-legend-group {
     display: flex;
+    flex-direction: column;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.35rem 0.75rem;
 }
 
-:where(.contenedor .main #sec-journey .journey-content .journey-legend) .journey-zoom {
-    display: none;
-}
-
-:where(.contenedor .main #sec-journey .journey-content .journey-legend .journey-zoom) button {
-    min-width: 2.25rem;
-    min-height: 2.25rem;
-    justify-content: center;
-}
-
-:where(.contenedor .main #sec-journey .journey-content .journey-legend .journey-zoom) button:disabled {
-    opacity: 0.45;
-    cursor: default;
+:where(.contenedor .main #sec-journey .journey-content .journey-legend) .journey-legend-items {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.75rem;
 }
 
 :where(.contenedor .main #sec-journey .journey-content .journey-legend .journey-legend-group) span {
@@ -1135,6 +1130,10 @@ body {
 }
 
 @media (max-width: 760px) {
+    :where(.contenedor .main #sec-journey .journey-header) .journey-intro {
+        display: none;
+    }
+
     :where(.contenedor .main #sec-journey .journey-content) .journey-context-detail {
         left: 0.5rem;
         width: calc(100% - 1rem);
@@ -1274,24 +1273,21 @@ body {
 @media (max-width: 600px) {
     :where(.contenedor .main #sec-journey) .journey-content {
         overflow-x: auto;
+        touch-action: pan-x pan-y;
     }
 
     :where(.contenedor .main #sec-journey .journey-content) .journey-legend {
         left: 0;
     }
 
-    :where(.contenedor .main #sec-journey .journey-content .journey-legend) .journey-zoom {
-        display: flex;
-        grid-column: 1 / -1;
-    }
-
-    :where(.contenedor .main #sec-journey .journey-content .journey-legend) .journey-scroll-hint:not([hidden]) {
+    :where(.contenedor .main #sec-journey .journey-content .journey-legend) .journey-scroll-hint {
         display: block;
         grid-column: 1 / -1;
     }
 
     :where(.contenedor .main #sec-journey .journey-content) .journey-timeline {
-        min-width: var(--journey-phone-width);
+        width: var(--journey-phone-width);
+        zoom: var(--journey-phone-zoom, 1);
     }
 }
 
