@@ -1,3 +1,4 @@
+// GeoJSON boundaries for Peru's provinces.
 var geojsonProvincias = {
     "type": "FeatureCollection",
     "name": "inei-provincias",

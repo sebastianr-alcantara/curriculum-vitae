@@ -140,8 +140,8 @@
                     <div class="journey-legend" aria-label="Leyenda de trayectoria">
                         <div class="journey-legend-group" role="group" aria-label="Experiencia">
                             <strong>Experiencia</strong>
-                            <span class="journey-legend-private">Institución privada</span>
-                            <span class="journey-legend-public">Institución pública</span>
+                            <span class="journey-legend-private">Sector Privado</span>
+                            <span class="journey-legend-public">Sector Público</span>
                         </div>
                         <div class="journey-legend-group" role="group" aria-label="Formación y logros">
                             <strong>Formación y logros</strong>
@@ -151,14 +151,20 @@
                         </div>
                         <div class="journey-legend-group" role="group" aria-label="Contexto">
                             <strong>Contexto</strong>
-                            <span class="journey-legend-covid">COVID-19</span>
+                            <button id="show-covid-context" type="button" aria-pressed="true" aria-controls="timeline-covid-context"><span class="journey-legend-covid">COVID-19</span></button>
+                            <button id="show-el-nino-context" type="button" aria-pressed="true" aria-controls="timeline-el-nino-context"><span class="journey-legend-el-nino">Lluvias intensas · FEN</span></button>
                         </div>
                     </div>
                     <div class="journey-timeline">
-                        <div class="timeline-covid-band" role="note" aria-label="COVID-19 en el Perú: educación y servicios afectados durante el periodo inicial de restricciones, del 16 de marzo al 30 de junio de 2020.">
-                            <span>COVID-19</span>
-                            <span>Primera influencia de la pandemia: Servicios de educación y trabajo afectados.</span>
+                        <section id="journey-context-detail" class="journey-context-detail" aria-labelledby="journey-context-title" tabindex="-1" hidden>
+                            <button class="journey-context-close" type="button">Cerrar</button>
+                            <div class="journey-context-content"></div>
+                        </section>
+                        <button id="timeline-covid-trigger" class="timeline-band-button" type="button" aria-controls="journey-context-detail" aria-expanded="false"></button>
+                        <div id="timeline-covid-context" class="timeline-covid-band">
+                            <span>COVID-19 · Restricciones iniciales</span>
                         </div>
+                        <div id="timeline-el-nino-context"></div>
                         <div class="timeline-axis" aria-hidden="true">
                             <span class="timeline-axis-tooltip" hidden></span>
                         </div>
@@ -187,7 +193,7 @@
     <!-- Datos -->
     <script src="recursos/datos/inei-departamentos.js"></script>
     <script src="recursos/datos/sral-informacion.js"></script>
-    <script src="recursos/datos/sral-ingles.js"></script>
+    <script src="recursos/datos/sral-information.js"></script>
     <!-- Librerias -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <!-- Logica -->

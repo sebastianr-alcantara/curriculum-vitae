@@ -1,5 +1,6 @@
 /* Dark theme overrides */
 
+/* Theme tokens shared by the dashboard and journey. */
 html[data-theme="dark"] {
     color-scheme: dark;
     --colour-primary-ultradark: #EFF5F8;
@@ -12,6 +13,8 @@ html[data-theme="dark"] {
     --colour-secondary-ultralight: #263E4A;
     --text-colour-primary: #EFF5F8;
     --colour-accent: #78C1E9;
+    --colour-private-border: #86A8C6;
+    --colour-private-bg: #344E68;
     --colour-course: #80CDE8;
     --colour-course-dark: #E3F8FF;
     --colour-course-light: #20546A;
@@ -85,6 +88,7 @@ html[data-theme="dark"] :where(.contenedor #profile-photo-dialog form) button {
     color: #FFFFFF;
 }
 
+/* Dashboard interaction and map contrast. */
 html[data-theme="dark"] :where(.contenedor .main .dashboard-content) .dashboard-result-toggle:hover,
 html[data-theme="dark"] :where(.contenedor .main .dashboard-content) .dashboard-result-toggle[aria-expanded="true"] {
     background: #365C6C;
@@ -114,6 +118,7 @@ html[data-theme="dark"] :where(.contenedor .main .map-panel .geovisor .leaflet-c
     color: #ADD6E6;
 }
 
+/* Journey bands, legend, cards, and detail contrast. */
 html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-timeline .timeline-axis) .timeline-axis-tooltip {
     background: #29546A;
 }
@@ -134,8 +139,23 @@ html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-content .
     background: rgba(151, 87, 78, 0.3);
 }
 
+html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-content .journey-timeline) .timeline-el-nino-band,
+html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-content .journey-legend) .journey-legend-el-nino::before {
+    border-color: #A0B5BF;
+    background: rgba(102, 123, 134, 0.3);
+}
+
+html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-content .journey-timeline) .timeline-el-nino-band {
+    color: #EFF5F8;
+}
+
+html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-content .journey-timeline) .timeline-el-nino-band span {
+    border-color: #A0B5BF;
+    background: #344D59;
+}
+
 html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-legend) .journey-legend-private::before {
-    background: #20485E;
+    background: var(--colour-private-bg);
 }
 
 html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-legend) .journey-legend-public::before {
@@ -144,7 +164,7 @@ html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-legend) .
 }
 
 html[data-theme="dark"] :where(.contenedor .main #sec-journey #journey-detail .journey-detail-content) .timeline-type {
-    background: #20485E;
+    background: var(--colour-private-bg);
     color: #DCEBF1;
 }
 
@@ -159,7 +179,7 @@ html[data-theme="dark"] :where(.contenedor .main #sec-journey #journey-detail .j
 }
 
 html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-timeline .timeline-events) .timeline-card {
-    background: #20485E;
+    background: var(--colour-private-bg);
 }
 
 html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-timeline .timeline-events) .timeline-event-public .timeline-card {

@@ -1,3 +1,4 @@
+// English translations keyed by the original Spanish labels and descriptions.
 var englishText = {
     'Ingeniero Geógrafo': 'Geographical Engineer',
     'GIS | Drenaje Pluvial | Inmobiliario': 'GIS | Stormwater Drainage | Property Development',
@@ -31,13 +32,22 @@ var englishText = {
     'Desde 2017, mi formación en Ingeniería Geográfica y experiencia en GIS, drenaje pluvial, catastro y desarrollo inmobiliario. Selecciona un periodo para conocer sus detalles.': 'Since 2017, my geographical engineering education and experience in GIS, stormwater drainage, land records and property development. Select a period to learn more.',
     'Leyenda de trayectoria': 'Journey legend',
     'Experiencia': 'Experience',
-    'Institución privada': 'Private institution',
-    'Institución pública': 'Public institution',
     'Formación y logros': 'Education and achievements',
     'Educación': 'Education',
     'Hito': 'Milestone',
     'Cursos': 'Courses',
     'Contexto': 'Context',
+    'Lluvias intensas · FEN': 'Intense rainfall · El Niño',
+    'Ejemplos de lluvias observadas durante El Niño costero; no representan una lista completa ni lluvia continua. La altura mínima de las bandas facilita su visualización; consulta las fechas indicadas.': 'Examples of observed rainfall during coastal El Niño; these are not a complete list and do not imply continuous rainfall. Bands have a minimum visual height; refer to the dates shown.',
+    'Piura: la estación Partidor registró 258,5 mm de lluvia en un día durante El Niño costero.': 'Piura: the Partidor station recorded 258.5 mm of rain in one day during coastal El Niño.',
+    'Entre Tumbes e Ica, el ciclón Yaku favoreció el ingreso de humedad y lluvias intensas en un contexto de vigilancia de El Niño costero.': 'From Tumbes to Ica, Cyclone Yaku encouraged moisture inflow and intense rainfall during a coastal El Niño watch.',
+    'Tumbes: lluvias intensas asociadas a El Niño y colapsos del alcantarillado reportados en la ciudad.': 'Tumbes: intense rainfall associated with El Niño and reported sewer failures in the city.',
+    'Fuente oficial': 'Official source',
+    'COVID-19 · Restricciones iniciales': 'COVID-19 · Initial restrictions',
+    'COVID-19 en el Perú': 'COVID-19 in Peru',
+    'Del 16 de marzo al 30 de junio de 2020, el Perú aplicó restricciones iniciales, incluido el aislamiento social obligatorio a nivel nacional. Desde julio se estableció una nueva convivencia social, con restricciones que continuaron para algunos departamentos y grupos. La pandemia y el estado de emergencia no terminaron en junio.': 'From 16 March to 30 June 2020, Peru imposed initial restrictions, including nationwide compulsory isolation. From July, a new social framework took effect, with restrictions continuing for some departments and groups. The pandemic and the state of emergency did not end in June.',
+    'Decreto inicial': 'Initial decree',
+    'Medidas desde julio': 'Measures from July',
     'COVID-19 en el Perú: educación y servicios afectados durante el periodo inicial de restricciones, del 16 de marzo al 30 de junio de 2020.': 'COVID-19 in Peru: education and services affected during the initial restrictions, from 16 March to 30 June 2020.',
     'Primera influencia de la pandemia: Servicios de educación y trabajo afectados.': 'Initial impact of the pandemic: education and work affected.',
     'Cronología de educación, cursos y experiencia': 'Education, courses and experience timeline',
@@ -165,5 +175,6 @@ var englishText = {
     'Desarrollo de Aplicaciones para la Automatización de Procesos': 'Application Development for Process Automation'
 };
 
+// The professional summary is translated as a complete HTML fragment.
 var englishSummary = '<p><strong>Qualified Geographical Engineer</strong> with experience in Geographic Information Systems (GIS) applied to stormwater drainage, land records and property development projects.'
     + '<br>Experience in GIS, RPAS photogrammetric surveys, data analysis, automation and web development. Comfortable working in the field and the office, with effective communication and team coordination focused on objectives and results.</p>';

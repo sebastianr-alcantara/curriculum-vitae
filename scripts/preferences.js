@@ -1,3 +1,4 @@
+// Language and theme state for the current page session.
 var currentLanguage = 'es';
 var staticTranslations = [];
 
@@ -9,6 +10,7 @@ function translateToEnglish(text) {
     return Object.prototype.hasOwnProperty.call(englishText, text) ? englishText[text] : text;
 }
 
+// Preserve the original static text so language changes can be reversed.
 function initializePreferences() {
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {

@@ -1,10 +1,34 @@
 
+// CV data used by the summary, filters, and chronological timeline.
 var information = {
     summary: [
         `<p><strong>Ingeniero Geógrafo titulado</strong> con experiencia en Sistemas de Información Geográfica (GIS) aplicados a servicios y proyectos de drenaje pluvial, catastro y desarrollo inmobiliario.
         <br>Experiencia en Sistemas de Información Geográfica, levantamiento fotogramétrico (RPAS), análisis de datos, automatización y desarrollo de soluciones web. Capacidad para desempeñarme en actividades de campo y gabinete, con comunicación efectiva y coordinación de equipos de trabajo orientados al cumplimiento de objetivos y resultados.</p>`
     ],
 
+    // Examples of observed intense rainfall during coastal El Niño conditions.
+    el_nino_rainfall: [
+        {
+            start: '2017-03-03',
+            end: '2017-03-03',
+            description: 'Piura: la estación Partidor registró 258,5 mm de lluvia en un día durante El Niño costero.',
+            source: 'https://www.gob.pe/institucion/senamhi/noticias/126319-condiciones-climaticas-para-el-otono-2017'
+        },
+        {
+            start: '2023-03-05',
+            end: '2023-03-15',
+            description: 'Entre Tumbes e Ica, el ciclón Yaku favoreció el ingreso de humedad y lluvias intensas en un contexto de vigilancia de El Niño costero.',
+            source: 'https://www.gob.pe/es/i/4112500'
+        },
+        {
+            start: '2026-10-25',
+            end: '2026-10-25',
+            description: 'Tumbes: lluvias intensas asociadas a El Niño y colapsos del alcantarillado reportados en la ciudad.',
+            source: 'https://www.gob.pe/institucion/vivienda/noticias/1463100-ministerio-de-vivienda-refuerza-atencion-en-tumbes-ante-las-lluvias-intensas-por-el-fenomeno-el-nino'
+        }
+    ],
+
+    // Education includes undergraduate study, mobility, courses, and postgraduate study.
     education: [
         {
             school_education: [
@@ -189,6 +213,7 @@ var information = {
         }
     ],
 
+    // Professional roles supply the timeline and experience dashboard.
     experience: [
          {
             id: 1,

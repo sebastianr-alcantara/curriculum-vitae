@@ -1,5 +1,6 @@
 /* Shared appearance and light theme */
 
+/* Shared color tokens; dark mode overrides these variables. */
 :root {
     --colour-primary-ultradark: #102A3A;
     --colour-primary-dark: #173B50;
@@ -23,6 +24,8 @@
     --text-colour-secondary-dark: #344B55;
     --text-colour-secondary-light: #F2F5F5;
     --colour-accent: #53758A;
+    --colour-private-border: #517694;
+    --colour-private-bg: #BCD1E3;
     --colour-course: #14799B;
     --colour-course-dark: #15536C;
     --colour-course-light: #D4EFF7;
@@ -113,6 +116,7 @@
     background: var(--colour-secondary-dark);
 }
 
+/* Corporate surface and header palette. */
 body {
     background: var(--page-background);
     color: var(--text-colour-primary);
@@ -194,6 +198,7 @@ body {
     color: var(--colour-primary);
 }
 
+/* Summary metrics and dashboard controls. */
 :where(.contenedor .main .section[id="sec-summary"] .summary-highlights) .experience-metric,
 :where(.contenedor .main .section[id="sec-summary"] .summary-highlights) .institution-summary {
     border: 1px solid var(--panel-border);
@@ -435,7 +440,9 @@ body {
     color: var(--colour-secondary);
 }
 
+/* Journey legend, context bands, cards, and detail colors. */
 :where(.contenedor .main #sec-journey .journey-content) .journey-legend {
+    border: 1px solid var(--panel-border);
     background: var(--colour-secondary-ultralight);
     color: var(--colour-secondary-dark);
 }
@@ -454,8 +461,8 @@ body {
 }
 
 :where(.contenedor .main #sec-journey .journey-content) .journey-legend :where(.journey-legend-group) .journey-legend-private::before {
-    border-color: var(--colour-primary);
-    background: var(--colour-primary-ultralight);
+    border-color: var(--colour-private-border);
+    background: var(--colour-private-bg);
 }
 
 :where(.contenedor .main #sec-journey .journey-content) .journey-legend :where(.journey-legend-group) .journey-legend-education::before {
@@ -480,6 +487,57 @@ body {
     background: rgba(150, 82, 75, 0.18);
 }
 
+:where(.contenedor .main #sec-journey .journey-content) .journey-legend :where(.journey-legend-group) .journey-legend-el-nino::before {
+    border-color: #667B86;
+    background: rgba(102, 123, 134, 0.18);
+}
+
+:where(.contenedor .main #sec-journey .journey-content .journey-legend .journey-legend-group) button {
+    border: 1px solid var(--panel-border);
+    background: var(--panel-bg);
+    color: var(--colour-secondary-dark);
+}
+
+:where(.contenedor .main #sec-journey .journey-content .journey-legend .journey-legend-group) button:hover {
+    border-color: var(--colour-primary);
+}
+
+:where(.contenedor .main #sec-journey .journey-content .journey-legend .journey-legend-group) button:focus-visible {
+    outline: 2px solid var(--colour-primary);
+    outline-offset: 2px;
+}
+
+:where(.contenedor .main #sec-journey .journey-content) .journey-context-detail {
+    border: 1px solid var(--panel-border);
+    background: var(--panel-muted);
+    color: var(--colour-primary-ultradark);
+}
+
+:where(.contenedor .main #sec-journey .journey-context-detail) .journey-context-close {
+    border: 1px solid var(--panel-border);
+    background: var(--panel-bg);
+    color: var(--colour-primary-dark);
+}
+
+:where(.contenedor .main #sec-journey .journey-context-detail) a {
+    color: var(--colour-primary-dark);
+}
+
+:where(.contenedor .main #sec-journey .journey-context-detail) a:hover {
+    color: var(--colour-primary);
+    background: var(--colour-primary-ultralight);
+}
+
+:where(.contenedor .main #sec-journey .journey-context-detail) :is(a, .journey-context-close):focus-visible,
+:where(.contenedor .main #sec-journey .journey-content .journey-timeline) .timeline-band-button:focus-visible {
+    outline: 2px solid var(--colour-primary);
+    outline-offset: -2px;
+}
+
+:where(.contenedor .main #sec-journey .journey-content .journey-timeline) .timeline-band-button[aria-expanded="true"] {
+    box-shadow: inset 0 0 0 2px var(--colour-primary);
+}
+
 :where(.contenedor .main #sec-journey .journey-content) .journey-column-headings {
     color: var(--colour-primary-ultradark);
 }
@@ -492,6 +550,16 @@ body {
 
 :where(.contenedor .main #sec-journey .journey-content .journey-timeline) .timeline-covid-band span {
     background: #F5E9E7;
+}
+
+:where(.contenedor .main #sec-journey .journey-content .journey-timeline) .timeline-el-nino-band {
+    border-block: 1px solid #667B86;
+    background: rgba(102, 123, 134, 0.18);
+    color: #253C49;
+}
+
+:where(.contenedor .main #sec-journey .journey-content .journey-timeline) .timeline-el-nino-band span {
+    background: #E8EEF1;
 }
 
 :where(.contenedor .main #sec-journey .journey-content .journey-timeline) .timeline-axis::before {
@@ -509,8 +577,8 @@ body {
 }
 
 :where(.contenedor .main #sec-journey .journey-content .journey-timeline .timeline-events .timeline-event) .timeline-card {
-    border: 1px solid var(--colour-primary);
-    background: var(--colour-primary-ultralight);
+    border: 1px solid var(--colour-private-border);
+    background: var(--colour-private-bg);
     color: var(--colour-primary-ultradark);
 }
 
@@ -567,7 +635,7 @@ body {
 }
 
 :where(.contenedor .main #sec-journey #journey-detail .journey-detail-content) .timeline-type {
-    background: var(--colour-primary-ultralight);
+    background: var(--colour-private-bg);
     color: var(--colour-primary-dark);
 }
 
@@ -621,6 +689,7 @@ body {
     outline: 2px solid var(--colour-accent);
 }
 
+/* Responsive appearance overrides. */
 @media (min-width: 0) and (max-width: 1199px) {
     .contenedor {
         border: none;

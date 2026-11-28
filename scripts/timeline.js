@@ -1,5 +1,122 @@
+// Context selection is retained when the timeline is rebuilt for language changes.
 var journeyResizeObserver;
+var selectedJourneyContext = null;
+var journeyContextTrigger = null;
 
+function renderJourneyContextPanel() {
+    var panel = document.querySelector('#journey-context-detail');
+    var content = panel.querySelector('.journey-context-content');
+    panel.hidden = !selectedJourneyContext;
+    document.querySelectorAll('.timeline-band-button').forEach(function(button) {
+        button.setAttribute('aria-expanded', String(Boolean(selectedJourneyContext)
+            && button.dataset.contextKey === selectedJourneyContext.key));
+    });
+    if (!selectedJourneyContext) {
+        content.replaceChildren();
+        return;
+    }
+
+    if (selectedJourneyContext.type === 'covid') {
+        content.innerHTML = `
+            <span class="journey-context-date">${escapeHTML(formatCourseDate('2020-03-16'))} — ${escapeHTML(formatCourseDate('2020-06-30'))}</span>
+            <h3 id="journey-context-title">${escapeHTML(translate('COVID-19 en el Perú'))}</h3>
+            <p>${escapeHTML(translate('Del 16 de marzo al 30 de junio de 2020, el Perú aplicó restricciones iniciales, incluido el aislamiento social obligatorio a nivel nacional. Desde julio se estableció una nueva convivencia social, con restricciones que continuaron para algunos departamentos y grupos. La pandemia y el estado de emergencia no terminaron en junio.'))}</p>
+            <p class="journey-context-sources">
+                <a href="https://www.gob.pe/institucion/pcm/normas-legales/460472-044-2020-pcm" target="_blank" rel="noopener noreferrer">${escapeHTML(translate('Decreto inicial'))}</a>
+                <a href="https://www.gob.pe/institucion/pcm/normas-legales/738529-116-2020-pcm" target="_blank" rel="noopener noreferrer">${escapeHTML(translate('Medidas desde julio'))}</a>
+            </p>
+        `;
+        return;
+    }
+
+    var period = selectedJourneyContext.period;
+    var periodLabel = formatCourseDate(period.start)
+        + (period.start === period.end ? '' : ' — ' + formatCourseDate(period.end));
+    content.innerHTML = `
+        <span class="journey-context-date">${escapeHTML(periodLabel)}</span>
+        <h3 id="journey-context-title">${escapeHTML(translate('Lluvias intensas · FEN'))}</h3>
+        <p>${escapeHTML(translate(period.description))}</p>
+        <p>${escapeHTML(translate('Ejemplos de lluvias observadas durante El Niño costero; no representan una lista completa ni lluvia continua. La altura mínima de las bandas facilita su visualización; consulta las fechas indicadas.'))}</p>
+        <p><a href="${escapeHTML(period.source)}" target="_blank" rel="noopener noreferrer">${escapeHTML(translate('Fuente oficial'))}</a></p>
+    `;
+}
+
+// Keep the popover anchored to its band without covering the sticky legend.
+function positionJourneyContextPanel(scrollIntoView) {
+    var panel = document.querySelector('#journey-context-detail');
+    if (panel.hidden || !selectedJourneyContext) {
+        return;
+    }
+    var trigger = Array.from(document.querySelectorAll('.timeline-band-button')).find(function(button) {
+        return button.dataset.contextKey === selectedJourneyContext.key;
+    });
+    if (!trigger) {
+        return;
+    }
+    journeyContextTrigger = trigger;
+    var timeline = document.querySelector('.journey-timeline');
+    var content = document.querySelector('.journey-content');
+    var visibleTop = document.querySelector('.journey-legend').getBoundingClientRect().bottom + 8;
+    var visibleBottom = content.getBoundingClientRect().bottom - 8;
+    panel.style.maxHeight = 'min(23rem, 65vh, ' + Math.max(0, visibleBottom - visibleTop) + 'px)';
+    var triggerRect = trigger.getBoundingClientRect();
+    var timelineRect = timeline.getBoundingClientRect();
+    var anchor = triggerRect.top - timelineRect.top + triggerRect.height / 2;
+    panel.style.top = Math.max(0, Math.min(anchor - 20, timeline.clientHeight - panel.offsetHeight)) + 'px';
+    if (scrollIntoView) {
+        var panelRect = panel.getBoundingClientRect();
+        if (panelRect.top < visibleTop || panelRect.height > visibleBottom - visibleTop) {
+            content.scrollTop += panelRect.top - visibleTop;
+        } else if (panelRect.bottom > visibleBottom) {
+            content.scrollTop += panelRect.bottom - visibleBottom;
+        }
+    }
+}
+
+function selectJourneyContext(context, trigger) {
+    selectedJourneyContext = selectedJourneyContext && selectedJourneyContext.key === context.key ? null : context;
+    journeyContextTrigger = trigger;
+    renderJourneyContextPanel();
+    if (selectedJourneyContext) {
+        positionJourneyContextPanel(true);
+        document.querySelector('#journey-context-detail').focus({ preventScroll: true });
+    }
+}
+
+function initializeJourneyContexts() {
+    document.querySelectorAll('#show-covid-context, #show-el-nino-context').forEach(function(control) {
+        control.addEventListener('click', function() {
+            control.setAttribute('aria-pressed', String(control.getAttribute('aria-pressed') !== 'true'));
+            if (selectedJourneyContext && control.getAttribute('aria-pressed') === 'false'
+                && ((control.id === 'show-covid-context' && selectedJourneyContext.type === 'covid')
+                    || (control.id === 'show-el-nino-context' && selectedJourneyContext.type === 'el-nino'))) {
+                selectedJourneyContext = null;
+            }
+            renderJourneyTimeline();
+        });
+    });
+    document.querySelector('.journey-context-close').addEventListener('click', function() {
+        var key = selectedJourneyContext && selectedJourneyContext.key;
+        selectedJourneyContext = null;
+        renderJourneyContextPanel();
+        if (journeyContextTrigger && !journeyContextTrigger.isConnected) {
+            journeyContextTrigger = Array.from(document.querySelectorAll('.timeline-band-button')).find(function(button) {
+                return button.dataset.contextKey === key;
+            });
+        }
+        if (journeyContextTrigger && journeyContextTrigger.isConnected) {
+            journeyContextTrigger.focus();
+        }
+    });
+    document.querySelector('#journey-context-detail').addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            document.querySelector('.journey-context-close').click();
+        }
+    });
+}
+
+// Normalize education, achievements, courses, and experience for one timeline.
 function buildJourneyEntries() {
     var entries = [];
     var educationData = information.education[0];
@@ -202,6 +319,7 @@ function getJourneySectorIcon(sector) {
     return icons[sector] || 'work';
 }
 
+// Compact labels according to the actual card width without changing their accessible names.
 function fitJourneyText(context, element, text) {
     var width = element.clientWidth;
     if (!width) {
@@ -298,6 +416,7 @@ function fitJourneyCardLabels(list, entries) {
     });
 }
 
+// Lay out dated bands and cards against a shared, descending time axis.
 function renderJourneyTimeline() {
     var timeline = document.querySelector('.journey-timeline');
     var axis = timeline.querySelector('.timeline-axis');
@@ -331,7 +450,7 @@ function renderJourneyTimeline() {
     var latest = todayUTC;
     var pixelsPerMillisecond = 160 / (365.2425 * 24 * 60 * 60 * 1000);
     var axisHeight = (latest - axisStart) * pixelsPerMillisecond;
-    var axisPadding = 64;
+    var axisPadding = 24;
     var minimumCardHeight = 48;
     var groups = { experience: [], education: [] };
 
@@ -340,14 +459,77 @@ function renderJourneyTimeline() {
     axis.style.height = axisHeight + 'px';
     axis.innerHTML = '<span class="timeline-axis-tooltip" hidden></span>';
 
+    // The painted bands sit above cards; separate hit targets remain below them.
     var covidBand = timeline.querySelector('.timeline-covid-band');
     var covidStart = Math.max(Date.UTC(2020, 2, 16), axisStart);
     var covidEnd = Math.min(Date.UTC(2020, 6, 1), latest);
-    covidBand.hidden = covidEnd <= covidStart;
+    covidBand.hidden = document.querySelector('#show-covid-context').getAttribute('aria-pressed') !== 'true' || covidEnd <= covidStart;
     if (!covidBand.hidden) {
         covidBand.style.top = (axisPadding + (latest - covidEnd) * pixelsPerMillisecond) + 'px';
         covidBand.style.height = ((covidEnd - covidStart) * pixelsPerMillisecond) + 'px';
     }
+    var covidButton = timeline.querySelector('#timeline-covid-trigger');
+    covidButton.hidden = covidBand.hidden;
+    covidButton.style.top = covidBand.style.top;
+    covidButton.style.height = covidBand.style.height;
+    covidButton.dataset.contextKey = 'covid';
+    covidButton.setAttribute('aria-label', translate('Ver detalles') + ': ' + translate('COVID-19 en el Perú'));
+    covidButton.title = covidButton.getAttribute('aria-label');
+    covidButton.onclick = function() {
+        selectJourneyContext({ key: 'covid', type: 'covid' }, covidButton);
+    };
+
+    var elNinoContext = timeline.querySelector('#timeline-el-nino-context');
+    elNinoContext.hidden = document.querySelector('#show-el-nino-context').getAttribute('aria-pressed') !== 'true';
+    elNinoContext.replaceChildren();
+    information.el_nino_rainfall.forEach(function(period) {
+        var dates = [period.start, period.end].map(function(dateText) {
+            var date = Date.parse(dateText + 'T00:00:00Z');
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(dateText) || !Number.isFinite(date)
+                || new Date(date).toISOString().slice(0, 10) !== dateText) {
+                throw new Error('Invalid El Niño rainfall date: ' + dateText);
+            }
+            return date;
+        });
+        if (dates[1] < dates[0]) {
+            throw new Error('Invalid El Niño rainfall period: ' + period.start + ' - ' + period.end);
+        }
+        var periodStart = dates[0];
+        var periodEnd = dates[1] + 24 * 60 * 60 * 1000;
+        var start = Math.max(periodStart, axisStart);
+        var end = Math.min(periodEnd, latest + 24 * 60 * 60 * 1000);
+        if (end <= start) {
+            return;
+        }
+        var periodLabel = formatCourseDate(period.start)
+            + (period.start === period.end ? '' : ' — ' + formatCourseDate(period.end));
+        var band = document.createElement('div');
+        band.className = 'timeline-el-nino-band';
+        var actualHeight = (end - start) * pixelsPerMillisecond;
+        var visualHeight = Math.max(actualHeight, 24);
+        band.style.top = (axisPadding + (latest - end) * pixelsPerMillisecond - (visualHeight - actualHeight) / 2) + 'px';
+        band.style.height = visualHeight + 'px';
+        var context = { key: 'el-nino-' + period.start, type: 'el-nino', period: period };
+        var bandButton = document.createElement('button');
+        bandButton.type = 'button';
+        bandButton.className = 'timeline-band-button';
+        bandButton.style.top = band.style.top;
+        bandButton.style.height = band.style.height;
+        bandButton.dataset.contextKey = context.key;
+        bandButton.setAttribute('aria-controls', 'journey-context-detail');
+        bandButton.setAttribute('aria-label', translate('Ver detalles') + ': ' + translate('Lluvias intensas · FEN') + ', ' + periodLabel);
+        bandButton.title = bandButton.getAttribute('aria-label');
+        bandButton.addEventListener('click', function() {
+            selectJourneyContext(context, bandButton);
+        });
+        elNinoContext.appendChild(bandButton);
+        var label = document.createElement('span');
+        label.textContent = translate('Lluvias intensas · FEN');
+        band.appendChild(label);
+        elNinoContext.appendChild(band);
+    });
+    renderJourneyContextPanel();
+    positionJourneyContextPanel(false);
 
     for (var year = new Date(axisStart).getUTCFullYear(); year <= new Date(latest).getUTCFullYear(); year++) {
         var tick = document.createElement('span');
@@ -357,6 +539,7 @@ function renderJourneyTimeline() {
         axis.appendChild(tick);
     }
 
+    // Assign overlapping entries to lanes separately for education and experience.
     entries.sort(function(first, second) {
         return second.end - first.end || second.start - first.start;
     }).forEach(function(item) {
@@ -433,8 +616,8 @@ function renderJourneyTimeline() {
         var entry = item.entry;
         var dateLabel = formatJourneyDateLabel(entry);
         var durationLabel = item.duration ? item.duration.full : translate('Hito');
-        var institutionLabel = entry.institutionType === 'public' ? translate('Institución pública')
-            : entry.institutionType === 'private' ? translate('Institución privada') : '';
+        var institutionLabel = entry.institutionType === 'public' ? translate('Sector Público')
+            : entry.institutionType === 'private' ? translate('Sector Privado') : '';
         var primaryLabel = entry.type === 'experience' || entry.milestone || entry.course ? entry.title : entry.career || entry.level;
         var metaLabel = entry.type === 'experience' ? durationLabel
             : entry.milestone || entry.course ? formatEducationDate(entry.start)
@@ -471,8 +654,11 @@ function renderJourneyTimeline() {
     }
     journeyResizeObserver = new ResizeObserver(function() {
         fitJourneyCardLabels(list, entries);
+        positionJourneyContextPanel(false);
     });
     journeyResizeObserver.observe(timeline);
+    journeyResizeObserver.observe(document.querySelector('.journey-content'));
+    journeyResizeObserver.observe(document.querySelector('.journey-legend'));
     list.querySelectorAll('.timeline-card').forEach(function(button) {
         journeyResizeObserver.observe(button);
     });
@@ -495,7 +681,7 @@ function renderJourneyTimeline() {
             <span class="timeline-date">${escapeHTML(formatJourneyDateLabel(entry))}</span>
             ${item.duration ? `<span class="timeline-date">${translate('Duración')}: ${escapeHTML(item.duration.full)}</span>` : ''}
             ${entry.type === 'education' ? `<span class="timeline-type timeline-type-education">${translate(entry.course ? 'Curso' : entry.milestone ? 'Hito' : 'Educación')}</span>` : ''}
-            ${entry.institutionType ? `<span class="timeline-type timeline-type-${entry.institutionType}">${translate(entry.institutionType === 'public' ? 'Institución pública' : 'Institución privada')}</span>` : ''}
+            ${entry.institutionType ? `<span class="timeline-type timeline-type-${entry.institutionType}">${translate(entry.institutionType === 'public' ? 'Sector Público' : 'Sector Privado')}</span>` : ''}
             <h3 id="journey-detail-title">${escapeHTML(entry.title)}</h3>
             <p class="timeline-organization">${escapeHTML(entry.organization)}</p>
             <p class="timeline-description">${escapeHTML(entry.description || '')}</p>

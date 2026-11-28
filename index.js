@@ -1,3 +1,4 @@
+// Shared rendering and search utilities used by the dashboard and timeline.
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, function(character) {
         return {
@@ -45,6 +46,7 @@ function getList(value) {
     return value ? [value] : [];
 }
 
+// Keep navigation state and section accessibility in sync.
 function changeSectionView(buttonIDSelected, sectionIDSelected) {
     // Activamos y desactivamos los botones
     const buttons = document.querySelectorAll('.footer button');
@@ -74,6 +76,7 @@ function changeSectionView(buttonIDSelected, sectionIDSelected) {
     }
 }
 
+// Initialize the static-page components after their DOM elements exist.
 document.addEventListener('DOMContentLoaded', () => {
     initializePreferences();
     const photoDialog = document.querySelector('#profile-photo-dialog');
@@ -90,6 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderProfileHighlights();
     initializeExperienceDashboard();
     initializeCourseDashboard();
+    initializeJourneyContexts();
     renderJourneyTimeline();
     window.addEventListener('resize', function() {
         requestAnimationFrame(fitSummaryMap);

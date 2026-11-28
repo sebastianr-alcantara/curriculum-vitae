@@ -2,7 +2,6 @@
 /* FORMATO GLOBAL DEL SISTEMA     */
 /* ============================== */
 
-
 * {
     box-sizing: border-box;
     margin: 0;
@@ -14,7 +13,6 @@
     width: 0.5rem;
     height: 0.5rem;
 }
-
 
 *::-webkit-scrollbar-thumb {
     border-radius: 0.5rem;
@@ -139,7 +137,6 @@ body {
     gap: 0.5rem;
 }
 
-
 /* ============================== */
 /* CONTENIDO PRINCIPAL DEL CV     */
 /* ============================== */
@@ -184,8 +181,6 @@ body {
     padding: 0.25rem 0.5rem;
     border-radius: 0.5rem;
 }
-
-
 
 /* IDENTIDAD VISUAL CORPORATIVA */
 body {
@@ -247,7 +242,6 @@ body {
     width: auto;
 }
 
-
 .contenedor .header .professional .career {
     margin-top: 0.2rem;
 }
@@ -267,7 +261,6 @@ body {
 .contenedor .header .social .media button:hover {
     transform: translateY(-2px);
 }
-
 
 .contenedor .main {
     padding: 1.25rem 1.5rem;
@@ -302,7 +295,7 @@ body {
     width: min(100%, 58rem);
 }
 
-
+/* Summary metrics and experience totals. */
 :where(.contenedor .main .section[id="sec-summary"]) .summary-highlights {
     display: grid;
     grid-template-columns: minmax(12rem, 0.8fr) minmax(0, 2fr);
@@ -320,8 +313,6 @@ body {
     border-radius: 0.25rem;
 }
 
-
-
 :where(.contenedor .main .section[id="sec-summary"] .summary-highlights .experience-metric) .metric-label {
     margin-top: 0.3rem;
 }
@@ -335,7 +326,6 @@ body {
 :where(.contenedor .main .section[id="sec-summary"] .summary-highlights .institution-summary .institution-durations) div + div {
     padding-left: 0.75rem;
 }
-
 
 :where(.contenedor .main .section[id="sec-summary"] .summary-highlights .institution-summary) .institution-durations :where(div) dd {
     margin-top: 0.2rem;
@@ -354,7 +344,6 @@ body {
     border-radius: 0.35rem;
 }
 
-
 .contenedor .footer {
     flex-shrink: 0;
     height: 4rem;
@@ -368,8 +357,6 @@ body {
     border-radius: 0.55rem;
     transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
 }
-
-
 
 .contenedor .footer button:focus-visible,
 .contenedor .header .social .media button:focus-visible {
@@ -391,6 +378,7 @@ body {
     align-self: center;
 }
 
+/* Search, filters, course summaries, results, and map layout. */
 :where(.contenedor .main .section[id="sec-summary"]) .summary-dashboard {
     display: flex;
     flex: none;
@@ -409,7 +397,6 @@ body {
     align-items: end;
     gap: 1rem;
 }
-
 
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-toolbar) .dashboard-heading p,
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .map-panel) .map-hint {
@@ -456,7 +443,6 @@ body {
     cursor: pointer;
 }
 
-
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-filters) #experience-result-count,
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-filters) #course-result-count {
     margin-left: auto;
@@ -491,13 +477,9 @@ body {
     cursor: pointer;
 }
 
-
-
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .course-summary .course-subject-summary) .course-subject:focus-visible {
     outline-offset: 2px;
 }
-
-
 
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard) .dashboard-content {
     display: grid;
@@ -552,17 +534,11 @@ body {
     cursor: pointer;
 }
 
-
-
-
-
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .dashboard-results .dashboard-result .dashboard-result-toggle) .result-course-label {
     display: flex;
     align-items: center;
     gap: 0.2rem;
 }
-
-
 
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .dashboard-results .dashboard-result .dashboard-result-toggle) .result-prompt {
     display: flex;
@@ -578,7 +554,6 @@ body {
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .dashboard-results .dashboard-result) .dashboard-result-details .skill-chips {
     margin-top: 0.45rem;
 }
-
 
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .dashboard-results) .empty-results {
     padding: 0.9rem;
@@ -629,9 +604,7 @@ body {
     border-radius: 0.15rem;
 }
 
-
-
-
+/* Journey legend and contextual information popover. */
 :where(.contenedor .main #sec-journey) .journey-header {
     flex-shrink: 0;
 }
@@ -649,23 +622,66 @@ body {
 
 :where(.contenedor .main #sec-journey .journey-content) .journey-legend {
     position: sticky;
-    z-index: 3;
+    z-index: 5;
     top: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 0.65rem 1.25rem;
+    margin-bottom: 0.65rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 0.25rem;
+}
+
+:where(.contenedor .main #sec-journey .journey-content) .journey-context-detail {
+    position: absolute;
+    z-index: 6;
+    left: calc(50% + 2rem);
+    width: min(22rem, calc(50% - 2rem));
+    max-height: min(65vh, 23rem);
+    overflow-y: auto;
+    padding: 0.85rem;
+    border-radius: 0.4rem;
+}
+
+:where(.contenedor .main #sec-journey .journey-context-detail) .journey-context-close {
+    float: right;
+    margin-left: 0.75rem;
+    padding: 0.3rem 0.55rem;
+    border-radius: 0.3rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+:where(.contenedor .main #sec-journey .journey-context-detail) .journey-context-content {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+}
+
+:where(.contenedor .main #sec-journey .journey-context-detail) .journey-context-sources {
+    display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem 1rem;
-    margin-bottom: 0.35rem;
-    padding: 0.3rem 0;
+    gap: 0.4rem 1rem;
+}
+
+:where(.contenedor .main #sec-journey .journey-context-detail) a {
+    display: inline-block;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    font-weight: 600;
+}
+
+:where(.contenedor .main #sec-journey .journey-context-detail) a::after {
+    content: " \2197";
 }
 
 :where(.contenedor .main #sec-journey .journey-content) .journey-legend :where(.journey-legend-group) span::before {
     display: inline-block;
+    flex-shrink: 0;
     width: 0.65rem;
     height: 0.65rem;
-    margin-right: 0.3rem;
     border-radius: 0.15rem;
-    vertical-align: middle;
     content: "";
 }
 
@@ -673,15 +689,28 @@ body {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.3rem 0.7rem;
+    gap: 0.35rem 0.75rem;
 }
 
+:where(.contenedor .main #sec-journey .journey-content .journey-legend .journey-legend-group) span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+}
 
+:where(.contenedor .main #sec-journey .journey-content .journey-legend .journey-legend-group) button {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.35rem;
+    border-radius: 0.2rem;
+    font: inherit;
+    cursor: pointer;
+}
 
-
-
-
-
+:where(.contenedor .main #sec-journey .journey-content .journey-legend .journey-legend-group) button[aria-pressed="false"] span {
+    text-decoration: line-through;
+}
 
 :where(.contenedor .main #sec-journey .journey-content) .journey-column-headings {
     display: grid;
@@ -689,17 +718,19 @@ body {
     gap: 4rem;
 }
 
+/* Timeline layers: visual bands above cards, hit targets below cards. */
 :where(.contenedor .main #sec-journey .journey-content) .journey-timeline {
     position: relative;
+    isolation: isolate;
 }
 
 :where(.contenedor .main #sec-journey .journey-content .journey-timeline) .timeline-events {
     list-style: none;
 }
 
-:where(.contenedor .main #sec-journey .journey-content .journey-timeline) .timeline-covid-band {
+:where(.contenedor .main #sec-journey .journey-content .journey-timeline) :is(.timeline-covid-band, .timeline-el-nino-band) {
     position: absolute;
-    z-index: 2;
+    z-index: 4;
     right: 0;
     left: 0;
     display: flex;
@@ -710,13 +741,32 @@ body {
     pointer-events: none;
 }
 
-:where(.contenedor .main #sec-journey .journey-content .journey-timeline) .timeline-covid-band span {
-    padding: 0 0.2rem;
+:where(.contenedor .main #sec-journey .journey-content .journey-timeline) :is(.timeline-covid-band, .timeline-el-nino-band) span {
+    position: relative;
+    z-index: 1;
+    padding: 0.1rem 0.3rem;
+    border-radius: 0.3rem;
 }
 
+:where(.contenedor .main #sec-journey .journey-content .journey-timeline) .timeline-band-button {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    pointer-events: auto;
+    cursor: pointer;
+}
 
 :where(.contenedor .main #sec-journey .journey-content .journey-timeline) .timeline-covid-band[hidden] {
     display: none;
+}
+
+:where(.contenedor .main #sec-journey .journey-content .journey-timeline) #timeline-el-nino-context {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
 }
 
 :where(.contenedor .main #sec-journey .journey-content .journey-timeline) .timeline-axis {
@@ -756,6 +806,7 @@ body {
 
 :where(.contenedor .main #sec-journey .journey-content .journey-timeline .timeline-events) .timeline-event {
     position: absolute;
+    z-index: 3;
     top: var(--event-top);
     right: calc(50% + 2rem + (50% - 2rem) / var(--lanes) * var(--lane));
     width: calc((50% - 2rem) / var(--lanes) * var(--lane-span) - 4px);
@@ -780,8 +831,6 @@ body {
     cursor: pointer;
 }
 
-
-
 :where(.contenedor .main #sec-journey .journey-content .journey-timeline .timeline-events) .timeline-event-experience .timeline-card {
     gap: 0.1rem;
     padding-block: 0.15rem;
@@ -791,11 +840,9 @@ body {
     border-radius: 0.15rem 0.75rem 0.75rem 0.15rem;
 }
 
-
 :where(.contenedor .main #sec-journey .journey-content .journey-timeline .timeline-events) .timeline-event-course .timeline-card {
     border-radius: 0.15rem 0.75rem 0.75rem 0.15rem;
 }
-
 
 :where(.contenedor .main #sec-journey .journey-content .journey-timeline .timeline-events) .timeline-event-short .timeline-card {
     justify-content: center;
@@ -844,7 +891,6 @@ body {
     flex-shrink: 0;
 }
 
-
 :where(.contenedor .main #sec-journey .journey-content .journey-timeline .timeline-events .timeline-event) .timeline-card .timeline-card-dates {
     display: flex;
     flex-wrap: wrap;
@@ -856,6 +902,7 @@ body {
     width: auto;
 }
 
+/* Detail dialogs and keyboard focus. */
 :where(.contenedor .main #sec-journey) #journey-detail,
 :where(.contenedor) #profile-photo-dialog {
     width: min(32rem, calc(100% - 2rem));
@@ -864,7 +911,6 @@ body {
     padding: 1.25rem;
     border-radius: 0.65rem;
 }
-
 
 :where(.contenedor .main #sec-journey #journey-detail) .journey-detail-content {
     display: flex;
@@ -949,6 +995,12 @@ body {
 /* RESPONSIVE DESIGN              */
 /* ============================== */
 
+@media (min-width: 761px) {
+    :where(.contenedor .main #sec-journey .journey-content .journey-legend .journey-legend-group) strong {
+        flex-basis: 100%;
+    }
+}
+
 @media (min-width: 0) and (max-width: 1199px) {
     /* Contenedor principal */
     .contenedor {
@@ -997,9 +1049,6 @@ body {
         padding: 0;
     }
 
-
-
-
     .contenedor .header .social {
         grid-area: social;
         display: flex;
@@ -1021,8 +1070,6 @@ body {
         width: 1.5rem;
         height: 1.5rem;
     }
-
-
 
     /* Main */
     .contenedor .main {
@@ -1069,6 +1116,11 @@ body {
 }
 
 @media (max-width: 760px) {
+    :where(.contenedor .main #sec-journey .journey-content) .journey-context-detail {
+        left: 0.5rem;
+        width: calc(100% - 1rem);
+    }
+
     .contenedor {
         display: grid;
         grid-template-rows: auto 3.25rem minmax(0, 1fr);
@@ -1093,8 +1145,6 @@ body {
         height: 4.5rem;
     }
 
-
-
     .contenedor .header .professional .specialization {
         margin-top: 0.2rem;
     }
@@ -1109,7 +1159,6 @@ body {
         justify-content: flex-end;
     }
 
-
     .contenedor .main {
         padding: 0.75rem;
     }
@@ -1120,7 +1169,6 @@ body {
         overflow-x: hidden;
         overflow-y: auto;
     }
-
 
     .contenedor .main .section[id="sec-summary"] .about-me {
         width: 100%;
@@ -1135,7 +1183,6 @@ body {
     :where(.contenedor .main .section[id="sec-summary"] .summary-highlights) .institution-summary {
         padding: 0.65rem 0.8rem;
     }
-
 
     :where(.contenedor .main .section[id="sec-summary"]) .summary-dashboard {
         flex: none;

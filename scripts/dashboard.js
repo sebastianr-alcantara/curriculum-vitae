@@ -1,3 +1,4 @@
+// Dashboard filter state and Leaflet map layers.
 var summaryMap;
 var departmentLayer;
 var departamentosExperiencia = [];
@@ -60,6 +61,7 @@ function getExperienceLocation(experience) {
     ].filter(Boolean).join(' · ');
 }
 
+// Course hours retain their original type while the summary aggregates by subject.
 function getCourses() {
     return information.education[0].higher_education.reduce(function(courses, studies) {
         return courses.concat(studies.courses);
@@ -114,6 +116,7 @@ function renderCourseSummary(courses) {
     }).join('');
 }
 
+// Connect search, filters, and expandable result details.
 function initializeExperienceDashboard() {
     var sectorSelect = document.querySelector('#experience-sector');
     var departmentSelect = document.querySelector('#experience-department');
@@ -187,6 +190,7 @@ function initializeCourseDashboard() {
     renderCourseDashboard();
 }
 
+// Search both the original and translated labels before rendering results.
 function renderExperienceDashboard() {
     var query = normalizeSearch(document.querySelector('#experience-search').value)
         .trim()
@@ -304,6 +308,7 @@ function renderCourseDashboard() {
     }).join('');
 }
 
+// Keep the map selection and department filter synchronized.
 function setSelectedDepartment(department) {
     selectedDepartment = department;
     document.querySelector('#experience-department').value = department;

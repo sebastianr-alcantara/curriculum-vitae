@@ -1,3 +1,4 @@
+// Dates are formatted in UTC so month-only and calendar dates do not shift by timezone.
 function formatEducationDate(date) {
     if (!date) {
         return '';
@@ -26,6 +27,7 @@ function formatCourseDateLabel(course) {
     return label;
 }
 
+// Merge overlapping experience periods before calculating their total duration.
 function calculateExperienceDays(experiences, asOfDate) {
     var today = asOfDate || new Date();
     var todayUTC = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
@@ -83,6 +85,7 @@ function formatExperienceDuration(days) {
         + translate(' y ') + months + ' ' + translate(months === 1 ? 'mes' : 'meses');
 }
 
+// Timeline durations use calendar months rather than a fixed number of days per month.
 function getJourneyDuration(start, end) {
     var startDate = new Date(start);
     var endDate = new Date(end);

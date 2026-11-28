@@ -1,3 +1,4 @@
+// GeoJSON boundaries for Peru's departments, used by the experience map.
 var geojsonDepartamentos = {
     "type": "FeatureCollection",
     "name": "inei-departamentos",
