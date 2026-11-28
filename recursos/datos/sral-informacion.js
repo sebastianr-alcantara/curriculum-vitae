@@ -42,12 +42,136 @@ var information = {
                         level: 'Superior',
                         university: 'Universidad Nacional Mayor de San Marcos',
                         career: 'Ingeniería Geográfica',
+                        admission: '2017-03-18',
                         start: '2017-03-27',
                         end: '2022-02-09',
                         bachelor: '2022-06-22',
                         title: '2025-11-28',
-                        thesys: 'Determinación de Lomas Costeras mediante Agrupamiento de Bandas Espectrales'
+                        thesys: 'Determinación de Lomas Costeras mediante Agrupamiento de Bandas Espectrales',
+                        academic_mobility: [
+                            {
+                                institution: "Universidad Distrital Francisco José de Caldas",
+                                start: "2020-09-28",
+                                end: "2021-03-06",
+                                subjects: ["Análisis y Gestión del Riesgo", "Sistemas de Información Geográfica", "Cartografía Digital Avanzada"]
+                            }
+                        ]
                     },
+
+                    courses: [
+                        {
+                            id: 1,
+                            name: "Power BI Avanzado",
+                            subject: "Análisis de datos",
+                            institution: "IDAT Educación Continua",
+                            start: "2025-07-01",
+                            end: "2025-08-12",
+                            date: "2025-08-12",
+                            date_label: "Finalización",
+                            hours: 32,
+                            hour_type: "académicas",
+                            duration: null,
+                            description: null
+                        },
+                        {
+                            id: 2,
+                            name: "Advanced Level of English",
+                            subject: "Idiomas",
+                            institution: "Centro de Idiomas UNMSM",
+                            start: "2022-11",
+                            end: "2025-04",
+                            date: "2025-04",
+                            date_label: "Finalización",
+                            hours: 320,
+                            hour_type: "pedagógicas",
+                            duration: null,
+                            description: null
+                        },
+                        {
+                            id: 3,
+                            name: "Domina Excel",
+                            subject: "Análisis de datos",
+                            institution: "Platzi",
+                            start: null,
+                            end: null,
+                            date: "2024-03-25",
+                            date_label: "Aprobación",
+                            hours: null,
+                            hour_type: null,
+                            duration: null,
+                            description: null
+                        },
+                        {
+                            id: 4,
+                            name: "Análisis Estadístico con R",
+                            subject: "Análisis de datos",
+                            institution: "Instituto Científico del Pacífico",
+                            start: null,
+                            end: null,
+                            date: "2022-10-04",
+                            date_label: "Fecha del certificado",
+                            hours: 114,
+                            hour_type: "lectivas",
+                            duration: null,
+                            description: null
+                        },
+                        {
+                            id: 5,
+                            name: "Google Earth Engine",
+                            subject: "GIS y cartografía",
+                            institution: "MasterGIS",
+                            start: null,
+                            end: null,
+                            date: "2022-06",
+                            date_label: "Entrega del certificado",
+                            hours: 120,
+                            hour_type: "lectivas",
+                            duration: null,
+                            description: null
+                        },
+                        {
+                            id: 6,
+                            name: "Diagnóstico Integrado del Territorio y Plan de Ordenamiento Territorial",
+                            subject: "Ordenamiento territorial",
+                            institution: "Gobierno Regional de Moquegua y ESEA, Universidad Nacional Jorge Basadre Grohmann",
+                            start: "2022-05-10",
+                            end: "2022-06-12",
+                            date: "2022-06-12",
+                            date_label: "Finalización",
+                            hours: 60,
+                            hour_type: "académicas",
+                            duration: null,
+                            description: "Certificado de asistencia."
+                        },
+                        {
+                            id: 7,
+                            name: "Cartography",
+                            subject: "GIS y cartografía",
+                            institution: "Esri MOOC",
+                            start: null,
+                            end: null,
+                            date: "2021-03-15",
+                            date_label: "Finalización",
+                            hours: null,
+                            hour_type: null,
+                            duration: "6 semanas",
+                            description: null
+                        },
+                        {
+                            id: 8,
+                            name: "QGIS Completo",
+                            subject: "GIS y cartografía",
+                            institution: "MasterGIS",
+                            start: null,
+                            end: null,
+                            date: "2020-01-09",
+                            date_label: "Fecha del certificado",
+                            hours: 180,
+                            hour_type: "lectivas",
+                            duration: null,
+                            description: null
+                        }
+                    ],
 
                     postgraduated: {
                         id: 1,
@@ -209,7 +333,8 @@ var information = {
             id: 1,
             name: "Acreditación para Operador Piloto de RPAS",
             institution: "Ministerio de Transportes y Comunicaciones",
-            type: "Acreditación"
+            type: "Acreditación",
+            date: "2022-05-17"
         }
     ],
 
@@ -219,7 +344,8 @@ var information = {
             title: "1er Puesto en la Mapatón 2021",
             category: "Desarrollo de Aplicaciones para la Automatización de Procesos",
             institution: "Agencia Espacial del Perú (CONIDA) & AmeriGEO",
-            year: 2021
+            year: 2021,
+            date: "2021-07-02"
         }
     ],
 

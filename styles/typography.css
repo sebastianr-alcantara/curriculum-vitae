@@ -1,0 +1,378 @@
+/* Typography */
+
+:root {
+    --text-size-ultrabig: 2rem;
+    --text-size-big: 1.25rem;
+    --text-size-normal: 1.00rem;
+    --text-size-small: 0.75rem;
+    --text-size-ultrasmall: 0.5rem;
+}
+
+body {
+    font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.contenedor .header .professional .name {
+    font-size: var(--text-size-ultrabig);
+    font-weight: bold;
+}
+
+.contenedor .header .professional .career {
+    font-size: var(--text-size-normal);
+    font-weight: bold;
+}
+
+.contenedor .header .professional .specialization {
+    font-size: var(--text-size-small);
+}
+
+.contenedor .header .social .media button i {
+    font-size: 1.25rem;
+}
+
+.contenedor .header .social .location span {
+    font-size: var(--text-size-small);
+    font-weight: bold;
+}
+
+.contenedor .footer button[state="activated"],
+.contenedor .footer button[state="deactivated"] {
+    font-size: var(--text-size-small);
+    font-weight: bold;
+}
+
+.contenedor .header .professional .name {
+    font-size: clamp(1.65rem, 3vw, 2.15rem);
+    letter-spacing: -0.035em;
+}
+
+.contenedor .header .professional .specialization {
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+}
+
+.contenedor .main .section[id="sec-summary"] .title,
+:where(.contenedor .main #sec-journey .journey-header) .section-heading {
+    font-size: 1.3rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+}
+
+.contenedor .main .section[id="sec-summary"] .about-me {
+    font-size: 0.82rem;
+    line-height: 1.75;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-highlights .experience-metric) .metric-value {
+    font-size: 2.45rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-highlights .experience-metric) .metric-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-highlights .institution-summary) .institution-durations :where(div) dt {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-highlights .institution-summary) .institution-durations :where(div) dd {
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .dashboard-results .dashboard-result .dashboard-result-details .detail-chips) .detail-chip,
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .dashboard-results .dashboard-result .dashboard-result-details .skill-chips) .skill-chip {
+    font-size: 0.7rem;
+    line-height: 1.35;
+}
+
+.contenedor .footer button[state="activated"],
+.contenedor .footer button[state="deactivated"] {
+    font-size: 0.8rem;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-toolbar) .dashboard-heading h3 {
+    font-size: 1.08rem;
+    letter-spacing: -0.02em;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-toolbar) .dashboard-heading p,
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .map-panel) .map-hint {
+    font-size: 0.73rem;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-toolbar) .dashboard-search {
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-toolbar) .dashboard-search input,
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard) .dashboard-filters select {
+    font: inherit;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard) .dashboard-filters {
+    font-size: 0.73rem;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard) .dashboard-filters button {
+    font: inherit;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-filters) #experience-result-count,
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-filters) #course-result-count {
+    font-weight: 700;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .course-summary .course-subject-summary) .course-summary-empty {
+    font-size: 0.65rem;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .course-summary .course-subject-summary) .course-subject {
+    font: inherit;
+    font-size: 0.65rem;
+    line-height: 1.4;
+    text-align: left;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .course-summary .course-subject-summary .course-subject) .course-subject-name {
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .course-summary .course-subject-summary .course-subject .course-subject-hours) strong {
+    font-size: 1.7rem;
+    line-height: 1;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .dashboard-results .dashboard-result) .dashboard-result-toggle {
+    text-align: left;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .dashboard-results .dashboard-result .dashboard-result-toggle) .result-company {
+    font-size: 0.7rem;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .dashboard-results .dashboard-result .dashboard-result-toggle) .result-job {
+    font-size: 0.88rem;
+    font-weight: 750;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .dashboard-results .dashboard-result .dashboard-result-toggle) .result-course-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .dashboard-results .dashboard-result .dashboard-result-toggle) .result-course-label .material-symbols-outlined {
+    font-size: 1rem;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .dashboard-results .dashboard-result .dashboard-result-toggle) .result-meta {
+    font-size: 0.7rem;
+    line-height: 1.4;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .dashboard-results .dashboard-result .dashboard-result-toggle) .result-prompt {
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .dashboard-results .dashboard-result) .dashboard-result-details {
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .dashboard-results .dashboard-result) .dashboard-result-details :where(.detail-chips) .detail-chip,
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .dashboard-results .dashboard-result) .dashboard-result-details :where(.skill-chips) .skill-chip {
+    font-size: 0.6rem;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .dashboard-results) .empty-results {
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content) .map-panel .legend :where(.class) .description {
+    font-size: 0.62rem;
+}
+
+:where(.contenedor .main #sec-journey .journey-header) .journey-intro {
+    font-size: 0.78rem;
+}
+
+:where(.contenedor .main #sec-journey .journey-content) .journey-legend {
+    font-size: 0.68rem;
+}
+
+:where(.contenedor .main #sec-journey .journey-content) .journey-column-headings {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+:where(.contenedor .main #sec-journey .journey-content .journey-timeline) .timeline-covid-band {
+    font-size: 0.62rem;
+    line-height: 1.15;
+    text-align: center;
+}
+
+:where(.contenedor .main #sec-journey .journey-content .journey-timeline) .timeline-covid-band span:first-child {
+    font-weight: 700;
+}
+
+:where(.contenedor .main #sec-journey .journey-content .journey-timeline .timeline-axis) .timeline-year {
+    font-size: 0.65rem;
+    font-weight: 700;
+}
+
+:where(.contenedor .main #sec-journey .journey-content .journey-timeline .timeline-axis) .timeline-axis-tooltip {
+    font-size: 0.7rem;
+}
+
+:where(.contenedor .main #sec-journey .journey-content .journey-timeline .timeline-events .timeline-event) .timeline-card {
+    font: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: left;
+}
+
+:where(.contenedor .main #sec-journey .journey-content .journey-timeline .timeline-events .timeline-event) .timeline-card :where(.timeline-card-heading) .timeline-card-icon {
+    font-size: 1rem;
+    line-height: 1;
+}
+
+:where(.contenedor .main #sec-journey .journey-content .journey-timeline .timeline-events .timeline-event .timeline-card) .timeline-card-meta,
+:where(.contenedor .main #sec-journey .journey-content .journey-timeline .timeline-events .timeline-event .timeline-card) .timeline-card-institution {
+    font-size: 0.6rem;
+    font-weight: 400;
+}
+
+:where(.contenedor .main #sec-journey .journey-content .journey-timeline .timeline-events .timeline-event) .timeline-card .timeline-card-dates {
+    font-size: 0.56rem;
+    font-weight: 400;
+}
+
+:where(.contenedor .main #sec-journey) #journey-detail :where(form) button,
+:where(.contenedor) #profile-photo-dialog :where(form) button {
+    font: inherit;
+}
+
+:where(.contenedor) #profile-photo-dialog form {
+    text-align: center;
+}
+
+:where(.contenedor .main #sec-journey #journey-detail .journey-detail-content) .timeline-date {
+    font-size: 0.7rem;
+    font-weight: 750;
+}
+
+:where(.contenedor .main #sec-journey #journey-detail .journey-detail-content) .timeline-type {
+    font-size: 0.58rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+:where(.contenedor .main #sec-journey #journey-detail) .journey-detail-content h3 {
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+:where(.contenedor .main #sec-journey #journey-detail .journey-detail-content) .timeline-organization {
+    font-size: 0.75rem;
+    font-weight: 650;
+}
+
+:where(.contenedor .main #sec-journey #journey-detail .journey-detail-content) .timeline-description {
+    font-size: 0.78rem;
+    line-height: 1.55;
+}
+
+:where(.contenedor .main #sec-journey #journey-detail .journey-detail-content .timeline-tags) .timeline-tag {
+    font-size: 0.6rem;
+}
+
+.contenedor .header .social .preferences button {
+    font: inherit;
+    font-size: 0.68rem;
+}
+
+@media (min-width: 0) and (max-width: 1199px) {
+    .contenedor .header .professional .name {
+        font-size: 1.3rem;
+    }
+
+    .contenedor .header .professional .career {
+        font-size: 0.82rem;
+    }
+
+    .contenedor .header .professional .specialization {
+        font-size: 0.68rem;
+    }
+
+    .contenedor .header .social .media button i {
+        font-size: 0.9rem;
+    }
+
+    .contenedor .header .social .location span {
+        font-size: 0.6rem;
+    }
+
+    .contenedor .main .section[id="sec-summary"] .title {
+        font-size: 1.1rem;
+    }
+
+    .contenedor .main .section[id="sec-summary"] .about-me {
+        font-size: 0.8rem;
+    }
+
+    .contenedor .footer button {
+        font-size: 0.75rem !important;
+    }
+
+}
+
+@media (max-width: 760px) {
+    .contenedor .header .professional .name {
+        font-size: 1.2rem;
+    }
+
+    .contenedor .header .professional .career {
+        font-size: 0.75rem;
+    }
+
+    .contenedor .header .professional .specialization {
+        font-size: 0.62rem;
+    }
+
+    .contenedor .header .social .location span {
+        font-size: 0.65rem;
+    }
+
+    .contenedor .main .section[id="sec-summary"] .title,
+    :where(.contenedor .main #sec-journey .journey-header) .section-heading {
+        font-size: 1rem;
+    }
+
+    .contenedor .main .section[id="sec-summary"] .about-me {
+        font-size: 0.75rem;
+        line-height: 1.55;
+    }
+
+    :where(.contenedor .main .section[id="sec-summary"] .summary-highlights .experience-metric) .metric-value {
+        font-size: 2rem;
+    }
+
+    .contenedor .footer button[state="activated"],
+    .contenedor .footer button[state="deactivated"] {
+        font-size: 0.72rem !important;
+    }
+
+}
+

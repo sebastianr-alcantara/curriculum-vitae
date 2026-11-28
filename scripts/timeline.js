@@ -1,0 +1,526 @@
+var journeyResizeObserver;
+
+function buildJourneyEntries() {
+    var entries = [];
+    var educationData = information.education[0];
+
+    educationData.school_education.forEach(function(study) {
+        entries.push({
+            type: 'education',
+            start: study.start,
+            end: study.end,
+            title: study.level,
+            level: study.level,
+            organization: study.institution,
+            description: 'Formación escolar finalizada.',
+            tags: [study.state]
+        });
+    });
+
+    educationData.higher_education.forEach(function(studies) {
+        var undergraduate = studies.undergraduated;
+        var postgraduate = studies.postgraduated;
+
+        entries.push({
+            type: 'education',
+            start: undergraduate.start,
+            end: undergraduate.end,
+            title: undergraduate.career,
+            career: undergraduate.career,
+            level: undergraduate.level,
+            organization: undergraduate.university,
+            description: currentLanguage === 'es' ? 'Formación universitaria en ' + undergraduate.career + '.'
+                : 'University education in ' + translate(undergraduate.career) + '.',
+            tags: [undergraduate.state].filter(Boolean)
+        });
+
+        if (undergraduate.admission) {
+            entries.push({
+                type: 'education',
+                milestone: true,
+                start: undergraduate.admission,
+                dateLabel: formatJourneyExperienceDate(undergraduate.admission),
+                title: 'Ingreso a la universidad',
+                organization: undergraduate.university,
+                description: currentLanguage === 'es' ? 'Ingreso a ' + undergraduate.career + ' tras aprobar el examen de admisión.'
+                    : 'Admitted to ' + translate(undergraduate.career) + ' after passing the entrance examination.',
+                tags: []
+            });
+        }
+
+        if (undergraduate.bachelor) {
+            entries.push({
+                type: 'education',
+                milestone: true,
+                start: undergraduate.bachelor,
+                title: 'Grado de bachiller',
+                organization: undergraduate.university,
+                description: currentLanguage === 'es' ? 'Grado de bachiller en ' + undergraduate.career + '.'
+                    : "Bachelor's degree in " + translate(undergraduate.career) + '.',
+                tags: []
+            });
+        }
+
+        if (undergraduate.title) {
+            entries.push({
+                type: 'education',
+                milestone: true,
+                start: undergraduate.title,
+                title: 'Título profesional',
+                organization: undergraduate.university,
+                description: currentLanguage === 'es'
+                    ? 'Título profesional de ' + undergraduate.career + '.' + (undergraduate.thesys ? ' Tesis: ' + undergraduate.thesys + '.' : '')
+                    : 'Professional qualification in ' + translate(undergraduate.career) + '.'
+                        + (undergraduate.thesys ? ' Thesis: ' + translate(undergraduate.thesys) + '.' : ''),
+                tags: ['Ingeniería Geográfica']
+            });
+        }
+
+        entries.push({
+            type: 'education',
+            start: postgraduate.start,
+            title: translate(postgraduate.level) + ' · ' + postgraduate.specialization,
+            career: postgraduate.specialization,
+            level: postgraduate.level,
+            organization: postgraduate.university,
+            description: postgraduate.state,
+            planned: !postgraduate.start,
+            tags: ['Próximo paso']
+        });
+        undergraduate.academic_mobility.forEach(function(mobility) {
+            entries.push({
+                type: 'education',
+                start: mobility.start,
+                end: mobility.end,
+                title: 'Movilidad académica',
+                career: 'Movilidad académica',
+                organization: mobility.institution,
+                description: 'Asignaturas aprobadas durante la movilidad académica.',
+                tags: mobility.subjects
+            });
+        });
+    });
+
+    getCourses().forEach(function(course) {
+        entries.push({
+            type: 'education',
+            course: true,
+            start: course.date.length === 7 ? course.date + '-01' : course.date,
+            title: course.name,
+            organization: course.institution,
+            dateLabel: formatCourseDateLabel(course),
+            description: course.description || '',
+            tags: [course.subject, formatCourseDuration(course)].filter(Boolean)
+        });
+    });
+
+    information.certifications.forEach(function(certification) {
+        entries.push({
+            type: 'education',
+            milestone: true,
+            start: certification.date,
+            dateLabel: formatJourneyExperienceDate(certification.date),
+            title: certification.name,
+            organization: certification.institution,
+            description: certification.type,
+            tags: []
+        });
+    });
+
+    information.achievements.forEach(function(achievement) {
+        entries.push({
+            type: 'education',
+            milestone: true,
+            start: achievement.date,
+            dateLabel: formatJourneyExperienceDate(achievement.date),
+            title: achievement.title,
+            organization: achievement.institution,
+            description: achievement.category,
+            tags: []
+        });
+    });
+
+    information.experience.forEach(function(experience) {
+        entries.push({
+            type: 'experience',
+            start: experience.start,
+            end: experience.end,
+            title: experience.job,
+            organization: experience.company,
+            institutionType: experience.institution_type,
+            sector: experience.sect,
+            description: experience.summary,
+            tags: [experience.sect, experience.department].filter(Boolean)
+                .concat(getList(experience.skills).slice(0, 4)),
+            extraSkillCount: Math.max(getList(experience.skills).length - 4, 0)
+        });
+    });
+
+    var currentDate = Date.now();
+    entries.forEach(function(entry) {
+        ['title', 'career', 'level', 'description'].forEach(function(field) {
+            if (entry[field]) {
+                entry[field] = translate(entry[field]);
+            }
+        });
+        entry.tags = entry.tags.map(translate);
+    });
+    return entries.sort(function(first, second) {
+        var firstDate = getJourneySortDate(first, currentDate);
+        var secondDate = getJourneySortDate(second, currentDate);
+        return secondDate - firstDate;
+    });
+}
+
+function getJourneySortDate(entry, currentDate) {
+    if (entry.planned) {
+        return -Infinity;
+    }
+
+    if (entry.type === 'experience') {
+        var startTimestamp = entry.start ? Date.parse(entry.start + 'T00:00:00Z') : -Infinity;
+        if (!Number.isFinite(startTimestamp)) {
+            return -Infinity;
+        }
+
+        return entry.end ? startTimestamp : Math.max(currentDate, startTimestamp);
+    }
+
+    var date = entry.end || entry.start;
+    var timestamp = date ? Date.parse(date + 'T00:00:00Z') : -Infinity;
+    return Number.isFinite(timestamp) ? timestamp : -Infinity;
+}
+
+function getJourneySectorIcon(sector) {
+    var icons = {
+        'Áreas Naturales Protegidas': 'park',
+        'Drenaje Pluvial': 'rainy',
+        'Telecomunicaciones': 'cell_tower',
+        'Saneamiento de Agua y Desagüe': 'water_drop',
+        'Inmobiliario': 'apartment'
+    };
+    return icons[sector] || 'work';
+}
+
+function fitJourneyText(context, element, text) {
+    var width = element.clientWidth;
+    if (!width) {
+        return;
+    }
+    context.font = getComputedStyle(element).font;
+    var words = text.split(/\s+/);
+    var label = '';
+    words.some(function(word) {
+        var next = label ? label + ' ' + word : word;
+        if (context.measureText(next).width > width) {
+            return true;
+        }
+        label = next;
+        return false;
+    });
+    var initials = words.map(function(word) {
+        return /^[\p{L}\p{N}]/u.test(word) ? word.charAt(0).toLocaleUpperCase('es') : '';
+    }).join('');
+    if (!label) {
+        label = context.measureText(initials).width <= width ? initials : '';
+    }
+    element.textContent = label || '…';
+}
+
+function fitJourneyCardLabels(list, entries) {
+    var canvas = document.createElement('canvas');
+    var context = canvas.getContext('2d');
+    list.querySelectorAll('.timeline-card').forEach(function(button) {
+        var item = entries[Number(button.getAttribute('data-journey-index'))];
+        var primary = button.querySelector('.timeline-card-label');
+        var institution = button.querySelector('.timeline-card-institution');
+        var meta = button.querySelector('.timeline-card-meta');
+        var dates = button.querySelector('.timeline-card-dates');
+        var metaWidth = meta.clientWidth;
+        if (!metaWidth) {
+            return;
+        }
+
+        var primaryText = item.entry.type === 'experience' || item.entry.milestone || item.entry.course
+            ? item.entry.title : item.entry.career || item.entry.level;
+        context.font = getComputedStyle(meta).font;
+        var date = item.entry.milestone || item.entry.course ? item.entry.start : item.entry.end;
+        var labels = item.entry.type === 'experience'
+            ? [item.duration.full, item.duration.compact, item.duration.shortest]
+            : item.entry.career && item.entry.end
+                ? [formatJourneyDateLabel(item.entry), item.entry.start.slice(0, 4) + ' — ' + item.entry.end.slice(0, 4)]
+                : date ? [formatEducationDate(date), date.slice(0, 4)] : [translate('En curso')];
+        meta.textContent = institution && !button.closest('.timeline-event-compact') && item.entry.career && item.entry.end
+            ? labels[0]
+            : labels.find(function(text) {
+                return context.measureText(text).width <= metaWidth;
+            }) || '…';
+        if (dates && dates.clientWidth) {
+            var startDate = dates.querySelector('.timeline-card-start');
+            var endDate = dates.querySelector('.timeline-card-end');
+            context.font = getComputedStyle(startDate).font;
+            var startLabels = [formatJourneyExperienceDate(item.entry.start), formatJourneyExperienceDate(item.entry.start, true)];
+            var endLabels = item.entry.end
+                ? [formatJourneyExperienceDate(item.entry.end), formatJourneyExperienceDate(item.entry.end, true)]
+                : [translate('Actualidad')];
+            startDate.textContent = startLabels.find(function(text) {
+                return context.measureText(text).width <= dates.clientWidth;
+            }) || item.entry.start.slice(0, 4);
+            endDate.textContent = endLabels.find(function(text) {
+                return context.measureText(text).width <= dates.clientWidth;
+            }) || (item.entry.end ? item.entry.end.slice(0, 4) : translate('Hoy'));
+            if (item.height < 60
+                && context.measureText(startDate.textContent).width + context.measureText(endDate.textContent).width + 5 > dates.clientWidth) {
+                var compactStart = startLabels[startLabels.length - 1];
+                var compactEnd = endLabels[endLabels.length - 1];
+                if (context.measureText(compactStart).width + context.measureText(compactEnd).width + 5 <= dates.clientWidth) {
+                    startDate.textContent = compactStart;
+                    endDate.textContent = compactEnd;
+                }
+            }
+            if (context.measureText(startDate.textContent + ' — ' + endDate.textContent).width + 5 <= dates.clientWidth) {
+                startDate.textContent += ' —';
+            } else if (context.measureText(startDate.textContent + ' - ' + endDate.textContent).width + 5 <= dates.clientWidth) {
+                startDate.textContent += ' -';
+            }
+        }
+        if (institution && !button.closest('.timeline-event-compact')) {
+            primary.textContent = primaryText;
+            institution.textContent = item.entry.organization;
+            if (button.scrollHeight <= button.clientHeight) {
+                return;
+            }
+        }
+        fitJourneyText(context, primary, primaryText);
+        if (institution) {
+            fitJourneyText(context, institution, item.entry.organization);
+        }
+    });
+}
+
+function renderJourneyTimeline() {
+    var timeline = document.querySelector('.journey-timeline');
+    var axis = timeline.querySelector('.timeline-axis');
+    var list = timeline.querySelector('.timeline-events');
+    var detail = document.querySelector('#journey-detail');
+    var today = new Date();
+    var todayUTC = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+    var axisStart = Date.UTC(2017, 0, 1);
+    var entries = buildJourneyEntries().filter(function(entry) {
+        return !entry.planned;
+    }).map(function(entry) {
+        var start = Date.parse(entry.start + 'T00:00:00Z');
+        var end = entry.end ? Date.parse(entry.end + 'T00:00:00Z')
+            : entry.type === 'experience' ? Math.max(todayUTC, start) : start;
+        if (!Number.isFinite(start) || !Number.isFinite(end) || end < start) {
+            throw new Error('Invalid date range in journey: ' + entry.title);
+        }
+        if (entry.type === 'experience' && entry.institutionType !== 'public' && entry.institutionType !== 'private') {
+            throw new Error('Invalid institution type in journey: ' + entry.organization);
+        }
+
+        return {
+            entry: entry,
+            start: Math.max(start, axisStart),
+            end: Math.min(end, todayUTC),
+            duration: entry.type === 'experience' ? getJourneyDuration(start, end) : null
+        };
+    }).filter(function(item) {
+        return item.start <= item.end;
+    });
+    var latest = todayUTC;
+    var pixelsPerMillisecond = 160 / (365.2425 * 24 * 60 * 60 * 1000);
+    var axisHeight = (latest - axisStart) * pixelsPerMillisecond;
+    var axisPadding = 64;
+    var minimumCardHeight = 48;
+    var groups = { experience: [], education: [] };
+
+    timeline.style.height = (axisHeight + axisPadding * 2) + 'px';
+    axis.style.top = axisPadding + 'px';
+    axis.style.height = axisHeight + 'px';
+    axis.innerHTML = '<span class="timeline-axis-tooltip" hidden></span>';
+
+    var covidBand = timeline.querySelector('.timeline-covid-band');
+    var covidStart = Math.max(Date.UTC(2020, 2, 16), axisStart);
+    var covidEnd = Math.min(Date.UTC(2020, 6, 1), latest);
+    covidBand.hidden = covidEnd <= covidStart;
+    if (!covidBand.hidden) {
+        covidBand.style.top = (axisPadding + (latest - covidEnd) * pixelsPerMillisecond) + 'px';
+        covidBand.style.height = ((covidEnd - covidStart) * pixelsPerMillisecond) + 'px';
+    }
+
+    for (var year = new Date(axisStart).getUTCFullYear(); year <= new Date(latest).getUTCFullYear(); year++) {
+        var tick = document.createElement('span');
+        tick.className = 'timeline-year';
+        tick.style.top = ((latest - Date.UTC(year, 0, 1)) * pixelsPerMillisecond) + 'px';
+        tick.textContent = year;
+        axis.appendChild(tick);
+    }
+
+    entries.sort(function(first, second) {
+        return second.end - first.end || second.start - first.start;
+    }).forEach(function(item) {
+        item.top = axisPadding + (latest - item.end) * pixelsPerMillisecond;
+        item.height = Math.max((item.end - item.start) * pixelsPerMillisecond, minimumCardHeight);
+        var typeGroups = groups[item.entry.type];
+        var layoutStart = item.entry.type === 'education'
+            ? Math.min(item.start, item.end - minimumCardHeight / pixelsPerMillisecond) : item.start;
+        var group = typeGroups[typeGroups.length - 1];
+        if (!group || item.end < group.start) {
+            group = { lanes: [], items: [], start: layoutStart };
+            typeGroups.push(group);
+        }
+        var lane = group.lanes.findIndex(function(start) {
+            return item.end < start;
+        });
+        if (lane === -1) {
+            lane = group.lanes.length;
+        }
+        group.lanes[lane] = layoutStart;
+        group.start = Math.min(group.start, layoutStart);
+        group.items.push(item);
+        item.lane = lane;
+    });
+
+    Object.keys(groups).forEach(function(type) {
+        groups[type].forEach(function(group, groupIndex, typeGroups) {
+            var nextGroup = typeGroups[groupIndex + 1];
+            group.items.forEach(function(item, index) {
+                // A minimum-height card must not cover the next non-overlapping period.
+                var nextInLane = group.items.slice(index + 1).find(function(next) {
+                    return next.lane === item.lane;
+                });
+                var nextTop = nextInLane ? nextInLane.top : Infinity;
+                if (nextGroup) {
+                    nextTop = Math.min(nextTop, nextGroup.items[0].top);
+                }
+                item.height = Math.min(item.height, nextTop - item.top);
+                if (item.entry.type === 'education' && !item.entry.end) {
+                    // Trim small marker overlaps so adjacent dates can use the full column.
+                    var nearby = group.items.find(function(other) {
+                        var gap = other.top - item.top;
+                        return gap >= minimumCardHeight - 8 && gap < item.height;
+                    });
+                    if (nearby) {
+                        item.height = nearby.top - item.top;
+                    }
+                }
+                item.lanes = group.lanes.length;
+                item.laneStart = item.lane;
+                item.laneEnd = item.lane + 1;
+            });
+            // Expand into neighboring lanes only when no overlapping card occupies them.
+            group.items.forEach(function(item) {
+                var overlapping = group.items.filter(function(other) {
+                    return other !== item && item.top < other.top + other.height
+                        && other.top < item.top + item.height;
+                });
+                while (item.laneStart > 0 && !overlapping.some(function(other) {
+                    return other.laneStart < item.laneStart && other.laneEnd >= item.laneStart;
+                })) {
+                    item.laneStart--;
+                }
+                while (item.laneEnd < item.lanes && !overlapping.some(function(other) {
+                    return other.laneStart <= item.laneEnd && other.laneEnd > item.laneEnd;
+                })) {
+                    item.laneEnd++;
+                }
+            });
+        });
+    });
+
+    list.innerHTML = entries.map(function(item, index) {
+        var entry = item.entry;
+        var dateLabel = formatJourneyDateLabel(entry);
+        var durationLabel = item.duration ? item.duration.full : translate('Hito');
+        var institutionLabel = entry.institutionType === 'public' ? translate('Institución pública')
+            : entry.institutionType === 'private' ? translate('Institución privada') : '';
+        var primaryLabel = entry.type === 'experience' || entry.milestone || entry.course ? entry.title : entry.career || entry.level;
+        var metaLabel = entry.type === 'experience' ? durationLabel
+            : entry.milestone || entry.course ? formatEducationDate(entry.start)
+            : entry.career && entry.end ? dateLabel
+            : entry.end ? formatEducationDate(entry.end) : translate('En curso');
+        var sectorLabel = entry.sector ? 'Sector: ' + translate(entry.sector) : '';
+        var icon = entry.type === 'experience' ? getJourneySectorIcon(entry.sector)
+            : entry.milestone ? 'workspace_premium' : entry.course ? 'school' : '';
+        return `
+            <li class="timeline-event timeline-event-${entry.type}${entry.institutionType ? ' timeline-event-' + entry.institutionType : ''}${entry.milestone ? ' timeline-event-milestone' : ''}${entry.course ? ' timeline-event-course' : ''}${item.height < 52 ? ' timeline-event-compact' : ''}${item.height < 36 ? ' timeline-event-short' : ''}${item.height < 18 ? ' timeline-event-tiny' : ''}"
+                style="--event-top: ${item.top}px; --event-height: ${item.height}px; --lane: ${item.laneStart}; --lane-span: ${item.laneEnd - item.laneStart}; --lanes: ${item.lanes}">
+                <button class="timeline-card" type="button" data-journey-index="${index}"
+                    aria-label="${escapeHTML([translate(entry.course ? 'Curso' : entry.milestone ? 'Hito' : entry.type === 'education' ? 'Educación' : 'Experiencia') + ': ' + primaryLabel, entry.organization, institutionLabel, sectorLabel, dateLabel, item.duration ? durationLabel : ''].filter(Boolean).join(', '))}"
+                    title="${escapeHTML([primaryLabel, entry.organization, institutionLabel, sectorLabel, dateLabel, item.duration ? durationLabel : ''].filter(Boolean).join(' · '))}">
+                    <span class="timeline-card-heading">
+                        ${icon ? `<span class="material-symbols-outlined timeline-card-icon" aria-hidden="true">${escapeHTML(icon)}</span>` : ''}
+                        <span class="timeline-card-label">${escapeHTML(primaryLabel)}</span>
+                    </span>
+                    ${entry.type === 'education' && !entry.milestone && !entry.course ? `<span class="timeline-card-institution">${escapeHTML(entry.organization)}</span>` : ''}
+                    <span class="timeline-card-meta">${escapeHTML(metaLabel)}</span>
+                    ${entry.type === 'experience' ? `
+                        <span class="timeline-card-dates" aria-hidden="true">
+                            <span class="timeline-card-start">${escapeHTML(formatJourneyExperienceDate(entry.start))} —</span>
+                            <span class="timeline-card-end">${escapeHTML(entry.end ? formatJourneyExperienceDate(entry.end) : translate('Actualidad'))}</span>
+                        </span>
+                    ` : ''}
+                </button>
+            </li>
+        `;
+    }).join('');
+
+    if (journeyResizeObserver) {
+        journeyResizeObserver.disconnect();
+    }
+    journeyResizeObserver = new ResizeObserver(function() {
+        fitJourneyCardLabels(list, entries);
+    });
+    journeyResizeObserver.observe(timeline);
+    list.querySelectorAll('.timeline-card').forEach(function(button) {
+        journeyResizeObserver.observe(button);
+    });
+
+    list.onclick = function(event) {
+        var button = event.target.closest('[data-journey-index]');
+        if (!button) {
+            return;
+        }
+        var item = entries[Number(button.getAttribute('data-journey-index'))];
+        var entry = item.entry;
+        var tags = (entry.tags || []).map(function(tag) {
+            return `<span class="timeline-tag">${escapeHTML(tag)}</span>`;
+        });
+        if (entry.extraSkillCount) {
+            tags.push(`<span class="timeline-tag">+${entry.extraSkillCount} ${translate('habilidades')}</span>`);
+        }
+
+        detail.querySelector('.journey-detail-content').innerHTML = `
+            <span class="timeline-date">${escapeHTML(formatJourneyDateLabel(entry))}</span>
+            ${item.duration ? `<span class="timeline-date">${translate('Duración')}: ${escapeHTML(item.duration.full)}</span>` : ''}
+            ${entry.type === 'education' ? `<span class="timeline-type timeline-type-education">${translate(entry.course ? 'Curso' : entry.milestone ? 'Hito' : 'Educación')}</span>` : ''}
+            ${entry.institutionType ? `<span class="timeline-type timeline-type-${entry.institutionType}">${translate(entry.institutionType === 'public' ? 'Institución pública' : 'Institución privada')}</span>` : ''}
+            <h3 id="journey-detail-title">${escapeHTML(entry.title)}</h3>
+            <p class="timeline-organization">${escapeHTML(entry.organization)}</p>
+            <p class="timeline-description">${escapeHTML(entry.description || '')}</p>
+            <div class="timeline-tags">${tags.join('')}</div>
+        `;
+        detail.showModal();
+    };
+    detail.onkeydown = function(event) {
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            detail.close();
+        }
+    };
+
+    axis.onpointermove = function(event) {
+        var offset = Math.max(0, Math.min(axisHeight, event.clientY - axis.getBoundingClientRect().top));
+        var date = new Date(latest - offset / pixelsPerMillisecond);
+        var tooltip = axis.querySelector('.timeline-axis-tooltip');
+        tooltip.textContent = new Intl.DateTimeFormat(currentLanguage === 'es' ? 'es-PE' : 'en-GB', {
+            month: 'long', year: 'numeric', timeZone: 'UTC'
+        }).format(date);
+        tooltip.style.top = offset + 'px';
+        tooltip.hidden = false;
+    };
+    axis.onpointerleave = function() {
+        axis.querySelector('.timeline-axis-tooltip').hidden = true;
+    };
+}

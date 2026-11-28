@@ -1,0 +1,182 @@
+/* Dark theme overrides */
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --colour-primary-ultradark: #F2F6F8;
+    --colour-primary-dark: #D8E7EF;
+    --colour-primary: #A8D4EA;
+    --colour-primary-light: #82B4CF;
+    --colour-primary-ultralight: #344D5C;
+    --colour-secondary-dark: #DAE6EB;
+    --colour-secondary: #B8CBD5;
+    --colour-secondary-ultralight: #243744;
+    --text-colour-primary: #F2F6F8;
+    --colour-course: #A9C0C8;
+    --colour-course-dark: #D4E5EA;
+    --colour-course-light: #394F59;
+    --colour-course-border: #718892;
+    --surface: #1C2C38;
+    --page-background: #101B24;
+    --panel-bg: #263B49;
+    --panel-muted: #314957;
+    --panel-border: #647D8B;
+    --metric-bg: #355769;
+    --metric-ink: #F4FAFA;
+    --map-experience: #368CA1;
+    --map-other: #425665;
+}
+
+html[data-theme="dark"] .contenedor .header {
+    background: #142532;
+}
+
+html[data-theme="dark"] .contenedor .header .social .media button {
+    color: #193D50;
+}
+
+html[data-theme="dark"] .contenedor .main,
+html[data-theme="dark"] :where(.contenedor .main .dashboard-toolbar .dashboard-search) input,
+html[data-theme="dark"] :where(.contenedor .main .dashboard-filters) select,
+html[data-theme="dark"] :where(.contenedor .main .dashboard-filters) button {
+    background: var(--surface);
+}
+
+html[data-theme="dark"] :where(.contenedor .main) .dashboard-result,
+html[data-theme="dark"] :where(.contenedor .main) .course-subject,
+html[data-theme="dark"] :where(.contenedor .main) #journey-detail,
+html[data-theme="dark"] :where(.contenedor) #profile-photo-dialog {
+    background: var(--panel-muted);
+}
+
+html[data-theme="dark"] .contenedor .footer,
+html[data-theme="dark"] :where(.contenedor .main .summary-highlights) .experience-metric,
+html[data-theme="dark"] :where(.contenedor .main .summary-highlights) .institution-summary,
+html[data-theme="dark"] :where(.contenedor .main .dashboard-content) .map-panel,
+html[data-theme="dark"] :where(.contenedor .main .dashboard-result-details .detail-chips) .detail-chip {
+    border-color: var(--panel-border);
+    background: var(--panel-muted);
+}
+
+html[data-theme="dark"] :where(.contenedor .main .summary-highlights) .experience-metric {
+    border-color: var(--panel-border);
+    border-left-color: var(--colour-primary);
+    background: var(--metric-bg);
+}
+
+html[data-theme="dark"] .contenedor .footer {
+    box-shadow: 0 -1px 0 #425563;
+}
+
+html[data-theme="dark"] .contenedor .footer button[state="activated"],
+html[data-theme="dark"] :where(.contenedor .main #journey-detail form) button,
+html[data-theme="dark"] :where(.contenedor #profile-photo-dialog form) button {
+    border-color: #4F899B;
+    background: #295568;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] :where(.contenedor .main .dashboard-content) .dashboard-result-toggle:hover,
+html[data-theme="dark"] :where(.contenedor .main .dashboard-content) .dashboard-result-toggle[aria-expanded="true"] {
+    background: #405E6E;
+}
+
+html[data-theme="dark"] :where(.contenedor .main .course-subject-summary) .course-subject:hover,
+html[data-theme="dark"] :where(.contenedor .main .course-subject-summary) .course-subject[aria-pressed="true"] {
+    background: var(--colour-course-light);
+}
+
+html[data-theme="dark"] :where(.contenedor .main .dashboard-result-details .skill-chips) .skill-chip {
+    border-color: #476B68;
+    background: #263F3D;
+    color: #B6DDD4;
+}
+
+html[data-theme="dark"] :where(.contenedor .main .map-panel) .geovisor {
+    background: #253A47;
+}
+
+html[data-theme="dark"] :where(.contenedor .main .map-panel .geovisor) .leaflet-control-attribution {
+    background: #223541;
+    color: #C8D9E1;
+}
+
+html[data-theme="dark"] :where(.contenedor .main .map-panel .geovisor .leaflet-control-attribution) a {
+    color: #82C7D9;
+}
+
+html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-timeline .timeline-axis) .timeline-axis-tooltip {
+    background: #295568;
+}
+
+html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-content .journey-timeline) .timeline-covid-band {
+    color: #F1D5BC;
+}
+
+html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-timeline) .timeline-covid-band span {
+    background: #4B372A;
+    color: #F1D5BC;
+}
+
+html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-legend) .journey-legend-private::before {
+    background: #29434E;
+}
+
+html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-legend) .journey-legend-public::before {
+    border-color: #A8B5EA;
+    background: #343B58;
+}
+
+html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-legend) .journey-legend-education::before {
+    background: #4A402C;
+}
+
+html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-legend) .journey-legend-milestone::before {
+    border-color: #D6B574;
+    background: #413C30;
+}
+
+html[data-theme="dark"] :where(.contenedor .main #sec-journey #journey-detail .journey-detail-content) .timeline-type {
+    background: #29434E;
+    color: #E5EFF4;
+}
+
+html[data-theme="dark"] :where(.contenedor .main #sec-journey #journey-detail .journey-detail-content) .timeline-type-education {
+    background: #4A402C;
+    color: #F1D5A2;
+}
+
+html[data-theme="dark"] :where(.contenedor .main #sec-journey #journey-detail .journey-detail-content) .timeline-type-public {
+    background: #343B58;
+    color: #D9E0FF;
+}
+
+html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-timeline .timeline-events) .timeline-card {
+    background: #29434E;
+}
+
+html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-timeline .timeline-events) .timeline-event-public .timeline-card {
+    background: #343B58;
+    border-color: #A8B5EA;
+}
+
+html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-timeline .timeline-events) .timeline-event-education .timeline-card {
+    background: #4A402C;
+}
+
+html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-timeline .timeline-events) .timeline-event-milestone .timeline-card {
+    background: #413C30;
+    border-color: #D6B574;
+}
+
+html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-timeline .timeline-events) .timeline-event-course .timeline-card {
+    background: var(--colour-course-light);
+}
+
+html[data-theme="dark"] :where(.contenedor .main #sec-journey .timeline-card-heading) .timeline-card-icon {
+    color: #E1C48A;
+}
+
+html[data-theme="dark"] :where(.contenedor .main #sec-journey .timeline-event-course .timeline-card-heading) .timeline-card-icon {
+    color: var(--colour-course-dark);
+}
+
