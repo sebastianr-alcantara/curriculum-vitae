@@ -1,8 +1,35 @@
 // Context selection is retained when the timeline is rebuilt for language changes.
 var journeyResizeObserver;
 var journeyPhoneCentered = false;
+var journeyPhoneZoom = 5;
+var journeyPhoneMaxWidth = 0;
 var selectedJourneyContext = null;
 var journeyContextTrigger = null;
+
+// Adjust only the phone timeline's width, keeping the visible horizontal position.
+function updateJourneyPhoneZoom() {
+    var content = document.querySelector('.journey-content');
+    if (!window.matchMedia('(max-width: 600px)').matches || !content.clientWidth) {
+        return;
+    }
+    var timeline = document.querySelector('.journey-timeline');
+    var maxWidth = Math.max(content.clientWidth, journeyPhoneMaxWidth);
+    var width = content.clientWidth + (maxWidth - content.clientWidth) * journeyPhoneZoom / 5;
+    var oldWidth = timeline.getBoundingClientRect().width;
+    var center = oldWidth ? (content.scrollLeft + content.clientWidth / 2) / oldWidth : 0.5;
+    var widthValue = width + 'px';
+    if (timeline.style.getPropertyValue('--journey-phone-width') !== widthValue) {
+        timeline.style.setProperty('--journey-phone-width', widthValue);
+        if (journeyPhoneCentered) {
+            content.scrollLeft = center * width - content.clientWidth / 2;
+        }
+    }
+    var canZoom = maxWidth > content.clientWidth;
+    document.querySelector('#journey-zoom-out').disabled = !canZoom || journeyPhoneZoom === 0;
+    document.querySelector('#journey-zoom-in').disabled = !canZoom || journeyPhoneZoom === 5;
+    document.querySelector('#journey-zoom-level').textContent = Math.round(width / maxWidth * 100) + '%';
+    document.querySelector('.journey-scroll-hint').hidden = !canZoom || journeyPhoneZoom === 0;
+}
 
 function renderJourneyContextPanel() {
     var panel = document.querySelector('#journey-context-detail');
@@ -64,8 +91,9 @@ function positionJourneyContextPanel(scrollIntoView) {
         panel.style.left = '';
         panel.style.width = '';
     }
-    var visibleTop = document.querySelector('.journey-legend').getBoundingClientRect().bottom + 8;
-    var visibleBottom = content.getBoundingClientRect().bottom - 8;
+    var contentRect = content.getBoundingClientRect();
+    var visibleTop = Math.max(contentRect.top, document.querySelector('.journey-legend').getBoundingClientRect().bottom) + 8;
+    var visibleBottom = contentRect.bottom - 8;
     panel.style.maxHeight = 'min(23rem, 65vh, ' + Math.max(0, visibleBottom - visibleTop) + 'px)';
     var triggerRect = trigger.getBoundingClientRect();
     var timelineRect = timeline.getBoundingClientRect();
@@ -94,6 +122,14 @@ function selectJourneyContext(context, trigger) {
 function initializeJourneyContexts() {
     document.querySelector('.journey-content').addEventListener('scroll', function() {
         positionJourneyContextPanel(false);
+    });
+    document.querySelector('#journey-zoom-out').addEventListener('click', function() {
+        journeyPhoneZoom = Math.max(0, journeyPhoneZoom - 1);
+        updateJourneyPhoneZoom();
+    });
+    document.querySelector('#journey-zoom-in').addEventListener('click', function() {
+        journeyPhoneZoom = Math.min(5, journeyPhoneZoom + 1);
+        updateJourneyPhoneZoom();
     });
     document.querySelectorAll('#show-covid-context, #show-el-nino-context').forEach(function(control) {
         control.addEventListener('click', function() {
@@ -625,7 +661,7 @@ function renderJourneyTimeline() {
 
     // Reserve a readable width per lane on phones without changing the time scale.
     var maxLanes = Math.max(1, ...entries.map(function(item) { return item.lanes; }));
-    timeline.style.setProperty('--journey-phone-width', (64 + maxLanes * 2 * 164) + 'px');
+    journeyPhoneMaxWidth = 64 + maxLanes * 2 * 164;
 
     list.innerHTML = entries.map(function(item, index) {
         var entry = item.entry;
@@ -664,6 +700,7 @@ function renderJourneyTimeline() {
         `;
     }).join('');
 
+    updateJourneyPhoneZoom();
     if (journeyResizeObserver) {
         journeyResizeObserver.disconnect();
     }
@@ -671,9 +708,12 @@ function renderJourneyTimeline() {
         var content = document.querySelector('.journey-content');
         if (!window.matchMedia('(max-width: 600px)').matches) {
             journeyPhoneCentered = false;
-        } else if (!journeyPhoneCentered && content.clientWidth) {
-            content.scrollLeft = (content.scrollWidth - content.clientWidth) / 2;
-            journeyPhoneCentered = true;
+        } else {
+            updateJourneyPhoneZoom();
+            if (!journeyPhoneCentered && content.clientWidth) {
+                content.scrollLeft = (content.scrollWidth - content.clientWidth) / 2;
+                journeyPhoneCentered = true;
+            }
         }
         fitJourneyCardLabels(list, entries);
         positionJourneyContextPanel(false);

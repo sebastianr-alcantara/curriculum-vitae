@@ -696,6 +696,21 @@ body {
     gap: 0.35rem 0.75rem;
 }
 
+:where(.contenedor .main #sec-journey .journey-content .journey-legend) .journey-zoom {
+    display: none;
+}
+
+:where(.contenedor .main #sec-journey .journey-content .journey-legend .journey-zoom) button {
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    justify-content: center;
+}
+
+:where(.contenedor .main #sec-journey .journey-content .journey-legend .journey-zoom) button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
 :where(.contenedor .main #sec-journey .journey-content .journey-legend .journey-legend-group) span {
     display: inline-flex;
     align-items: center;
@@ -1265,13 +1280,24 @@ body {
         left: 0;
     }
 
-    :where(.contenedor .main #sec-journey .journey-content .journey-legend) .journey-scroll-hint {
+    :where(.contenedor .main #sec-journey .journey-content .journey-legend) .journey-zoom {
+        display: flex;
+        grid-column: 1 / -1;
+    }
+
+    :where(.contenedor .main #sec-journey .journey-content .journey-legend) .journey-scroll-hint:not([hidden]) {
         display: block;
         grid-column: 1 / -1;
     }
 
     :where(.contenedor .main #sec-journey .journey-content) .journey-timeline {
         min-width: var(--journey-phone-width);
+    }
+}
+
+@media (max-width: 600px) and (max-height: 700px) {
+    :where(.contenedor .main #sec-journey .journey-content) .journey-legend {
+        top: auto;
     }
 }
 

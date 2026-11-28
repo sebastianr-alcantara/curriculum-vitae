@@ -154,9 +154,15 @@
                             <button id="show-covid-context" type="button" aria-pressed="true" aria-controls="timeline-covid-context"><span class="journey-legend-covid">COVID-19</span></button>
                             <button id="show-el-nino-context" type="button" aria-pressed="true" aria-controls="timeline-el-nino-context"><span class="journey-legend-el-nino">Lluvias intensas · FEN</span></button>
                         </div>
+                        <div class="journey-legend-group journey-zoom" role="group" aria-label="Zoom de trayectoria">
+                            <strong>Zoom</strong>
+                            <button id="journey-zoom-out" type="button" aria-label="Alejar trayectoria" aria-controls="journey-timeline">−</button>
+                            <output id="journey-zoom-level" aria-label="Nivel de zoom" aria-live="polite">100%</output>
+                            <button id="journey-zoom-in" type="button" aria-label="Acercar trayectoria" aria-controls="journey-timeline">+</button>
+                        </div>
                         <p class="journey-scroll-hint">Desliza horizontalmente para ver toda la trayectoria.</p>
                     </div>
-                    <div class="journey-timeline">
+                    <div id="journey-timeline" class="journey-timeline">
                         <section id="journey-context-detail" class="journey-context-detail" aria-labelledby="journey-context-title" tabindex="-1" hidden>
                             <button class="journey-context-close" type="button">Cerrar</button>
                             <div class="journey-context-content"></div>
