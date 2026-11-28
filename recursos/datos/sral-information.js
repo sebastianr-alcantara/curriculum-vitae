@@ -31,6 +31,7 @@ var englishText = {
     'Mi trayectoria': 'My journey',
     'Desde 2017, mi formación en Ingeniería Geográfica y experiencia en GIS, drenaje pluvial, catastro y desarrollo inmobiliario. Selecciona un periodo para conocer sus detalles.': 'Since 2017, my geographical engineering education and experience in GIS, stormwater drainage, land records and property development. Select a period to learn more.',
     'Leyenda de trayectoria': 'Journey legend',
+    'Desliza horizontalmente para ver toda la trayectoria.': 'Swipe horizontally to see the full timeline.',
     'Experiencia': 'Experience',
     'Formación y logros': 'Education and achievements',
     'Educación': 'Education',

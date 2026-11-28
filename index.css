@@ -632,6 +632,10 @@ body {
     border-radius: 0.25rem;
 }
 
+:where(.contenedor .main #sec-journey .journey-content .journey-legend) .journey-scroll-hint {
+    display: none;
+}
+
 :where(.contenedor .main #sec-journey .journey-content) .journey-context-detail {
     position: absolute;
     z-index: 6;
@@ -1249,6 +1253,25 @@ body {
     .contenedor .footer button[state="activated"],
     .contenedor .footer button[state="deactivated"] {
         padding: 0.45rem 0.75rem;
+    }
+}
+
+@media (max-width: 600px) {
+    :where(.contenedor .main #sec-journey) .journey-content {
+        overflow-x: auto;
+    }
+
+    :where(.contenedor .main #sec-journey .journey-content) .journey-legend {
+        left: 0;
+    }
+
+    :where(.contenedor .main #sec-journey .journey-content .journey-legend) .journey-scroll-hint {
+        display: block;
+        grid-column: 1 / -1;
+    }
+
+    :where(.contenedor .main #sec-journey .journey-content) .journey-timeline {
+        min-width: var(--journey-phone-width);
     }
 }
 

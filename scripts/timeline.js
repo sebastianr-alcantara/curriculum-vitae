@@ -1,5 +1,6 @@
 // Context selection is retained when the timeline is rebuilt for language changes.
 var journeyResizeObserver;
+var journeyPhoneCentered = false;
 var selectedJourneyContext = null;
 var journeyContextTrigger = null;
 
@@ -56,6 +57,13 @@ function positionJourneyContextPanel(scrollIntoView) {
     journeyContextTrigger = trigger;
     var timeline = document.querySelector('.journey-timeline');
     var content = document.querySelector('.journey-content');
+    if (window.matchMedia('(max-width: 600px)').matches) {
+        panel.style.left = (content.scrollLeft + 8) + 'px';
+        panel.style.width = Math.max(0, content.clientWidth - 16) + 'px';
+    } else {
+        panel.style.left = '';
+        panel.style.width = '';
+    }
     var visibleTop = document.querySelector('.journey-legend').getBoundingClientRect().bottom + 8;
     var visibleBottom = content.getBoundingClientRect().bottom - 8;
     panel.style.maxHeight = 'min(23rem, 65vh, ' + Math.max(0, visibleBottom - visibleTop) + 'px)';
@@ -84,6 +92,9 @@ function selectJourneyContext(context, trigger) {
 }
 
 function initializeJourneyContexts() {
+    document.querySelector('.journey-content').addEventListener('scroll', function() {
+        positionJourneyContextPanel(false);
+    });
     document.querySelectorAll('#show-covid-context, #show-el-nino-context').forEach(function(control) {
         control.addEventListener('click', function() {
             control.setAttribute('aria-pressed', String(control.getAttribute('aria-pressed') !== 'true'));
@@ -612,6 +623,10 @@ function renderJourneyTimeline() {
         });
     });
 
+    // Reserve a readable width per lane on phones without changing the time scale.
+    var maxLanes = Math.max(1, ...entries.map(function(item) { return item.lanes; }));
+    timeline.style.setProperty('--journey-phone-width', (64 + maxLanes * 2 * 164) + 'px');
+
     list.innerHTML = entries.map(function(item, index) {
         var entry = item.entry;
         var dateLabel = formatJourneyDateLabel(entry);
@@ -653,6 +668,13 @@ function renderJourneyTimeline() {
         journeyResizeObserver.disconnect();
     }
     journeyResizeObserver = new ResizeObserver(function() {
+        var content = document.querySelector('.journey-content');
+        if (!window.matchMedia('(max-width: 600px)').matches) {
+            journeyPhoneCentered = false;
+        } else if (!journeyPhoneCentered && content.clientWidth) {
+            content.scrollLeft = (content.scrollWidth - content.clientWidth) / 2;
+            journeyPhoneCentered = true;
+        }
         fitJourneyCardLabels(list, entries);
         positionJourneyContextPanel(false);
     });
