@@ -337,10 +337,10 @@ function getDefaultStyle(feature) {
     var dark = document.documentElement.getAttribute('data-theme') === 'dark';
     
     return {
-        color: isSelected ? '#D6A84F' : dark ? '#A8BEC9' : '#102A43',
+        color: isSelected ? (dark ? '#F3FAFC' : '#102A3A') : dark ? '#A7BFCA' : '#294653',
         weight: isSelected ? 3 : 1,
-        fillColor: tieneExperiencia ? (dark ? '#368CA1' : '#176B87') : (dark ? '#425665' : '#DCE7ED'),
-        fillOpacity: tieneExperiencia ? 0.82 : 0.55,
+        fillColor: tieneExperiencia ? (dark ? '#83A9BB' : '#53758A') : (dark ? '#465C65' : '#DCE5E7'),
+        fillOpacity: tieneExperiencia ? 1 : 0.55,
         className: tieneExperiencia ? '' : 'department-without-experience'
     };
 }

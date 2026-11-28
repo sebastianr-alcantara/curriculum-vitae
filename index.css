@@ -893,18 +893,11 @@ body {
     margin: auto;
 }
 
-
-
 :where(.contenedor .main #sec-journey #journey-detail .journey-detail-content) .timeline-type {
     align-self: flex-start;
     padding: 0.2rem 0.45rem;
     border-radius: 1rem;
 }
-
-
-
-
-
 
 :where(.contenedor .main #sec-journey #journey-detail .journey-detail-content) .timeline-tags {
     display: flex;
@@ -948,42 +941,9 @@ body {
     cursor: pointer;
 }
 
-
 .contenedor .header .social .preferences button:focus-visible {
     outline-offset: 2px;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* ============================== */
 /* RESPONSIVE DESIGN              */
