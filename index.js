@@ -79,6 +79,14 @@ function changeSectionView(buttonIDSelected, sectionIDSelected) {
 // Initialize the static-page components after their DOM elements exist.
 document.addEventListener('DOMContentLoaded', () => {
     initializePreferences();
+    const headerToggle = document.querySelector('.header-toggle');
+    headerToggle.addEventListener('click', function() {
+        const expanded = headerToggle.getAttribute('aria-expanded') === 'true';
+        headerToggle.setAttribute('aria-expanded', String(!expanded));
+        if (document.querySelector('#sec-summary').getAttribute('state') === 'activated') {
+            requestAnimationFrame(fitSummaryMap);
+        }
+    });
     const photoDialog = document.querySelector('#profile-photo-dialog');
     document.querySelector('.profile').addEventListener('click', function() {
         photoDialog.showModal();

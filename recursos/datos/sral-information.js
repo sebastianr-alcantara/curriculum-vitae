@@ -1,5 +1,6 @@
 // English translations keyed by the original Spanish labels and descriptions.
 var englishText = {
+    'Detalles del perfil': 'Profile details',
     'Ingeniero Geógrafo': 'Geographical Engineer',
     'GIS | Drenaje Pluvial | Inmobiliario': 'GIS | Stormwater Drainage | Property Development',
     'Lima, Perú': 'Lima, Peru',

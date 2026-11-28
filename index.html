@@ -16,15 +16,16 @@
 <body>
     <div id="contenedor" class="contenedor">
         <header class="header">
-            <button class="profile" type="button" aria-label="Ver foto de perfil ampliada" aria-haspopup="dialog">
+            <button class="header-toggle" type="button" aria-label="Detalles del perfil" aria-expanded="false" aria-controls="header-profile header-career header-specialization header-social"></button>
+            <button id="header-profile" class="profile" type="button" aria-label="Ver foto de perfil ampliada" aria-haspopup="dialog">
                 <img src="recursos/imagenes/profile-photo.png" alt="Foto de Sebastián Alcántara">
             </button>
             <div class="professional">
                 <span class="name">Sebastián Alcántara</span>
-                <span class="career">Ingeniero Geógrafo</span>
-                <span class="specialization">GIS | Drenaje Pluvial | Inmobiliario</span>
+                <span id="header-career" class="career">Ingeniero Geógrafo</span>
+                <span id="header-specialization" class="specialization">GIS | Drenaje Pluvial | Inmobiliario</span>
             </div>
-            <div class="social">
+            <div id="header-social" class="social">
                 <div class="media">
                     <button class="linkedin" onclick="window.open('https://linkedin.com/in/sebastianr-alcantara', '_blank')">
                         <i class="fa-brands fa-linkedin-in"></i>
