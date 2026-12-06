@@ -30,7 +30,7 @@ var englishText = {
     'Cursos y horas por tema': 'Courses and hours by subject',
     'Resultados de cursos y diplomados': 'Course and diploma results',
     'Mi trayectoria': 'My journey',
-    'Desde 2017, mi formación en Ingeniería Geográfica y experiencia en GIS, drenaje pluvial, catastro y desarrollo inmobiliario. Selecciona un periodo para conocer sus detalles.': 'Since 2017, my geographical engineering education and experience in GIS, stormwater drainage, land records and property development. Select a period to learn more.',
+    'Desde 2017, mi formación en Ingeniería Geográfica y experiencia en GIS, drenaje pluvial, catastro y desarrollo inmobiliario.': 'Since 2017, my geographical engineering education and experience in GIS, stormwater drainage, land records and property development.',
     'Leyenda de trayectoria': 'Journey legend',
     'Pellizca para zoom; desliza para recorrer. Teclado: + / -.': 'Pinch to zoom; swipe to navigate. Keyboard: + / -.',
     'Experiencia': 'Experience',
