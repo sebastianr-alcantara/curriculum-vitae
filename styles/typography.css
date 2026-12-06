@@ -141,7 +141,19 @@ body {
     text-align: left;
 }
 
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .course-summary .course-type-summary) .course-type {
+    font: inherit;
+    font-size: 0.65rem;
+    line-height: 1.4;
+    text-align: left;
+}
+
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .course-summary .course-subject-summary .course-subject) .course-subject-name {
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .course-summary .course-type-summary .course-type) .course-type-name {
     font-size: 0.78rem;
     font-weight: 700;
 }
@@ -149,6 +161,16 @@ body {
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .course-summary .course-subject-summary .course-subject .course-subject-hours) strong {
     font-size: 1.7rem;
     line-height: 1;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .course-summary .course-type-summary .course-type) .course-type-hours strong {
+    font-size: 1.7rem;
+    line-height: 1;
+}
+
+:where(.contenedor .main #sec-journey .journey-content .journey-timeline) .timeline-education-headings {
+    font-size: 0.68rem;
+    font-weight: 700;
 }
 
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .dashboard-results .dashboard-result) .dashboard-result-toggle {

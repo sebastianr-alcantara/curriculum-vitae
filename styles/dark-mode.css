@@ -19,6 +19,9 @@ html[data-theme="dark"] {
     --colour-course-dark: #E3F8FF;
     --colour-course-light: #20546A;
     --colour-course-border: #69B4D0;
+    --colour-diploma: #A7D4A8;
+    --colour-diploma-dark: #E1F4E1;
+    --colour-diploma-light: #345B3A;
     --colour-education: #E5D69E;
     --colour-education-bg: #504D38;
     --colour-milestone: #F5D46F;
@@ -52,12 +55,17 @@ html[data-theme="dark"] :where(.contenedor .main .dashboard-filters) button {
 
 html[data-theme="dark"] :where(.contenedor .main) .dashboard-result,
 html[data-theme="dark"] :where(.contenedor .main) .course-subject,
+html[data-theme="dark"] :where(.contenedor .main) .course-type,
 html[data-theme="dark"] :where(.contenedor .main) #journey-detail,
 html[data-theme="dark"] :where(.contenedor) #profile-photo-dialog {
     background: var(--panel-muted);
 }
 
 html[data-theme="dark"] :where(.contenedor .main) .course-subject {
+    background: #253F50;
+}
+
+html[data-theme="dark"] :where(.contenedor .main) .course-type {
     background: #253F50;
 }
 
@@ -96,6 +104,11 @@ html[data-theme="dark"] :where(.contenedor .main .dashboard-content) .dashboard-
 
 html[data-theme="dark"] :where(.contenedor .main .course-subject-summary) .course-subject:hover,
 html[data-theme="dark"] :where(.contenedor .main .course-subject-summary) .course-subject[aria-pressed="true"] {
+    background: var(--colour-course-light);
+}
+
+html[data-theme="dark"] :where(.contenedor .main .course-type-summary) .course-type:hover,
+html[data-theme="dark"] :where(.contenedor .main .course-type-summary) .course-type[aria-pressed="true"] {
     background: var(--colour-course-light);
 }
 
@@ -200,6 +213,10 @@ html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-timeline 
     background: var(--colour-course-light);
 }
 
+html[data-theme="dark"] :where(.contenedor .main #sec-journey .journey-timeline .timeline-events) .timeline-event-diploma .timeline-card {
+    background: var(--colour-diploma-light);
+}
+
 html[data-theme="dark"] :where(.contenedor .main #sec-journey .timeline-card-heading) .timeline-card-icon {
     color: #D1E6F3;
 }
@@ -210,5 +227,9 @@ html[data-theme="dark"] :where(.contenedor .main #sec-journey .timeline-event-mi
 
 html[data-theme="dark"] :where(.contenedor .main #sec-journey .timeline-event-course .timeline-card-heading) .timeline-card-icon {
     color: var(--colour-course-dark);
+}
+
+html[data-theme="dark"] :where(.contenedor .main #sec-journey .timeline-event-diploma .timeline-card-heading) .timeline-card-icon {
+    color: var(--colour-diploma-dark);
 }
 

@@ -247,6 +247,7 @@ function buildJourneyEntries() {
             entries.push({
                 type: 'education',
                 milestone: true,
+                academic: true,
                 start: undergraduate.admission,
                 dateLabel: formatJourneyExperienceDate(undergraduate.admission),
                 title: 'Ingreso a la universidad',
@@ -261,6 +262,7 @@ function buildJourneyEntries() {
             entries.push({
                 type: 'education',
                 milestone: true,
+                academic: true,
                 start: undergraduate.bachelor,
                 title: 'Grado de bachiller',
                 organization: undergraduate.university,
@@ -274,6 +276,7 @@ function buildJourneyEntries() {
             entries.push({
                 type: 'education',
                 milestone: true,
+                academic: true,
                 start: undergraduate.title,
                 title: 'Título profesional',
                 organization: undergraduate.university,
@@ -299,6 +302,8 @@ function buildJourneyEntries() {
         undergraduate.academic_mobility.forEach(function(mobility) {
             entries.push({
                 type: 'education',
+                milestone: true,
+                academic: true,
                 start: mobility.start,
                 end: mobility.end,
                 title: 'Movilidad académica',
@@ -314,6 +319,7 @@ function buildJourneyEntries() {
         entries.push({
             type: 'education',
             course: true,
+            diploma: course.course_type === 'diploma',
             start: course.date.length === 7 ? course.date + '-01' : course.date,
             title: course.name,
             organization: course.institution,
@@ -526,6 +532,9 @@ function renderJourneyTimeline() {
         if (!Number.isFinite(start) || !Number.isFinite(end) || end < start) {
             throw new Error('Invalid date range in journey: ' + entry.title);
         }
+        if (entry.milestone) {
+            end = start;
+        }
         if (entry.type === 'experience' && entry.institutionType !== 'public' && entry.institutionType !== 'private') {
             throw new Error('Invalid institution type in journey: ' + entry.organization);
         }
@@ -542,9 +551,12 @@ function renderJourneyTimeline() {
     var latest = todayUTC;
     var pixelsPerMillisecond = 160 / (365.2425 * 24 * 60 * 60 * 1000);
     var axisHeight = (latest - axisStart) * pixelsPerMillisecond;
-    var axisPadding = 24;
+    var axisPadding = 40;
     var minimumCardHeight = 48;
-    var groups = { experience: [], education: [] };
+    var groups = { experience: [], academic: [], academicMilestone: [], course: [], milestone: [] };
+    var axisWidth = parseFloat(getComputedStyle(axis).width);
+    var rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    var milestoneRadius = 1.75 * rootFontSize / 2;
 
     timeline.style.height = (axisHeight + axisPadding * 2) + 'px';
     axis.style.top = axisPadding + 'px';
@@ -631,22 +643,31 @@ function renderJourneyTimeline() {
         axis.appendChild(tick);
     }
 
-    // Assign overlapping entries to lanes separately for education and experience.
+    // Assign lanes independently within each timeline section.
     entries.sort(function(first, second) {
-        return second.end - first.end || second.start - first.start;
+        var firstEnd = first.end + (first.entry.milestone ? milestoneRadius / pixelsPerMillisecond : 0);
+        var secondEnd = second.end + (second.entry.milestone ? milestoneRadius / pixelsPerMillisecond : 0);
+        return secondEnd - firstEnd || second.start - first.start;
     }).forEach(function(item) {
         item.top = axisPadding + (latest - item.end) * pixelsPerMillisecond;
-        item.height = Math.max((item.end - item.start) * pixelsPerMillisecond, minimumCardHeight);
-        var typeGroups = groups[item.entry.type];
-        var layoutStart = item.entry.type === 'education'
-            ? Math.min(item.start, item.end - minimumCardHeight / pixelsPerMillisecond) : item.start;
+        item.height = item.entry.milestone ? milestoneRadius * 2
+            : Math.max((item.end - item.start) * pixelsPerMillisecond, minimumCardHeight);
+        item.layoutTop = item.top - (item.entry.milestone ? milestoneRadius : 0);
+        var groupKey = item.entry.type === 'experience' ? 'experience'
+            : item.entry.course ? 'course'
+            : item.entry.milestone ? (item.entry.academic ? 'academicMilestone' : 'milestone') : 'academic';
+        var typeGroups = groups[groupKey];
+        var layoutEnd = item.entry.milestone ? item.end + milestoneRadius / pixelsPerMillisecond : item.end;
+        var layoutStart = item.entry.milestone ? item.start - milestoneRadius / pixelsPerMillisecond
+            : item.entry.type === 'education'
+                ? Math.min(item.start, item.end - minimumCardHeight / pixelsPerMillisecond) : item.start;
         var group = typeGroups[typeGroups.length - 1];
-        if (!group || item.end < group.start) {
+        if (!group || layoutEnd < group.start) {
             group = { lanes: [], items: [], start: layoutStart };
             typeGroups.push(group);
         }
         var lane = group.lanes.findIndex(function(start) {
-            return item.end < start;
+            return layoutEnd < start;
         });
         if (lane === -1) {
             lane = group.lanes.length;
@@ -665,12 +686,14 @@ function renderJourneyTimeline() {
                 var nextInLane = group.items.slice(index + 1).find(function(next) {
                     return next.lane === item.lane;
                 });
-                var nextTop = nextInLane ? nextInLane.top : Infinity;
+                var nextTop = nextInLane ? nextInLane.layoutTop : Infinity;
                 if (nextGroup) {
-                    nextTop = Math.min(nextTop, nextGroup.items[0].top);
+                    nextTop = Math.min(nextTop, nextGroup.items[0].layoutTop);
                 }
-                item.height = Math.min(item.height, nextTop - item.top);
-                if (item.entry.type === 'education' && !item.entry.end) {
+                if (!item.entry.milestone) {
+                    item.height = Math.min(item.height, nextTop - item.top);
+                }
+                if (item.entry.type === 'education' && !item.entry.end && !item.entry.milestone) {
                     // Trim small marker overlaps so adjacent dates can use the full column.
                     var nearby = group.items.find(function(other) {
                         var gap = other.top - item.top;
@@ -687,8 +710,8 @@ function renderJourneyTimeline() {
             // Expand into neighboring lanes only when no overlapping card occupies them.
             group.items.forEach(function(item) {
                 var overlapping = group.items.filter(function(other) {
-                    return other !== item && item.top < other.top + other.height
-                        && other.top < item.top + item.height;
+                    return other !== item && item.layoutTop < other.layoutTop + other.height
+                        && other.layoutTop < item.layoutTop + item.height;
                 });
                 while (item.laneStart > 0 && !overlapping.some(function(other) {
                     return other.laneStart < item.laneStart && other.laneEnd >= item.laneStart;
@@ -705,8 +728,11 @@ function renderJourneyTimeline() {
     });
 
     // Reserve a readable width per lane on phones without changing the time scale.
-    var maxLanes = Math.max(1, ...entries.map(function(item) { return item.lanes; }));
-    journeyPhoneMaxWidth = 64 + maxLanes * 2 * 164;
+    var maxLanes = Math.max(1, ...entries.map(function(item) {
+        return item.entry.type === 'experience' ? item.lanes
+            : item.entry.course || !item.entry.milestone || item.entry.academic ? item.lanes * 2 : 1;
+    }));
+    journeyPhoneMaxWidth = axisWidth + 4 * rootFontSize + maxLanes * 2 * 164;
     timeline.style.setProperty('--journey-phone-width', journeyPhoneMaxWidth + 'px');
 
     list.innerHTML = entries.map(function(item, index) {
@@ -723,11 +749,13 @@ function renderJourneyTimeline() {
         var sectorLabel = entry.sector ? 'Sector: ' + translate(entry.sector) : '';
         var icon = entry.type === 'experience' ? getJourneySectorIcon(entry.sector)
             : entry.milestone ? 'workspace_premium' : entry.course ? 'school' : '';
+        var typeLabel = entry.diploma ? 'Diplomado' : entry.course ? 'Curso'
+            : entry.milestone ? 'Hito' : entry.type === 'education' ? 'Educación' : 'Experiencia';
         return `
-            <li class="timeline-event timeline-event-${entry.type}${entry.institutionType ? ' timeline-event-' + entry.institutionType : ''}${entry.milestone ? ' timeline-event-milestone' : ''}${entry.course ? ' timeline-event-course' : ''}${item.height < 52 ? ' timeline-event-compact' : ''}${item.height < 36 ? ' timeline-event-short' : ''}${item.height < 18 ? ' timeline-event-tiny' : ''}"
+            <li class="timeline-event timeline-event-${entry.type}${entry.institutionType ? ' timeline-event-' + entry.institutionType : ''}${entry.milestone ? ' timeline-event-milestone' : ''}${entry.academic ? ' timeline-event-academic' : ''}${entry.course ? ' timeline-event-course' : ''}${entry.diploma ? ' timeline-event-diploma' : ''}${item.height < 52 ? ' timeline-event-compact' : ''}${item.height < 36 ? ' timeline-event-short' : ''}${item.height < 18 ? ' timeline-event-tiny' : ''}"
                 style="--event-top: ${item.top}px; --event-height: ${item.height}px; --lane: ${item.laneStart}; --lane-span: ${item.laneEnd - item.laneStart}; --lanes: ${item.lanes}">
                 <button class="timeline-card" type="button" data-journey-index="${index}"
-                    aria-label="${escapeHTML([translate(entry.course ? 'Curso' : entry.milestone ? 'Hito' : entry.type === 'education' ? 'Educación' : 'Experiencia') + ': ' + primaryLabel, entry.organization, institutionLabel, sectorLabel, dateLabel, item.duration ? durationLabel : ''].filter(Boolean).join(', '))}"
+                    aria-label="${escapeHTML([translate(typeLabel) + ': ' + primaryLabel, entry.organization, institutionLabel, sectorLabel, dateLabel, item.duration ? durationLabel : ''].filter(Boolean).join(', '))}"
                     title="${escapeHTML([primaryLabel, entry.organization, institutionLabel, sectorLabel, dateLabel, item.duration ? durationLabel : ''].filter(Boolean).join(' · '))}">
                     <span class="timeline-card-heading">
                         ${icon ? `<span class="material-symbols-outlined timeline-card-icon" aria-hidden="true">${escapeHTML(icon)}</span>` : ''}
@@ -788,7 +816,7 @@ function renderJourneyTimeline() {
         detail.querySelector('.journey-detail-content').innerHTML = `
             <span class="timeline-date">${escapeHTML(formatJourneyDateLabel(entry))}</span>
             ${item.duration ? `<span class="timeline-date">${translate('Duración')}: ${escapeHTML(item.duration.full)}</span>` : ''}
-            ${entry.type === 'education' ? `<span class="timeline-type timeline-type-education">${translate(entry.course ? 'Curso' : entry.milestone ? 'Hito' : 'Educación')}</span>` : ''}
+            ${entry.type === 'education' ? `<span class="timeline-type timeline-type-education">${translate(entry.diploma ? 'Diplomado' : entry.course ? 'Curso' : entry.milestone ? 'Hito' : 'Educación')}</span>` : ''}
             ${entry.institutionType ? `<span class="timeline-type timeline-type-${entry.institutionType}">${translate(entry.institutionType === 'public' ? 'Sector Público' : 'Sector Privado')}</span>` : ''}
             <h3 id="journey-detail-title">${escapeHTML(entry.title)}</h3>
             <p class="timeline-organization">${escapeHTML(entry.organization)}</p>
@@ -805,7 +833,8 @@ function renderJourneyTimeline() {
     };
 
     axis.onpointermove = function(event) {
-        var offset = Math.max(0, Math.min(axisHeight, event.clientY - axis.getBoundingClientRect().top));
+        var axisRect = axis.getBoundingClientRect();
+        var offset = Math.max(0, Math.min(axisHeight, (event.clientY - axisRect.top) * axisHeight / axisRect.height));
         var date = new Date(latest - offset / pixelsPerMillisecond);
         var tooltip = axis.querySelector('.timeline-axis-tooltip');
         tooltip.textContent = new Intl.DateTimeFormat(currentLanguage === 'es' ? 'es-PE' : 'en-GB', {

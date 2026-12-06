@@ -113,22 +113,23 @@
                 <section class="summary-dashboard course-dashboard" aria-labelledby="course-dashboard-title">
                     <div class="dashboard-toolbar">
                         <div class="dashboard-heading">
-                            <h3 id="course-dashboard-title">Explora mis cursos</h3>
-                            <p>Busca cursos por nombre, tema o institución.</p>
+                            <h3 id="course-dashboard-title">Explora mis cursos y diplomados</h3>
+                            <p>Busca cursos y diplomados por nombre, tema o institución.</p>
                         </div>
                         <label class="dashboard-search" for="course-search">
-                            <span>Buscar cursos</span>
-                            <input id="course-search" type="search" placeholder="Ej.: QGIS, idiomas, análisis de datos" autocomplete="off">
+                            <span>Buscar cursos y diplomados</span>
+                            <input id="course-search" type="search" placeholder="Ej.: diplomado, QGIS, idiomas" autocomplete="off">
                         </label>
                     </div>
                     <section class="course-summary" aria-label="Cursos y horas por tema">
+                        <div id="course-type-summary" class="course-type-summary" aria-label="Cursos y diplomados"></div>
                         <div id="course-subject-summary" class="course-subject-summary" aria-live="polite"></div>
                     </section>
                     <div class="dashboard-filters">
                         <span id="course-result-count" role="status" aria-live="polite"></span>
                     </div>
                     <div class="dashboard-content course-results-content">
-                        <div id="course-results" class="dashboard-results" aria-label="Resultados de cursos"></div>
+                        <div id="course-results" class="dashboard-results" aria-label="Resultados de cursos y diplomados"></div>
                     </div>
                 </section>
             </section>
@@ -137,28 +138,33 @@
                     <h2 class="section-heading" id="journey-title">Mi trayectoria</h2>
                     <p class="journey-intro">Desde 2017, mi formación en Ingeniería Geográfica y experiencia en GIS, drenaje pluvial, catastro y desarrollo inmobiliario. Selecciona un periodo para conocer sus detalles.</p>
                 </div>
-                <div class="journey-content" role="region" aria-label="Cronología de educación, cursos y experiencia" tabindex="0">
+                <div class="journey-content" role="region" aria-label="Hitos y cronología de educación, cursos, diplomados y experiencia" tabindex="0">
                     <div class="journey-legend" aria-label="Leyenda de trayectoria">
-                        <div class="journey-legend-group" role="group" aria-label="Experiencia">
-                            <strong>Experiencia</strong>
-                            <div class="journey-legend-items">
-                                <span class="journey-legend-private">Sector Privado</span>
-                                <span class="journey-legend-public">Sector Público</span>
+                        <div class="journey-legend-columns">
+                            <div class="journey-legend-main">
+                                <div class="journey-legend-group" role="group" aria-label="Experiencia">
+                                    <strong>Experiencia</strong>
+                                    <div class="journey-legend-items">
+                                        <span class="journey-legend-private">Sector Privado</span>
+                                        <span class="journey-legend-public">Sector Público</span>
+                                    </div>
+                                </div>
+                                <div class="journey-legend-group" role="group" aria-label="Formación y logros">
+                                    <strong>Formación y logros</strong>
+                                    <div class="journey-legend-items">
+                                        <span class="journey-legend-education">Educación</span>
+                                        <span class="journey-legend-milestone">Hito</span>
+                                        <span class="journey-legend-course">Cursos</span>
+                                        <span class="journey-legend-diploma">Diplomados</span>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                        <div class="journey-legend-group" role="group" aria-label="Formación y logros">
-                            <strong>Formación y logros</strong>
-                            <div class="journey-legend-items">
-                                <span class="journey-legend-education">Educación</span>
-                                <span class="journey-legend-milestone">Hito</span>
-                                <span class="journey-legend-course">Cursos</span>
-                            </div>
-                        </div>
-                        <div class="journey-legend-group" role="group" aria-label="Contexto">
-                            <strong>Contexto</strong>
-                            <div class="journey-legend-items">
-                                <button id="show-covid-context" type="button" aria-pressed="true" aria-controls="timeline-covid-context"><span class="journey-legend-covid">COVID-19</span></button>
-                                <button id="show-el-nino-context" type="button" aria-pressed="true" aria-controls="timeline-el-nino-context"><span class="journey-legend-el-nino">Lluvias intensas · FEN</span></button>
+                            <div class="journey-legend-group journey-legend-context" role="group" aria-label="Contexto">
+                                <strong>Contexto</strong>
+                                <div class="journey-legend-items">
+                                    <button id="show-covid-context" type="button" aria-pressed="true" aria-controls="timeline-covid-context"><span class="journey-legend-covid">COVID-19</span></button>
+                                    <button id="show-el-nino-context" type="button" aria-pressed="true" aria-controls="timeline-el-nino-context"><span class="journey-legend-el-nino">Lluvias intensas · FEN</span></button>
+                                </div>
                             </div>
                         </div>
                         <p class="journey-scroll-hint">Pellizca para zoom; desliza para recorrer. Teclado: + / -.</p>
@@ -176,7 +182,11 @@
                         <div class="timeline-axis" aria-hidden="true">
                             <span class="timeline-axis-tooltip" hidden></span>
                         </div>
-                        <ol class="timeline-events" aria-label="Cronología de educación, cursos y experiencia"></ol>
+                        <div class="timeline-education-headings">
+                            <span>Educación universitaria</span>
+                            <span>Cursos y diplomados</span>
+                        </div>
+                        <ol class="timeline-events" aria-label="Cronología de educación, cursos, diplomados y experiencia"></ol>
                     </div>
                 </div>
                 <dialog id="journey-detail" aria-labelledby="journey-detail-title">

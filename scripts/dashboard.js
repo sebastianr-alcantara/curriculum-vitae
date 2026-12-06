@@ -4,6 +4,11 @@ var departmentLayer;
 var departamentosExperiencia = [];
 var selectedDepartment = '';
 var selectedCourseSubject = '';
+var selectedCourseType = '';
+var courseTypeOptions = [
+    { id: 'course', label: 'Cursos', singular: ' curso', plural: ' cursos' },
+    { id: 'diploma', label: 'Diplomados', singular: ' diplomado', plural: ' diplomados' }
+];
 
 function initializeMapSummary() {
     document.querySelector('.about-me').insertAdjacentHTML('beforeend', information.summary[0]);
@@ -86,11 +91,25 @@ function formatCourseDuration(course) {
 
 function renderCourseSummary(courses) {
     var subjects = new Map();
+    var types = new Map();
+    courseTypeOptions.forEach(function(type) {
+        types.set(type.id, { count: 0, hours: 0, unreportedHours: 0 });
+    });
     courses.forEach(function(course) {
         if (!course.subject) {
             throw new Error('Missing course subject: ' + course.name);
         }
+        var type = types.get(course.course_type);
+        if (!type) {
+            throw new Error('Invalid course type: ' + course.name);
+        }
         formatCourseDuration(course);
+        type.count++;
+        if (course.hours !== null) {
+            type.hours += course.hours;
+        } else {
+            type.unreportedHours++;
+        }
         if (!subjects.has(course.subject)) {
             subjects.set(course.subject, { hours: null });
         }
@@ -100,9 +119,27 @@ function renderCourseSummary(courses) {
         }
     });
 
+    var typeContainer = document.querySelector('#course-type-summary');
+    typeContainer.innerHTML = courseTypeOptions.map(function(type) {
+        var summary = types.get(type.id);
+        var countLabel = summary.count + translate(summary.count === 1 ? type.singular : type.plural);
+        var hoursLabel = summary.hours
+            ? `<strong>${summary.hours}</strong> ${translate('horas registradas')}`
+            : translate('Horas no indicadas');
+        var unreportedLabel = summary.unreportedHours
+            ? `<span class="course-type-unreported">${summary.unreportedHours} ${translate('sin horas indicadas')}</span>`
+            : '';
+        return `<button class="course-type" type="button" data-course-type="${type.id}" aria-pressed="${type.id === selectedCourseType}">
+            <span class="course-type-name">${escapeHTML(translate(type.label))}</span>
+            <span class="course-type-count">${escapeHTML(countLabel)}</span>
+            <span class="course-type-hours">${hoursLabel}</span>
+            ${unreportedLabel}
+        </button>`;
+    }).join('');
+
     var container = document.querySelector('#course-subject-summary');
     if (!subjects.size) {
-        container.innerHTML = '<p class="course-summary-empty">' + translate('No hay cursos disponibles.') + '</p>';
+        container.innerHTML = '<p class="course-summary-empty">' + translate('No hay cursos o diplomados disponibles.') + '</p>';
         return;
     }
     container.innerHTML = Array.from(subjects.entries()).sort(function(first, second) {
@@ -161,6 +198,19 @@ function initializeExperienceDashboard() {
 function initializeCourseDashboard() {
     var searchInput = document.querySelector('#course-search');
     searchInput.addEventListener('input', renderCourseDashboard);
+    var typeSummary = document.querySelector('#course-type-summary');
+    typeSummary.addEventListener('click', function(event) {
+        var button = event.target.closest('[data-course-type]');
+        if (!button) {
+            return;
+        }
+        var type = button.getAttribute('data-course-type');
+        selectedCourseType = selectedCourseType === type ? '' : type;
+        typeSummary.querySelectorAll('[data-course-type]').forEach(function(item) {
+            item.setAttribute('aria-pressed', String(item.getAttribute('data-course-type') === selectedCourseType));
+        });
+        renderCourseDashboard();
+    });
     var subjectSummary = document.querySelector('#course-subject-summary');
     renderCourseSummary(getCourses());
     subjectSummary.addEventListener('click', function(event) {
@@ -271,28 +321,35 @@ function renderCourseDashboard() {
             course.hour_type, course.duration, course.description
         ].filter(Boolean);
         var searchableText = normalizeSearch(searchFields.concat(searchFields.map(translateToEnglish)).join(' '));
-        return (!selectedCourseSubject || course.subject === selectedCourseSubject) && query.every(function(term) {
+        return (!selectedCourseType || course.course_type === selectedCourseType)
+            && (!selectedCourseSubject || course.subject === selectedCourseSubject)
+            && query.every(function(term) {
             return searchableText.includes(term);
         });
     }).sort(function(first, second) {
         return second.date.localeCompare(first.date);
     });
     var resultsContainer = document.querySelector('#course-results');
+    var countLabel = selectedCourseType === 'diploma'
+        ? courses.length + translate(courses.length === 1 ? ' diplomado' : ' diplomados')
+        : selectedCourseType === 'course'
+            ? courses.length + translate(courses.length === 1 ? ' curso' : ' cursos')
+            : courses.length + translate(' cursos y diplomados');
     document.querySelector('#course-result-count').textContent =
-        courses.length + translate(courses.length === 1 ? ' curso' : ' cursos')
-        + (selectedCourseSubject ? ' · ' + translate(selectedCourseSubject) : '');
+        countLabel + (selectedCourseSubject ? ' · ' + translate(selectedCourseSubject) : '');
 
     if (!courses.length) {
-        resultsContainer.innerHTML = '<p class="empty-results">' + translate('No hay cursos que coincidan. Prueba otro término o cambia el tema seleccionado.') + '</p>';
+        resultsContainer.innerHTML = '<p class="empty-results">' + translate('No hay cursos ni diplomados que coincidan. Prueba otro término o cambia el tema seleccionado.') + '</p>';
         return;
     }
 
     resultsContainer.innerHTML = courses.map(function(course) {
         var detailId = 'course-detail-' + course.id;
+        var courseLabel = course.course_type === 'diploma' ? 'Diplomado' : 'Curso';
         return `
             <article class="dashboard-result dashboard-result-course">
                 <button class="dashboard-result-toggle" type="button" aria-expanded="false" aria-controls="${detailId}">
-                    <span class="result-course-label"><span class="material-symbols-outlined" aria-hidden="true">school</span> ${translate('Curso')} · ${escapeHTML(translate(course.subject))}</span>
+                    <span class="result-course-label"><span class="material-symbols-outlined" aria-hidden="true">school</span> ${translate(courseLabel)} · ${escapeHTML(translate(course.subject))}</span>
                     <span class="result-company">${escapeHTML(course.institution)}</span>
                     <span class="result-job">${escapeHTML(translate(course.name))}</span>
                     <span class="result-meta">${escapeHTML(formatCourseDateLabel(course))}</span>

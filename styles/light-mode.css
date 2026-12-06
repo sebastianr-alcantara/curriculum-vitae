@@ -30,6 +30,9 @@
     --colour-course-dark: #15536C;
     --colour-course-light: #D4EFF7;
     --colour-course-border: #8FA8B5;
+    --colour-diploma: #47764B;
+    --colour-diploma-dark: #244F2B;
+    --colour-diploma-light: #DBEEDB;
     --colour-education: #9B7A2C;
     --colour-education-bg: #FFF2C2;
     --colour-milestone: #8C681D;
@@ -343,13 +346,30 @@ body {
     color: var(--colour-secondary-dark);
 }
 
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .course-summary .course-type-summary) .course-type {
+    border: 1px solid var(--colour-course-border);
+    border-left: 3px solid var(--colour-course);
+    background: #F1F8FA;
+    color: var(--colour-secondary-dark);
+}
+
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .course-summary .course-subject-summary) .course-subject:hover,
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .course-summary .course-subject-summary) .course-subject[aria-pressed="true"] {
     border-color: var(--colour-course);
     background: var(--colour-course-light);
 }
 
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .course-summary .course-type-summary) .course-type:hover,
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .course-summary .course-type-summary) .course-type[aria-pressed="true"] {
+    border-color: var(--colour-course);
+    background: var(--colour-course-light);
+}
+
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .course-summary .course-subject-summary) .course-subject[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 1px var(--colour-course);
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .course-summary .course-type-summary) .course-type[aria-pressed="true"] {
     box-shadow: inset 0 0 0 1px var(--colour-course);
 }
 
@@ -362,6 +382,11 @@ body {
 }
 
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .course-summary .course-subject-summary .course-subject .course-subject-hours) strong {
+    color: var(--colour-course-dark);
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .course-summary .course-type-summary .course-type) .course-type-name,
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .course-summary .course-type-summary .course-type .course-type-hours) strong {
     color: var(--colour-course-dark);
 }
 
@@ -471,8 +496,8 @@ body {
 }
 
 :where(.contenedor .main #sec-journey .journey-content) .journey-legend :where(.journey-legend-group) .journey-legend-milestone::before {
-    border: 1px dashed var(--colour-milestone);
-    border-left: 3px solid var(--colour-milestone);
+    border: 2px solid var(--colour-milestone);
+    border-radius: 50%;
     background: var(--colour-milestone-bg);
 }
 
@@ -480,6 +505,12 @@ body {
     border: 1px dashed var(--colour-course);
     border-left: 3px solid var(--colour-course);
     background: var(--colour-course-light);
+}
+
+:where(.contenedor .main #sec-journey .journey-content) .journey-legend :where(.journey-legend-group) .journey-legend-diploma::before {
+    border: 1px dashed var(--colour-diploma);
+    border-left: 3px solid var(--colour-diploma);
+    background: var(--colour-diploma-light);
 }
 
 :where(.contenedor .main #sec-journey .journey-content) .journey-legend :where(.journey-legend-group) .journey-legend-covid::before {
@@ -593,8 +624,7 @@ body {
 }
 
 :where(.contenedor .main #sec-journey .journey-content .journey-timeline .timeline-events) .timeline-event-milestone .timeline-card {
-    border: 1px dashed var(--colour-milestone);
-    border-left: 4px solid var(--colour-milestone);
+    border: 2px solid var(--colour-milestone);
     background: var(--colour-milestone-bg);
 }
 
@@ -610,6 +640,15 @@ body {
 
 :where(.contenedor .main #sec-journey .journey-content .journey-timeline .timeline-events) .timeline-event-course :where(.timeline-card .timeline-card-heading) .timeline-card-icon {
     color: var(--colour-course-dark);
+}
+
+:where(.contenedor .main #sec-journey .journey-content .journey-timeline .timeline-events) .timeline-event-diploma .timeline-card {
+    border-color: var(--colour-diploma);
+    background: var(--colour-diploma-light);
+}
+
+:where(.contenedor .main #sec-journey .journey-content .journey-timeline .timeline-events) .timeline-event-diploma :where(.timeline-card .timeline-card-heading) .timeline-card-icon {
+    color: var(--colour-diploma-dark);
 }
 
 :where(.contenedor .main #sec-journey) #journey-detail,

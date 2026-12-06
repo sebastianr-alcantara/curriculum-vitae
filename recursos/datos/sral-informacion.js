@@ -2,8 +2,8 @@
 // CV data used by the summary, filters, and chronological timeline.
 var information = {
     summary: [
-        `<p><strong>Ingeniero Geógrafo titulado</strong> con experiencia en Sistemas de Información Geográfica (GIS) aplicados a servicios y proyectos de drenaje pluvial, catastro y desarrollo inmobiliario.
-        <br>Experiencia en Sistemas de Información Geográfica, levantamiento fotogramétrico (RPAS), análisis de datos, automatización y desarrollo de soluciones web. Capacidad para desempeñarme en actividades de campo y gabinete, con comunicación efectiva y coordinación de equipos de trabajo orientados al cumplimiento de objetivos y resultados.</p>`
+        `<p><strong>Ingeniero Geógrafo titulado</strong> con más de 4 años de experiencia en Sistemas de Información Geográfica (GIS) aplicados a servicios y proyectos de drenaje pluvial, catastro y desarrollo inmobiliario.
+        <br>Experiencia en Sistemas de Información Geográfica, levantamiento topográfico mediante drones (RPAS), análisis de datos, automatización y desarrollo de soluciones web. Capacidad para desempeñarme en actividades de campo y gabinete, con comunicación efectiva y coordinación de equipos de trabajo orientados al cumplimiento de objetivos y resultados.</p>`
     ],
 
     // Examples of observed intense rainfall during coastal El Niño conditions.
@@ -85,6 +85,7 @@ var information = {
                     courses: [
                         {
                             id: 1,
+                            course_type: "course",
                             name: "Power BI Avanzado",
                             subject: "Análisis de datos",
                             institution: "IDAT Educación Continua",
@@ -99,6 +100,7 @@ var information = {
                         },
                         {
                             id: 2,
+                            course_type: "course",
                             name: "Advanced Level of English",
                             subject: "Idiomas",
                             institution: "Centro de Idiomas UNMSM",
@@ -113,6 +115,22 @@ var information = {
                         },
                         {
                             id: 3,
+                            course_type: "diploma",
+                            name: "Diplomado en Alta Especialización en Acondicionamiento Territorial y Planificación Urbana",
+                            subject: "Desarrollo Urbano y Ordenamiento Territorial",
+                            institution: "INDESA",
+                            start: "2024-08-20",
+                            end: "2024-09-24",
+                            date: "2024-09-24",
+                            date_label: "Finalización",
+                            hours: 300,
+                            hour_type: "académicas",
+                            duration: null,
+                            description: null
+                        },
+                        {
+                            id: 4,
+                            course_type: "course",
                             name: "Domina Excel",
                             subject: "Análisis de datos",
                             institution: "Platzi",
@@ -126,7 +144,8 @@ var information = {
                             description: null
                         },
                         {
-                            id: 4,
+                            id: 5,
+                            course_type: "course",
                             name: "Análisis Estadístico con R",
                             subject: "Análisis de datos",
                             institution: "Instituto Científico del Pacífico",
@@ -140,7 +159,8 @@ var information = {
                             description: null
                         },
                         {
-                            id: 5,
+                            id: 6,
+                            course_type: "course",
                             name: "Google Earth Engine",
                             subject: "GIS y cartografía",
                             institution: "MasterGIS",
@@ -154,9 +174,10 @@ var information = {
                             description: null
                         },
                         {
-                            id: 6,
+                            id: 7,
+                            course_type: "course",
                             name: "Diagnóstico Integrado del Territorio y Plan de Ordenamiento Territorial",
-                            subject: "Ordenamiento territorial",
+                            subject: "Desarrollo Urbano y Ordenamiento Territorial",
                             institution: "Gobierno Regional de Moquegua y ESEA, Universidad Nacional Jorge Basadre Grohmann",
                             start: "2022-05-10",
                             end: "2022-06-12",
@@ -168,7 +189,8 @@ var information = {
                             description: "Certificado de asistencia."
                         },
                         {
-                            id: 7,
+                            id: 8,
+                            course_type: "course",
                             name: "Cartography",
                             subject: "GIS y cartografía",
                             institution: "Esri MOOC",
@@ -182,7 +204,8 @@ var information = {
                             description: null
                         },
                         {
-                            id: 8,
+                            id: 9,
+                            course_type: "course",
                             name: "QGIS Completo",
                             subject: "GIS y cartografía",
                             institution: "MasterGIS",
@@ -223,7 +246,7 @@ var information = {
             company: "Autoridad Municipal de los Pantanos de Villa PROHVILLA",
             institution_type: "public",
             mode: "Presencial",
-            summary: "Desarrollo de investigación científica en el circuito Marvilla del impacto antropogénico en los nidos del Ostrero Americano a través de un mapeo en ArcGIS Pro y análisis biológico en campo",
+            summary: "Investigación del comportamiento del Ostrero Americano (Haematopus palliatus) ante impactos antropogénicos en el circuito Marvilla de los Pantanos de Villa. Apoyo en monitoreos biológicos, ambientales e hidrológicos y elaboración de mapas en ArcGIS Pro, además de georreferenciación de puntos de muestreo de calidad ambiental para informes técnicos.",
             job: "Pasante",
             level: "Practicante",
             start: "2020-01-03",
@@ -330,7 +353,7 @@ var information = {
             },
             {
                 category: "Base de Datos",
-                skills: ["PostgreSQL"]
+                skills: ["PostgreSQL", "PostGIS"]
             },
             {
                 category: "Dibujo Técnico",
@@ -343,6 +366,10 @@ var information = {
             {
                 category: "Análisis de Datos",
                 skills: ["Power BI", "Python", "R"]
+            },
+            {
+                category: "Fotogrametría",
+                skills: ["Agisoft Metashape"]
             }
         ],
 
