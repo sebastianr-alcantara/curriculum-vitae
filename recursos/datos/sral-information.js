@@ -2,7 +2,7 @@
 var englishText = {
     'Detalles del perfil': 'Profile details',
     'Ingeniero Geógrafo': 'Geographical Engineer',
-    'GIS | Drenaje Pluvial | Inmobiliario': 'GIS | Stormwater Drainage | Property Development',
+    'GIS | Drenaje Pluvial | Desarrollo Inmobiliario': 'GIS | Stormwater Drainage | Property Development',
     'Lima, Perú': 'Lima, Peru',
     'Resumen profesional': 'Professional summary',
     'Experiencia profesional': 'Professional experience',
