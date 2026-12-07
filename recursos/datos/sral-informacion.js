@@ -88,6 +88,27 @@ var information = {
 
                     courses: [
                         {
+                            id: 12,
+                            course_type: "course",
+                            name: { 
+                                spanish: "Análisis Espacial y Administración de Base de Datos Espaciales con PostgreSQL y QGIS", 
+                                english: "Spatial Analysis and Management of Spatial Databases with PostgreSQL and QGIS" 
+                            },
+                            subject: { 
+                                spanish: ["Programación", "Base de Datos", "GIS"], 
+                                english: ["Programming", "Database", "GIS"] 
+                            },
+                            institution: "Geomática Ambiental",
+                            start: "2026-09-01",
+                            end: "2026-12-31",
+                            date: "2026-12-31",
+                            date_label: { spanish: "Finalización", english: "Completion" },
+                            hours: 100,
+                            hour_type: { spanish: "lectivas", english: "instructional" },
+                            duration: null,
+                            description: null
+                        },
+                        {
                             id: 11,
                             course_type: "course",
                             name: { 
@@ -335,7 +356,7 @@ var information = {
 
     // Professional roles supply the timeline and experience dashboard.
     experience: [
-         {
+        {
             id: 1,
             department: "Lima",
             province: ["Lima"],
