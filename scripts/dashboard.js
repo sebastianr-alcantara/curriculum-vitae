@@ -5,8 +5,8 @@ var departamentosExperiencia = [];
 var selectedDepartment = '';
 var selectedCourseSubjects = new Set();
 var selectedCourseType = '';
-var selectedCourseStartYear = '';
-var selectedCourseEndYear = '';
+var selectedCourseStartYear = '2022';
+var selectedCourseEndYear = String(new Date().getFullYear());
 
 function initializeMapSummary() {
     document.querySelector('.about-me').insertAdjacentHTML('beforeend', getProfessionalSummary());
@@ -85,7 +85,7 @@ function getCourseYear(course) {
 }
 
 function renderCourseYears() {
-    var years = Array.from(new Set(getCourses().map(getCourseYear))).sort();
+    var years = Array.from(new Set(getCourses().map(getCourseYear).concat(['2022', String(new Date().getFullYear())]))).sort();
     var timeline = document.querySelector('#course-year-timeline');
     timeline.innerHTML = `<button type="button" class="course-year" data-course-year="" aria-pressed="${isCourseYearSelected('')}">${escapeHTML(localize('Todos', 'All years'))}</button>` +
         years.map(function(year) {
@@ -418,9 +418,15 @@ function renderCourseChart(courses) {
     }
 
     var entries = Array.from(totals.entries()).sort(function(first, second) {
+        if (first[0] === 'Idiomas') {
+            return second[0] === 'Idiomas' ? 0 : 1;
+        }
+        if (second[0] === 'Idiomas') {
+            return -1;
+        }
         return second[1] - first[1] || first[0].localeCompare(second[0], 'es');
     });
-    var maxHours = entries[0][1];
+    var maxHours = entries.reduce(function(max, entry) { return Math.max(max, entry[1] || 0); }, 0);
     plot.innerHTML = `<ul class="course-bars" aria-label="${escapeHTML(localize('Horas acumuladas por tema', 'Cumulative hours by subject'))}">` +
         entries.map(function(entry) {
             return `<li class="course-bar">

@@ -116,8 +116,8 @@ var information = {
                                 english: "Flood Analysis with Iber and QGIS" 
                             },
                             subject: { 
-                                spanish: ["Hidrología", "GIS"], 
-                                english: ["Hydrology","GIS"] 
+                                spanish: ["Recursos Hídricos", "GIS"], 
+                                english: ["Water Resources", "GIS"] 
                             },
                             institution: "Geomática Ambiental",
                             start: "2026-12-07",

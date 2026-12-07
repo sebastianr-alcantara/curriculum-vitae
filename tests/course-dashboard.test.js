@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-function createContext() {
+function createContext({ currentYear, useDefaultYears = false } = {}) {
     const nodes = Object.fromEntries([
         '#course-search', '#course-result-count', '#course-result-hours',
         '#course-chart', '#course-results', '#course-type', '#clear-course-subjects',
@@ -14,16 +14,28 @@ function createContext() {
         addEventListener(type, listener) { this.listeners[type] = listener; },
         querySelectorAll() { return []; }, querySelector() { return null; }, focus() {}
     }]));
-    const context = vm.createContext({
+    const globals = {
         document: {
             querySelector: selector => nodes[selector],
             addEventListener: () => {}
         }
-    });
+    };
+    if (currentYear !== undefined) {
+        globals.Date = class extends Date {
+            constructor(...args) {
+                super(...(args.length ? args : [currentYear, 6, 1]));
+            }
+        };
+    }
+    const context = vm.createContext(globals);
     [path.join('recursos', 'datos', 'sral-informacion.js'), path.join('scripts', 'preferences.js'),
         path.join('scripts', 'dates.js'), path.join('scripts', 'dashboard.js'), 'index.js'].forEach(file => {
         vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), context, { filename: file });
     });
+    if (!useDefaultYears) {
+        context.selectedCourseStartYear = '';
+        context.selectedCourseEndYear = '';
+    }
     context.cvInformation.education[0].higher_education = [{
         courses: context.createSpanishCv([
             {
@@ -72,6 +84,70 @@ test('bars aggregate courses once per subject and exclude unknown hours', () => 
     assert.equal((nodes['#course-chart'].innerHTML.match(/class="course-bar"/g) || []).length, 2);
     assert.equal(nodes['#course-result-hours'].textContent, '100 horas registradas · 1 sin horas indicadas');
     assert.match(nodes['#course-results'].innerHTML, /Sin horas/);
+});
+
+test('languages appear last while bar widths use the highest subject total', () => {
+    const { context, nodes } = createContext();
+    const courses = context.createSpanishCv([
+        { subject: { spanish: ['Idiomas'], english: ['Languages'] }, hours: 200 },
+        { subject: { spanish: ['GIS'], english: ['GIS'] }, hours: 100 },
+        { subject: { spanish: ['Agua'], english: ['Water'] }, hours: 40 },
+        { subject: { spanish: ['Sin horas'], english: ['No hours'] }, hours: null }
+    ]);
+    context.selectedCourseSubjects.add('Idiomas');
+    context.renderCourseChart(courses);
+    const plot = nodes['#course-chart'].innerHTML;
+    assert.deepEqual(Array.from(plot.matchAll(/data-course-subject="([^"]+)"/g), match => match[1]),
+        ['GIS', 'Agua', 'Sin horas', 'Idiomas']);
+    assert.match(plot, /GIS<\/button>[\s\S]*?width: 50%[\s\S]*?100 horas/);
+    assert.match(plot, /Agua<\/button>[\s\S]*?width: 20%[\s\S]*?40 horas/);
+    assert.match(plot, /Idiomas<\/button>[\s\S]*?width: 100%[\s\S]*?200 horas/);
+    assert.match(plot, /data-course-subject="Idiomas" aria-pressed="true"/);
+
+    context.currentLanguage = 'en-GB';
+    context.renderCourseChart(courses);
+    assert.match(nodes['#course-chart'].innerHTML, /data-course-subject="Idiomas" aria-pressed="true">Languages<\/button>/);
+    assert.match(nodes['#course-chart'].innerHTML, /Languages<\/button>[\s\S]*?width: 100%/);
+});
+
+test('default range uses the current year and all-years restores past and future courses', () => {
+    for (const year of [2024, 2026]) {
+        const { context, nodes } = createContext({ currentYear: year, useDefaultYears: true });
+        const timeline = nodes['#course-year-timeline'];
+        context.renderCourseYears();
+        assert.match(timeline.innerHTML, new RegExp(`data-course-year="${year}" aria-pressed="true"`));
+        const courses = context.cvInformation.education[0].higher_education[0].courses;
+        [2021, year, year + 1].forEach(courseYear => courses.push(context.createSpanishCv({
+            course_type: 'course', name: { spanish: `Curso ${courseYear}`, english: `Course ${courseYear}` },
+            subject: { spanish: ['GIS'], english: ['GIS'] }, institution: 'Institute',
+            date: `${courseYear}-06`, date_label: { spanish: 'Finalización', english: 'Completion' },
+            hours: 20, hour_type: { spanish: 'lectivas', english: 'instructional' },
+            duration: null, description: null
+        })));
+        const allButton = {
+            getAttribute() { return ''; },
+            setAttribute() {}
+        };
+        timeline.querySelectorAll = () => [allButton];
+        context.initializeCourseDashboard();
+        assert.equal(nodes['#course-result-count'].textContent, `4 cursos y diplomados · 2022–${year}`);
+        assert.equal(nodes['#course-result-hours'].textContent, '120 horas registradas · 1 sin horas indicadas');
+        assert.match(nodes['#course-results'].innerHTML, new RegExp(`Curso ${year}`));
+        assert.doesNotMatch(nodes['#course-results'].innerHTML, /Curso 2021/);
+        assert.doesNotMatch(nodes['#course-results'].innerHTML, new RegExp(`Curso ${year + 1}`));
+        assert.match(timeline.innerHTML, /data-course-year="" aria-pressed="false">Todos/);
+        assert.match(timeline.innerHTML, /data-course-year="2022" aria-pressed="true"/);
+
+        context.currentLanguage = 'en-GB';
+        context.renderCourseYears();
+        context.renderCourseDashboard();
+        assert.equal(nodes['#course-result-count'].textContent, `4 courses and diplomas · 2022–${year}`);
+        assert.match(timeline.innerHTML, new RegExp(`data-course-year="${year}" aria-pressed="true"`));
+        timeline.listeners.click({ target: { closest: () => allButton } });
+        assert.equal(nodes['#course-result-count'].textContent, '6 courses and diplomas');
+        assert.match(nodes['#course-results'].innerHTML, /Course 2021/);
+        assert.match(nodes['#course-results'].innerHTML, new RegExp(`Course ${year + 1}`));
+    }
 });
 
 test('subject, type and search filters update the chart and handle missing hours', () => {
