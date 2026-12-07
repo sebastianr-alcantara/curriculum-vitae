@@ -20,9 +20,9 @@ function formatCourseDate(date) {
 }
 
 function formatCourseDateLabel(course) {
-    var label = translate(course.date_label) + ': ' + formatCourseDate(course.date);
+    var label = getCvField(course, 'date_label') + ': ' + formatCourseDate(course.date);
     if (course.start && course.end) {
-        label += ' · ' + translate('Periodo') + ': ' + formatCourseDate(course.start) + ' — ' + formatCourseDate(course.end);
+        label += ' · ' + localize('Periodo', "Period") + ': ' + formatCourseDate(course.start) + ' — ' + formatCourseDate(course.end);
     }
     return label;
 }
@@ -71,18 +71,18 @@ function calculateExperienceYears(experiences, asOfDate) {
 
 function formatExperienceDuration(days) {
     if (!days) {
-        return translate('Sin experiencia');
+        return localize('Sin experiencia', "No experience");
     }
 
     var totalMonths = Math.round(days * 12 / 365.2425);
     if (!totalMonths) {
-        return translate('Menos de 1 mes');
+        return localize('Menos de 1 mes', "Less than 1 month");
     }
 
     var years = Math.floor(totalMonths / 12);
     var months = totalMonths % 12;
-    return years + ' ' + translate(years === 1 ? 'año' : 'años')
-        + translate(' y ') + months + ' ' + translate(months === 1 ? 'mes' : 'meses');
+    return years + ' ' + localize(years === 1 ? 'año' : 'años', years === 1 ? 'year' : 'years')
+        + localize(' y ', " and ") + months + ' ' + localize(months === 1 ? 'mes' : 'meses', months === 1 ? 'month' : 'months');
 }
 
 // Timeline durations use calendar months rather than a fixed number of days per month.
@@ -106,13 +106,13 @@ function getJourneyDuration(start, end) {
     var days = Math.round((end - dateAfterMonths(months)) / (24 * 60 * 60 * 1000));
     var parts = [];
     if (years) {
-        parts.push({ value: years, unit: translate(years === 1 ? 'año' : 'años'), short: currentLanguage === 'es' ? 'a' : 'y' });
+        parts.push({ value: years, unit: localize(years === 1 ? 'año' : 'años', years === 1 ? 'year' : 'years'), short: currentLanguage === 'es' ? 'a' : 'y' });
     }
     if (remainingMonths) {
-        parts.push({ value: remainingMonths, unit: translate(remainingMonths === 1 ? 'mes' : 'meses'), short: 'm' });
+        parts.push({ value: remainingMonths, unit: localize(remainingMonths === 1 ? 'mes' : 'meses', remainingMonths === 1 ? 'month' : 'months'), short: 'm' });
     }
     if (days || !parts.length) {
-        parts.push({ value: days, unit: translate(days === 1 ? 'día' : 'días'), short: 'd' });
+        parts.push({ value: days, unit: localize(days === 1 ? 'día' : 'días', days === 1 ? 'day' : 'days'), short: 'd' });
     }
     return {
         full: parts.map(function(part) { return part.value + ' ' + part.unit; }).join(' '),
@@ -136,7 +136,7 @@ function formatJourneyDateLabel(entry) {
     }
     if (entry.type === 'experience') {
         return formatJourneyExperienceDate(entry.start) + ' — '
-            + (entry.end ? formatJourneyExperienceDate(entry.end) : translate('Actualidad'));
+            + (entry.end ? formatJourneyExperienceDate(entry.end) : localize('Actualidad', "Present"));
     }
     if (entry.end) {
         return formatEducationDate(entry.start) + ' — ' + formatEducationDate(entry.end);

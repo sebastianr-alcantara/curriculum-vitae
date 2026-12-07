@@ -13,9 +13,9 @@ function escapeHTML(value) {
 
 function renderProfileHighlights() {
     var today = new Date();
-    var experienceYears = calculateExperienceYears(information.experience, today);
+    var experienceYears = calculateExperienceYears(cvInformation.experience, today);
     var yearsLabel = document.querySelector('#experience-years');
-    information.experience.forEach(function(experience) {
+    cvInformation.experience.forEach(function(experience) {
         if (experience.institution_type !== 'public' && experience.institution_type !== 'private') {
             throw new Error('Invalid institution type in professional experience: ' + experience.company);
         }
@@ -23,7 +23,7 @@ function renderProfileHighlights() {
 
     yearsLabel.textContent = experienceYears + '+';
     ['public', 'private'].forEach(function(type) {
-        var experiences = information.experience.filter(function(experience) {
+        var experiences = cvInformation.experience.filter(function(experience) {
             return experience.institution_type === type;
         });
         document.querySelector('#' + type + '-experience-duration').textContent =

@@ -103,7 +103,8 @@ body {
 }
 
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-toolbar) .dashboard-heading p,
-:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .map-panel) .map-hint {
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .map-panel) .map-hint,
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .course-summary) .course-summary-note {
     font-size: 0.73rem;
 }
 
@@ -128,6 +129,28 @@ body {
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-filters) #experience-result-count,
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-filters) #course-result-count {
     font-weight: 700;
+}
+
+:where(.contenedor .main .course-dashboard) .course-years {
+    font-size: 0.73rem;
+}
+
+:where(.contenedor .main .course-dashboard) .course-year {
+    font: inherit;
+}
+
+:where(.contenedor .main .course-dashboard) .course-chart-note,
+:where(.contenedor .main .course-dashboard) .course-bars,
+:where(.contenedor .main .course-dashboard) .course-table {
+    font-size: 0.75rem;
+}
+
+:where(.contenedor .main .course-dashboard .course-table) caption {
+    font-weight: 700;
+}
+
+:where(.contenedor .main .course-dashboard .course-table tbody th) span {
+    font-weight: 400;
 }
 
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .course-summary .course-subject-summary) .course-summary-empty {

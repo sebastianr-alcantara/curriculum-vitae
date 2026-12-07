@@ -48,11 +48,11 @@ function renderJourneyContextPanel() {
     if (selectedJourneyContext.type === 'covid') {
         content.innerHTML = `
             <span class="journey-context-date">${escapeHTML(formatCourseDate('2020-03-16'))} — ${escapeHTML(formatCourseDate('2020-06-30'))}</span>
-            <h3 id="journey-context-title">${escapeHTML(translate('COVID-19 en el Perú'))}</h3>
-            <p>${escapeHTML(translate('Del 16 de marzo al 30 de junio de 2020, el Perú aplicó restricciones iniciales, incluido el aislamiento social obligatorio a nivel nacional. Desde julio se estableció una nueva convivencia social, con restricciones que continuaron para algunos departamentos y grupos. La pandemia y el estado de emergencia no terminaron en junio.'))}</p>
+            <h3 id="journey-context-title">${escapeHTML(localize('COVID-19 en el Perú', "COVID-19 in Peru"))}</h3>
+            <p>${escapeHTML(localize('Del 16 de marzo al 30 de junio de 2020, el Perú aplicó restricciones iniciales, incluido el aislamiento social obligatorio a nivel nacional. Desde julio se estableció una nueva convivencia social, con restricciones que continuaron para algunos departamentos y grupos. La pandemia y el estado de emergencia no terminaron en junio.', "From 16 March to 30 June 2020, Peru imposed initial restrictions, including nationwide compulsory isolation. From July, a new social framework took effect, with restrictions continuing for some departments and groups. The pandemic and the state of emergency did not end in June."))}</p>
             <p class="journey-context-sources">
-                <a href="https://www.gob.pe/institucion/pcm/normas-legales/460472-044-2020-pcm" target="_blank" rel="noopener noreferrer">${escapeHTML(translate('Decreto inicial'))}</a>
-                <a href="https://www.gob.pe/institucion/pcm/normas-legales/738529-116-2020-pcm" target="_blank" rel="noopener noreferrer">${escapeHTML(translate('Medidas desde julio'))}</a>
+                <a href="https://www.gob.pe/institucion/pcm/normas-legales/460472-044-2020-pcm" target="_blank" rel="noopener noreferrer">${escapeHTML(localize('Decreto inicial', "Initial decree"))}</a>
+                <a href="https://www.gob.pe/institucion/pcm/normas-legales/738529-116-2020-pcm" target="_blank" rel="noopener noreferrer">${escapeHTML(localize('Medidas desde julio', "Measures from July"))}</a>
             </p>
         `;
         return;
@@ -63,10 +63,10 @@ function renderJourneyContextPanel() {
         + (period.start === period.end ? '' : ' — ' + formatCourseDate(period.end));
     content.innerHTML = `
         <span class="journey-context-date">${escapeHTML(periodLabel)}</span>
-        <h3 id="journey-context-title">${escapeHTML(translate('Lluvias intensas · FEN'))}</h3>
-        <p>${escapeHTML(translate(period.description))}</p>
-        <p>${escapeHTML(translate('Ejemplos de lluvias observadas durante El Niño costero; no representan una lista completa ni lluvia continua. La altura mínima de las bandas facilita su visualización; consulta las fechas indicadas.'))}</p>
-        <p><a href="${escapeHTML(period.source)}" target="_blank" rel="noopener noreferrer">${escapeHTML(translate('Fuente oficial'))}</a></p>
+        <h3 id="journey-context-title">${escapeHTML(localize('Lluvias intensas · FEN', "Intense rainfall · El Niño"))}</h3>
+        <p>${escapeHTML(getCvField(period, 'description'))}</p>
+        <p>${escapeHTML(localize('Ejemplos de lluvias observadas durante El Niño costero; no representan una lista completa ni lluvia continua. La altura mínima de las bandas facilita su visualización; consulta las fechas indicadas.', "Examples of observed rainfall during coastal El Niño; these are not a complete list and do not imply continuous rainfall. Bands have a minimum visual height; refer to the dates shown."))}</p>
+        <p><a href="${escapeHTML(period.source)}" target="_blank" rel="noopener noreferrer">${escapeHTML(localize('Fuente oficial', "Official source"))}</a></p>
     `;
 }
 
@@ -211,18 +211,18 @@ function initializeJourneyContexts() {
 // Normalize education, achievements, courses, and experience for one timeline.
 function buildJourneyEntries() {
     var entries = [];
-    var educationData = information.education[0];
+    var educationData = cvInformation.education[0];
 
     educationData.school_education.forEach(function(study) {
         entries.push({
             type: 'education',
             start: study.start,
             end: study.end,
-            title: study.level,
-            level: study.level,
+            title: getCvField(study, 'level'),
+            level: getCvField(study, 'level'),
             organization: study.institution,
-            description: 'Formación escolar finalizada.',
-            tags: [study.state]
+            description: localize('Formación escolar finalizada.', 'Completed school education.'),
+            tags: [getCvField(study, 'state')]
         });
     });
 
@@ -234,13 +234,13 @@ function buildJourneyEntries() {
             type: 'education',
             start: undergraduate.start,
             end: undergraduate.end,
-            title: undergraduate.career,
-            career: undergraduate.career,
-            level: undergraduate.level,
+            title: getCvField(undergraduate, 'career'),
+            career: getCvField(undergraduate, 'career'),
+            level: getCvField(undergraduate, 'level'),
             organization: undergraduate.university,
             description: currentLanguage === 'es' ? 'Formación universitaria en ' + undergraduate.career + '.'
-                : 'University education in ' + translate(undergraduate.career) + '.',
-            tags: [undergraduate.state].filter(Boolean)
+                : 'University education in ' + getCvField(undergraduate, 'career') + '.',
+            tags: [getCvField(undergraduate, 'state')].filter(Boolean)
         });
 
         if (undergraduate.admission) {
@@ -250,10 +250,10 @@ function buildJourneyEntries() {
                 academic: true,
                 start: undergraduate.admission,
                 dateLabel: formatJourneyExperienceDate(undergraduate.admission),
-                title: 'Ingreso a la universidad',
+                title: localize('Ingreso a la universidad', 'University admission'),
                 organization: undergraduate.university,
                 description: currentLanguage === 'es' ? 'Ingreso a ' + undergraduate.career + ' tras aprobar el examen de admisión.'
-                    : 'Admitted to ' + translate(undergraduate.career) + ' after passing the entrance examination.',
+                    : 'Admitted to ' + getCvField(undergraduate, 'career') + ' after passing the entrance examination.',
                 tags: []
             });
         }
@@ -264,10 +264,10 @@ function buildJourneyEntries() {
                 milestone: true,
                 academic: true,
                 start: undergraduate.bachelor,
-                title: 'Grado de bachiller',
+                title: localize('Grado de bachiller', "Bachelor's degree"),
                 organization: undergraduate.university,
                 description: currentLanguage === 'es' ? 'Grado de bachiller en ' + undergraduate.career + '.'
-                    : "Bachelor's degree in " + translate(undergraduate.career) + '.',
+                    : "Bachelor's degree in " + getCvField(undergraduate, 'career') + '.',
                 tags: []
             });
         }
@@ -278,26 +278,26 @@ function buildJourneyEntries() {
                 milestone: true,
                 academic: true,
                 start: undergraduate.title,
-                title: 'Título profesional',
+                title: localize('Título profesional', 'Professional qualification'),
                 organization: undergraduate.university,
                 description: currentLanguage === 'es'
                     ? 'Título profesional de ' + undergraduate.career + '.' + (undergraduate.thesys ? ' Tesis: ' + undergraduate.thesys + '.' : '')
-                    : 'Professional qualification in ' + translate(undergraduate.career) + '.'
-                        + (undergraduate.thesys ? ' Thesis: ' + translate(undergraduate.thesys) + '.' : ''),
-                tags: ['Ingeniería Geográfica']
+                    : 'Professional qualification in ' + getCvField(undergraduate, 'career') + '.'
+                        + (undergraduate.thesys ? ' Thesis: ' + getCvField(undergraduate, 'thesys') + '.' : ''),
+                tags: [getCvField(undergraduate, 'career')]
             });
         }
 
         entries.push({
             type: 'education',
             start: postgraduate.start,
-            title: translate(postgraduate.level) + ' · ' + postgraduate.specialization,
-            career: postgraduate.specialization,
-            level: postgraduate.level,
+            title: getCvField(postgraduate, 'level') + ' · ' + getCvField(postgraduate, 'specialization'),
+            career: getCvField(postgraduate, 'specialization'),
+            level: getCvField(postgraduate, 'level'),
             organization: postgraduate.university,
-            description: postgraduate.state,
+            description: getCvField(postgraduate, 'state'),
             planned: !postgraduate.start,
-            tags: ['Próximo paso']
+            tags: [localize('Próximo paso', 'Next step')]
         });
         undergraduate.academic_mobility.forEach(function(mobility) {
             entries.push({
@@ -306,11 +306,11 @@ function buildJourneyEntries() {
                 academic: true,
                 start: mobility.start,
                 end: mobility.end,
-                title: 'Movilidad académica',
-                career: 'Movilidad académica',
+                title: localize('Movilidad académica', 'Academic exchange'),
+                career: localize('Movilidad académica', 'Academic exchange'),
                 organization: mobility.institution,
-                description: 'Asignaturas aprobadas durante la movilidad académica.',
-                tags: mobility.subjects
+                description: localize('Asignaturas aprobadas durante la movilidad académica.', 'Subjects passed during the academic exchange.'),
+                tags: getCvField(mobility, 'subjects')
             });
         });
     });
@@ -321,65 +321,57 @@ function buildJourneyEntries() {
             course: true,
             diploma: course.course_type === 'diploma',
             start: course.date.length === 7 ? course.date + '-01' : course.date,
-            title: course.name,
+            title: getCvField(course, 'name'),
             organization: course.institution,
             dateLabel: formatCourseDateLabel(course),
-            description: course.description || '',
-            tags: [course.subject, formatCourseDuration(course)].filter(Boolean)
+            description: getCvField(course, 'description') || '',
+            tags: getList(getCvField(course, 'subject')).concat(formatCourseDuration(course)).filter(Boolean)
         });
     });
 
-    information.certifications.forEach(function(certification) {
+    cvInformation.certifications.forEach(function(certification) {
         entries.push({
             type: 'education',
             milestone: true,
             start: certification.date,
             dateLabel: formatJourneyExperienceDate(certification.date),
-            title: certification.name,
+            title: getCvField(certification, 'name'),
             organization: certification.institution,
-            description: certification.type,
+            description: getCvField(certification, 'type'),
             tags: []
         });
     });
 
-    information.achievements.forEach(function(achievement) {
+    cvInformation.achievements.forEach(function(achievement) {
         entries.push({
             type: 'education',
             milestone: true,
             start: achievement.date,
             dateLabel: formatJourneyExperienceDate(achievement.date),
-            title: achievement.title,
+            title: getCvField(achievement, 'title'),
             organization: achievement.institution,
-            description: achievement.category,
+            description: getCvField(achievement, 'category'),
             tags: []
         });
     });
 
-    information.experience.forEach(function(experience) {
+    cvInformation.experience.forEach(function(experience) {
         entries.push({
             type: 'experience',
             start: experience.start,
             end: experience.end,
-            title: experience.job,
+            title: getCvField(experience, 'job'),
             organization: experience.company,
             institutionType: experience.institution_type,
             sector: experience.sect,
-            description: experience.summary,
-            tags: [experience.sect, experience.department].filter(Boolean)
-                .concat(getList(experience.skills).slice(0, 4)),
+            description: getCvField(experience, 'summary'),
+            tags: [getCvField(experience, 'sect'), experience.department].filter(Boolean)
+                .concat(getList(getCvField(experience, 'skills')).slice(0, 4)),
             extraSkillCount: Math.max(getList(experience.skills).length - 4, 0)
         });
     });
 
     var currentDate = Date.now();
-    entries.forEach(function(entry) {
-        ['title', 'career', 'level', 'description'].forEach(function(field) {
-            if (entry[field]) {
-                entry[field] = translate(entry[field]);
-            }
-        });
-        entry.tags = entry.tags.map(translate);
-    });
     return entries.sort(function(first, second) {
         var firstDate = getJourneySortDate(first, currentDate);
         var secondDate = getJourneySortDate(second, currentDate);
@@ -465,7 +457,7 @@ function fitJourneyCardLabels(list, entries) {
             ? [item.duration.full, item.duration.compact, item.duration.shortest]
             : item.entry.career && item.entry.end
                 ? [formatJourneyDateLabel(item.entry), item.entry.start.slice(0, 4) + ' — ' + item.entry.end.slice(0, 4)]
-                : date ? [formatEducationDate(date), date.slice(0, 4)] : [translate('En curso')];
+                : date ? [formatEducationDate(date), date.slice(0, 4)] : [localize('En curso', "In progress")];
         meta.textContent = institution && !button.closest('.timeline-event-compact') && item.entry.career && item.entry.end
             ? labels[0]
             : labels.find(function(text) {
@@ -478,13 +470,13 @@ function fitJourneyCardLabels(list, entries) {
             var startLabels = [formatJourneyExperienceDate(item.entry.start), formatJourneyExperienceDate(item.entry.start, true)];
             var endLabels = item.entry.end
                 ? [formatJourneyExperienceDate(item.entry.end), formatJourneyExperienceDate(item.entry.end, true)]
-                : [translate('Actualidad')];
+                : [localize('Actualidad', "Present")];
             startDate.textContent = startLabels.find(function(text) {
                 return context.measureText(text).width <= dates.clientWidth;
             }) || item.entry.start.slice(0, 4);
             endDate.textContent = endLabels.find(function(text) {
                 return context.measureText(text).width <= dates.clientWidth;
-            }) || (item.entry.end ? item.entry.end.slice(0, 4) : translate('Hoy'));
+            }) || (item.entry.end ? item.entry.end.slice(0, 4) : localize('Hoy', "Today"));
             if (item.height < 60
                 && context.measureText(startDate.textContent).width + context.measureText(endDate.textContent).width + 5 > dates.clientWidth) {
                 var compactStart = startLabels[startLabels.length - 1];
@@ -577,7 +569,7 @@ function renderJourneyTimeline() {
     covidButton.style.top = covidBand.style.top;
     covidButton.style.height = covidBand.style.height;
     covidButton.dataset.contextKey = 'covid';
-    covidButton.setAttribute('aria-label', translate('Ver detalles') + ': ' + translate('COVID-19 en el Perú'));
+    covidButton.setAttribute('aria-label', localize('Ver detalles', "View details") + ': ' + localize('COVID-19 en el Perú', "COVID-19 in Peru"));
     covidButton.title = covidButton.getAttribute('aria-label');
     covidButton.onclick = function() {
         selectJourneyContext({ key: 'covid', type: 'covid' }, covidButton);
@@ -586,7 +578,7 @@ function renderJourneyTimeline() {
     var elNinoContext = timeline.querySelector('#timeline-el-nino-context');
     elNinoContext.hidden = document.querySelector('#show-el-nino-context').getAttribute('aria-pressed') !== 'true';
     elNinoContext.replaceChildren();
-    information.el_nino_rainfall.forEach(function(period) {
+    cvInformation.el_nino_rainfall.forEach(function(period) {
         var dates = [period.start, period.end].map(function(dateText) {
             var date = Date.parse(dateText + 'T00:00:00Z');
             if (!/^\d{4}-\d{2}-\d{2}$/.test(dateText) || !Number.isFinite(date)
@@ -621,14 +613,14 @@ function renderJourneyTimeline() {
         bandButton.style.height = band.style.height;
         bandButton.dataset.contextKey = context.key;
         bandButton.setAttribute('aria-controls', 'journey-context-detail');
-        bandButton.setAttribute('aria-label', translate('Ver detalles') + ': ' + translate('Lluvias intensas · FEN') + ', ' + periodLabel);
+        bandButton.setAttribute('aria-label', localize('Ver detalles', "View details") + ': ' + localize('Lluvias intensas · FEN', "Intense rainfall · El Niño") + ', ' + periodLabel);
         bandButton.title = bandButton.getAttribute('aria-label');
         bandButton.addEventListener('click', function() {
             selectJourneyContext(context, bandButton);
         });
         elNinoContext.appendChild(bandButton);
         var label = document.createElement('span');
-        label.textContent = translate('Lluvias intensas · FEN');
+        label.textContent = localize('Lluvias intensas · FEN', "Intense rainfall · El Niño");
         band.appendChild(label);
         elNinoContext.appendChild(band);
     });
@@ -738,24 +730,24 @@ function renderJourneyTimeline() {
     list.innerHTML = entries.map(function(item, index) {
         var entry = item.entry;
         var dateLabel = formatJourneyDateLabel(entry);
-        var durationLabel = item.duration ? item.duration.full : translate('Hito');
-        var institutionLabel = entry.institutionType === 'public' ? translate('Sector Público')
-            : entry.institutionType === 'private' ? translate('Sector Privado') : '';
+        var durationLabel = item.duration ? item.duration.full : localize('Hito', "Milestone");
+        var institutionLabel = entry.institutionType === 'public' ? localize('Sector Público', "Public sector")
+            : entry.institutionType === 'private' ? localize('Sector Privado', "Private sector") : '';
         var primaryLabel = entry.type === 'experience' || entry.milestone || entry.course ? entry.title : entry.career || entry.level;
         var metaLabel = entry.type === 'experience' ? durationLabel
             : entry.milestone || entry.course ? formatEducationDate(entry.start)
             : entry.career && entry.end ? dateLabel
-            : entry.end ? formatEducationDate(entry.end) : translate('En curso');
+            : entry.end ? formatEducationDate(entry.end) : localize('En curso', "In progress");
         var sectorLabel = entry.sector ? 'Sector: ' + translate(entry.sector) : '';
         var icon = entry.type === 'experience' ? getJourneySectorIcon(entry.sector)
             : entry.milestone ? 'workspace_premium' : entry.course ? 'school' : '';
-        var typeLabel = entry.diploma ? 'Diplomado' : entry.course ? 'Curso'
-            : entry.milestone ? 'Hito' : entry.type === 'education' ? 'Educación' : 'Experiencia';
+        var typeLabel = entry.diploma ? localize('Diplomado', 'Diploma') : entry.course ? localize('Curso', 'Course')
+            : entry.milestone ? localize('Hito', 'Milestone') : entry.type === 'education' ? localize('Educación', 'Education') : localize('Experiencia', 'Experience');
         return `
             <li class="timeline-event timeline-event-${entry.type}${entry.institutionType ? ' timeline-event-' + entry.institutionType : ''}${entry.milestone ? ' timeline-event-milestone' : ''}${entry.academic ? ' timeline-event-academic' : ''}${entry.course ? ' timeline-event-course' : ''}${entry.diploma ? ' timeline-event-diploma' : ''}${item.height < 52 ? ' timeline-event-compact' : ''}${item.height < 36 ? ' timeline-event-short' : ''}${item.height < 18 ? ' timeline-event-tiny' : ''}"
                 style="--event-top: ${item.top}px; --event-height: ${item.height}px; --lane: ${item.laneStart}; --lane-span: ${item.laneEnd - item.laneStart}; --lanes: ${item.lanes}">
                 <button class="timeline-card" type="button" data-journey-index="${index}"
-                    aria-label="${escapeHTML([translate(typeLabel) + ': ' + primaryLabel, entry.organization, institutionLabel, sectorLabel, dateLabel, item.duration ? durationLabel : ''].filter(Boolean).join(', '))}"
+                    aria-label="${escapeHTML([typeLabel + ': ' + primaryLabel, entry.organization, institutionLabel, sectorLabel, dateLabel, item.duration ? durationLabel : ''].filter(Boolean).join(', '))}"
                     title="${escapeHTML([primaryLabel, entry.organization, institutionLabel, sectorLabel, dateLabel, item.duration ? durationLabel : ''].filter(Boolean).join(' · '))}">
                     <span class="timeline-card-heading">
                         ${icon ? `<span class="material-symbols-outlined timeline-card-icon" aria-hidden="true">${escapeHTML(icon)}</span>` : ''}
@@ -766,7 +758,7 @@ function renderJourneyTimeline() {
                     ${entry.type === 'experience' ? `
                         <span class="timeline-card-dates" aria-hidden="true">
                             <span class="timeline-card-start">${escapeHTML(formatJourneyExperienceDate(entry.start))} —</span>
-                            <span class="timeline-card-end">${escapeHTML(entry.end ? formatJourneyExperienceDate(entry.end) : translate('Actualidad'))}</span>
+                            <span class="timeline-card-end">${escapeHTML(entry.end ? formatJourneyExperienceDate(entry.end) : localize('Actualidad', "Present"))}</span>
                         </span>
                     ` : ''}
                 </button>
@@ -810,14 +802,14 @@ function renderJourneyTimeline() {
             return `<span class="timeline-tag">${escapeHTML(tag)}</span>`;
         });
         if (entry.extraSkillCount) {
-            tags.push(`<span class="timeline-tag">+${entry.extraSkillCount} ${translate('habilidades')}</span>`);
+            tags.push(`<span class="timeline-tag">+${entry.extraSkillCount} ${localize('habilidades', "skills")}</span>`);
         }
 
         detail.querySelector('.journey-detail-content').innerHTML = `
             <span class="timeline-date">${escapeHTML(formatJourneyDateLabel(entry))}</span>
-            ${item.duration ? `<span class="timeline-date">${translate('Duración')}: ${escapeHTML(item.duration.full)}</span>` : ''}
-            ${entry.type === 'education' ? `<span class="timeline-type timeline-type-education">${translate(entry.diploma ? 'Diplomado' : entry.course ? 'Curso' : entry.milestone ? 'Hito' : 'Educación')}</span>` : ''}
-            ${entry.institutionType ? `<span class="timeline-type timeline-type-${entry.institutionType}">${translate(entry.institutionType === 'public' ? 'Sector Público' : 'Sector Privado')}</span>` : ''}
+            ${item.duration ? `<span class="timeline-date">${localize('Duración', "Duration")}: ${escapeHTML(item.duration.full)}</span>` : ''}
+            ${entry.type === 'education' ? `<span class="timeline-type timeline-type-education">${entry.diploma ? localize('Diplomado', 'Diploma') : entry.course ? localize('Curso', 'Course') : entry.milestone ? localize('Hito', 'Milestone') : localize('Educación', 'Education')}</span>` : ''}
+            ${entry.institutionType ? `<span class="timeline-type timeline-type-${entry.institutionType}">${entry.institutionType === 'public' ? localize('Sector Público', 'Public sector') : localize('Sector Privado', 'Private sector')}</span>` : ''}
             <h3 id="journey-detail-title">${escapeHTML(entry.title)}</h3>
             <p class="timeline-organization">${escapeHTML(entry.organization)}</p>
             <p class="timeline-description">${escapeHTML(entry.description || '')}</p>

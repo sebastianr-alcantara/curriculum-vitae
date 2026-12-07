@@ -287,7 +287,8 @@ body {
 }
 
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-toolbar) .dashboard-heading p,
-:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .map-panel) .map-hint {
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .map-panel) .map-hint,
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .course-summary) .course-summary-note {
     color: var(--colour-secondary);
 }
 
@@ -329,6 +330,49 @@ body {
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-filters) #experience-result-count,
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-filters) #course-result-count {
     color: var(--colour-primary);
+}
+
+:where(.contenedor .main .course-dashboard) .course-years-heading {
+    color: var(--colour-secondary-dark);
+}
+
+:where(.contenedor .main .course-dashboard) .course-year-timeline {
+    background: linear-gradient(var(--panel-border), var(--panel-border)) center / 100% 1px no-repeat;
+}
+
+:where(.contenedor .main .course-dashboard) .course-year {
+    border: 1px solid var(--panel-border);
+    background: var(--panel-bg);
+    color: var(--colour-primary-dark);
+}
+
+:where(.contenedor .main .course-dashboard) .course-year:hover {
+    background: var(--colour-primary-ultralight);
+}
+
+:where(.contenedor .main .course-dashboard) .course-year[aria-pressed="true"] {
+    border-color: var(--colour-primary);
+    background: var(--colour-primary);
+    color: var(--surface);
+}
+
+:where(.contenedor .main .course-dashboard) .course-chart-note,
+:where(.contenedor .main .course-dashboard) .course-bars,
+:where(.contenedor .main .course-dashboard) .course-table {
+    color: var(--colour-secondary-dark);
+}
+
+:where(.contenedor .main .course-dashboard) .course-bar-track {
+    background: var(--colour-secondary-ultralight);
+}
+
+:where(.contenedor .main .course-dashboard) .course-bar-fill {
+    background: var(--colour-course);
+}
+
+:where(.contenedor .main .course-dashboard .course-table) th,
+:where(.contenedor .main .course-dashboard .course-table) td {
+    border-bottom: 1px solid var(--panel-border);
 }
 
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard) .course-summary {

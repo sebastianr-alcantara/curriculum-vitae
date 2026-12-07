@@ -16,14 +16,14 @@
 <body>
     <div id="contenedor" class="contenedor">
         <header class="header">
-            <button class="header-toggle" type="button" aria-label="Detalles del perfil" aria-expanded="true" aria-controls="header-profile header-career header-specialization header-social"></button>
-            <button id="header-profile" class="profile" type="button" aria-label="Ver foto de perfil ampliada" aria-haspopup="dialog">
-                <img src="recursos/imagenes/profile-photo.png" alt="Foto de Sebastián Alcántara">
+            <button class="header-toggle" type="button" aria-label="Detalles del perfil" data-english-aria-label="Profile details" aria-expanded="true" aria-controls="header-profile header-career header-specialization header-social"></button>
+            <button id="header-profile" class="profile" type="button" aria-label="Ver foto de perfil ampliada" data-english-aria-label="View enlarged profile photo" aria-haspopup="dialog">
+                <img src="recursos/imagenes/profile-photo.png" alt="Foto de Sebastián Alcántara" data-english-alt="Photo of Sebastián Alcántara">
             </button>
             <div class="professional">
                 <span class="name">Sebastián Alcántara</span>
-                <span id="header-career" class="career">Ingeniero Geógrafo</span>
-                <span id="header-specialization" class="specialization">GIS | Drenaje Pluvial | Desarrollo Inmobiliario</span>
+                <span id="header-career" class="career" data-english="Geographical Engineer">Ingeniero Geógrafo</span>
+                <span id="header-specialization" class="specialization" data-english="GIS | Stormwater Drainage | Property Development">GIS | Drenaje Pluvial | Desarrollo Inmobiliario</span>
             </div>
             <div id="header-social" class="social">
                 <div class="media">
@@ -39,31 +39,31 @@
                 </div>
                 <div class="location">
                     <span class="material-symbols-outlined">location_on</span>
-                    <span>Lima, Perú</span>
+                    <span data-english="Lima, Peru">Lima, Perú</span>
                 </div>
                 <div class="preferences">
-                    <button id="theme-toggle" type="button" aria-pressed="false">Modo oscuro</button>
+                    <button id="theme-toggle" type="button" aria-pressed="false" data-english="Dark mode">Modo oscuro</button>
                     <button id="language-toggle" type="button" lang="en-GB">English</button>
                 </div>
             </div>
         </header>
         <main class="main">
             <section id="sec-summary" class="section" state="activated" role="region" aria-labelledby="summary-title" aria-hidden="false">
-                <h2 class="title" id="summary-title">Resumen profesional</h2>
+                <h2 class="title" id="summary-title" data-english="Professional summary">Resumen profesional</h2>
                 <span class="about-me"></span>
-                <div class="summary-highlights" aria-label="Experiencia profesional">
+                <div class="summary-highlights" aria-label="Experiencia profesional" data-english-aria-label="Professional experience">
                     <div class="experience-metric">
                         <span class="metric-value" id="experience-years">0+</span>
-                        <span class="metric-label">años de experiencia profesional</span>
+                        <span class="metric-label" data-english="years of professional experience">años de experiencia profesional</span>
                     </div>
                     <div class="institution-summary">
                         <dl class="institution-durations">
                             <div>
-                                <dt>Sector Privado</dt>
+                                <dt data-english="Private sector">Sector Privado</dt>
                                 <dd id="private-experience-duration"></dd>
                             </div>
                             <div>
-                                <dt>Sector Público</dt>
+                                <dt data-english="Public sector">Sector Público</dt>
                                 <dd id="public-experience-duration"></dd>
                             </div>
                         </dl>
@@ -72,39 +72,39 @@
                 <div class="summary-dashboard">
                     <div class="dashboard-toolbar">
                         <div class="dashboard-heading">
-                            <h3>Explora mi experiencia</h3>
-                            <p>Busca un tema o filtra por área y ubicación.</p>
+                            <h3 data-english="Explore my experience">Explora mi experiencia</h3>
+                            <p data-english="Search by topic or filter by sector and location.">Busca un tema o filtra por área y ubicación.</p>
                         </div>
                         <label class="dashboard-search" for="experience-search">
-                            <span>Buscar experiencia</span>
-                            <input id="experience-search" type="search" placeholder="Ej.: QGIS, drenaje, coordinación" autocomplete="off">
+                            <span data-english="Search experience">Buscar experiencia</span>
+                            <input id="experience-search" type="search" placeholder="Ej.: QGIS, drenaje, coordinación" data-english-placeholder="E.g. QGIS, drainage, coordination" autocomplete="off">
                         </label>
                     </div>
                     <div class="dashboard-filters">
-                        <label for="experience-sector">Área</label>
+                        <label for="experience-sector" data-english="Sector">Área</label>
                         <select id="experience-sector">
-                            <option value="">Todas las áreas</option>
+                            <option value="" data-english="All sectors">Todas las áreas</option>
                         </select>
-                        <label for="experience-department">Departamento</label>
+                        <label for="experience-department" data-english="Department">Departamento</label>
                         <select id="experience-department">
-                            <option value="">Todos los departamentos</option>
+                            <option value="" data-english="All departments">Todos los departamentos</option>
                         </select>
-                        <button id="clear-experience-filters" type="button">Limpiar filtros</button>
+                        <button id="clear-experience-filters" type="button" data-english="Clear filters">Limpiar filtros</button>
                         <span id="experience-result-count" role="status" aria-live="polite"></span>
                     </div>
                     <div class="dashboard-content">
-                        <div id="experience-results" class="dashboard-results" aria-label="Resultados de experiencia"></div>
+                        <div id="experience-results" class="dashboard-results" aria-label="Resultados de experiencia" data-english-aria-label="Experience results"></div>
                         <div class="map-panel">
-                            <div id="map-summary" class="geovisor" role="img" aria-label="Mapa de Perú. Selecciona un departamento para filtrar la experiencia."></div>
-                            <p class="map-hint">Selecciona un departamento en el mapa para filtrar los proyectos.</p>
+                            <div id="map-summary" class="geovisor" role="img" aria-label="Mapa de Perú. Selecciona un departamento para filtrar la experiencia." data-english-aria-label="Map of Peru. Select a department with experience to filter the results."></div>
+                            <p class="map-hint" data-english="Select a department with experience on the map to filter projects.">Selecciona un departamento en el mapa para filtrar los proyectos.</p>
                             <div class="legend">
                                 <div id="experience-class" class="class">
                                     <div class="symbol"></div>
-                                    <div class="description">Departamentos con experiencia</div>
+                                    <div class="description" data-english="Departments with experience">Departamentos con experiencia</div>
                                 </div>
                                 <div id="other-departments-class" class="class">
                                     <div class="symbol"></div>
-                                    <div class="description">Otros departamentos</div>
+                                    <div class="description" data-english="Other departments">Otros departamentos</div>
                                 </div>
                             </div>
                         </div>
@@ -113,105 +113,123 @@
                 <section class="summary-dashboard course-dashboard" aria-labelledby="course-dashboard-title">
                     <div class="dashboard-toolbar">
                         <div class="dashboard-heading">
-                            <h3 id="course-dashboard-title">Explora mis cursos y diplomados</h3>
-                            <p>Busca cursos y diplomados por nombre, tema o institución.</p>
+                            <h3 id="course-dashboard-title" data-english="Explore my courses and diplomas">Explora mis cursos y diplomados</h3>
+                            <p data-english="Compare recorded hours by subject.">Compara las horas registradas por tema.</p>
                         </div>
                         <label class="dashboard-search" for="course-search">
-                            <span>Buscar cursos y diplomados</span>
-                            <input id="course-search" type="search" placeholder="Ej.: diplomado, QGIS, idiomas" autocomplete="off">
+                            <span data-english="Search courses and diplomas">Buscar cursos y diplomados</span>
+                            <input id="course-search" type="search" placeholder="Ej.: diplomado, QGIS, idiomas" data-english-placeholder="E.g. diploma, QGIS, languages" autocomplete="off">
                         </label>
                     </div>
-                    <section class="course-summary" aria-label="Cursos y horas por tema">
-                        <div id="course-type-summary" class="course-type-summary" aria-label="Cursos y diplomados"></div>
-                        <div id="course-subject-summary" class="course-subject-summary" aria-live="polite"></div>
-                    </section>
                     <div class="dashboard-filters">
+                        <label for="course-type" data-english="Type">Tipo</label>
+                        <select id="course-type"></select>
+                        <label for="course-subject" data-english="Subject">Tema</label>
+                        <select id="course-subject"></select>
                         <span id="course-result-count" role="status" aria-live="polite"></span>
+                        <span id="course-result-hours" role="status" aria-live="polite"></span>
                     </div>
-                    <div class="dashboard-content course-results-content">
-                        <div id="course-results" class="dashboard-results" aria-label="Resultados de cursos y diplomados"></div>
+                    <div class="course-years">
+                        <div class="course-years-heading">
+                            <strong data-english="Filter by year">Filtrar por año</strong>
+                            <span id="course-year-hint" data-english="Recorded dates: select two years; a third selection starts a new range.">Fechas registradas: selecciona dos años; la tercera selección inicia otro rango.</span>
+                        </div>
+                        <div id="course-year-timeline" class="course-year-timeline" role="group" aria-label="Filtrar cursos y diplomados por año" data-english-aria-label="Filter courses and diplomas by year" aria-describedby="course-year-hint"></div>
+                    </div>
+                    <section class="course-chart" aria-labelledby="course-chart-title">
+                        <h4 id="course-chart-title" data-english="Cumulative hours by subject">Horas acumuladas por tema</h4>
+                        <p class="course-chart-note" data-english="Each course counts under all its subjects. Hours may be of different types; courses without stated hours are omitted.">Cada curso cuenta en todos sus temas. Las horas pueden ser de distintos tipos; se excluyen los cursos sin horas indicadas.</p>
+                        <div id="course-chart" class="course-chart-plot"></div>
+                    </section>
+                    <div class="course-table-container">
+                        <table class="course-table">
+                            <caption data-english="Courses and diplomas included in the results">Cursos y diplomados incluidos en los resultados</caption>
+                            <thead>
+                                <tr><th scope="col" data-english="Course or diploma">Curso o diplomado</th><th scope="col" data-english="Subject">Tema</th><th scope="col" data-english="Institution">Institución</th><th scope="col" data-english="Date">Fecha</th><th scope="col" data-english="Duration">Duración</th></tr>
+                            </thead>
+                            <tbody id="course-results"></tbody>
+                        </table>
                     </div>
                 </section>
             </section>
             <section id="sec-journey" class="section" state="deactivated" role="region" aria-labelledby="journey-title" aria-hidden="true">
                 <div class="journey-header">
-                    <h2 class="section-heading" id="journey-title">Mi trayectoria</h2>
-                    <p class="journey-intro">Desde 2017, mi formación en Ingeniería Geográfica y experiencia en GIS, drenaje pluvial, catastro y desarrollo inmobiliario.</p>
+                    <h2 class="section-heading" id="journey-title" data-english="My journey">Mi trayectoria</h2>
+                    <p class="journey-intro" data-english="Since 2017, my geographical engineering education and experience in GIS, stormwater drainage, land records and property development.">Desde 2017, mi formación en Ingeniería Geográfica y experiencia en GIS, drenaje pluvial, catastro y desarrollo inmobiliario.</p>
                 </div>
-                <div class="journey-content" role="region" aria-label="Hitos y cronología de educación, cursos, diplomados y experiencia" tabindex="0">
-                    <div class="journey-legend" aria-label="Leyenda de trayectoria">
+                <div class="journey-content" role="region" aria-label="Hitos y cronología de educación, cursos, diplomados y experiencia" data-english-aria-label="Milestones and timeline of education, courses, diplomas and experience" tabindex="0">
+                    <div class="journey-legend" aria-label="Leyenda de trayectoria" data-english-aria-label="Journey legend">
                         <div class="journey-legend-columns">
                             <div class="journey-legend-main">
-                                <div class="journey-legend-group" role="group" aria-label="Experiencia">
-                                    <strong>Experiencia</strong>
+                                <div class="journey-legend-group" role="group" aria-label="Experiencia" data-english-aria-label="Experience">
+                                    <strong data-english="Experience">Experiencia</strong>
                                     <div class="journey-legend-items">
-                                        <span class="journey-legend-private">Sector Privado</span>
-                                        <span class="journey-legend-public">Sector Público</span>
+                                        <span class="journey-legend-private" data-english="Private sector">Sector Privado</span>
+                                        <span class="journey-legend-public" data-english="Public sector">Sector Público</span>
                                     </div>
                                 </div>
-                                <div class="journey-legend-group" role="group" aria-label="Formación y logros">
-                                    <strong>Formación y logros</strong>
+                                <div class="journey-legend-group" role="group" aria-label="Formación y logros" data-english-aria-label="Education and achievements">
+                                    <strong data-english="Education and achievements">Formación y logros</strong>
                                     <div class="journey-legend-items">
-                                        <span class="journey-legend-education">Educación</span>
-                                        <span class="journey-legend-milestone">Hito</span>
-                                        <span class="journey-legend-course">Cursos</span>
-                                        <span class="journey-legend-diploma">Diplomados</span>
+                                        <span class="journey-legend-education" data-english="Education">Educación</span>
+                                        <span class="journey-legend-milestone" data-english="Milestone">Hito</span>
+                                        <span class="journey-legend-course" data-english="Courses">Cursos</span>
+                                        <span class="journey-legend-diploma" data-english="Diplomas">Diplomados</span>
                                     </div>
                                 </div>
                             </div>
-                            <div class="journey-legend-group journey-legend-context" role="group" aria-label="Contexto">
-                                <strong>Contexto</strong>
+                            <div class="journey-legend-group journey-legend-context" role="group" aria-label="Contexto" data-english-aria-label="Context">
+                                <strong data-english="Context">Contexto</strong>
                                 <div class="journey-legend-items">
                                     <button id="show-covid-context" type="button" aria-pressed="true" aria-controls="timeline-covid-context"><span class="journey-legend-covid">COVID-19</span></button>
-                                    <button id="show-el-nino-context" type="button" aria-pressed="true" aria-controls="timeline-el-nino-context"><span class="journey-legend-el-nino">Lluvias intensas · FEN</span></button>
+                                    <button id="show-el-nino-context" type="button" aria-pressed="true" aria-controls="timeline-el-nino-context"><span class="journey-legend-el-nino" data-english="Intense rainfall · El Niño">Lluvias intensas · FEN</span></button>
                                 </div>
                             </div>
                         </div>
-                        <p class="journey-scroll-hint">Pellizca para zoom; desliza para recorrer. Teclado: + / -.</p>
+                        <p class="journey-scroll-hint" data-english="Pinch to zoom; swipe to navigate. Keyboard: + / -.">Pellizca para zoom; desliza para recorrer. Teclado: + / -.</p>
                     </div>
                     <section id="journey-context-detail" class="journey-context-detail" aria-labelledby="journey-context-title" tabindex="-1" hidden>
-                        <button class="journey-context-close" type="button">Cerrar</button>
+                        <button class="journey-context-close" type="button" data-english="Close">Cerrar</button>
                         <div class="journey-context-content"></div>
                     </section>
                     <div id="journey-timeline" class="journey-timeline">
                         <button id="timeline-covid-trigger" class="timeline-band-button" type="button" aria-controls="journey-context-detail" aria-expanded="false"></button>
                         <div id="timeline-covid-context" class="timeline-covid-band">
-                            <span>COVID-19 · Restricciones iniciales</span>
+                            <span data-english="COVID-19 · Initial restrictions">COVID-19 · Restricciones iniciales</span>
                         </div>
                         <div id="timeline-el-nino-context"></div>
                         <div class="timeline-axis" aria-hidden="true">
                             <span class="timeline-axis-tooltip" hidden></span>
                         </div>
                         <div class="timeline-education-headings">
-                            <span>Educación universitaria</span>
-                            <span>Cursos y diplomados</span>
+                            <span data-english="University education">Educación universitaria</span>
+                            <span data-english="Courses and diplomas">Cursos y diplomados</span>
                         </div>
-                        <ol class="timeline-events" aria-label="Cronología de educación, cursos, diplomados y experiencia"></ol>
+                        <ol class="timeline-events" aria-label="Cronología de educación, cursos, diplomados y experiencia" data-english-aria-label="Timeline of education, courses, diplomas and experience"></ol>
                     </div>
                 </div>
                 <dialog id="journey-detail" aria-labelledby="journey-detail-title">
                     <div class="journey-detail-content"></div>
                     <form method="dialog">
-                        <button type="submit">Cerrar</button>
+                        <button type="submit" data-english="Close">Cerrar</button>
                     </form>
                 </dialog>
             </section>
         </main>
-        <dialog id="profile-photo-dialog" aria-label="Foto de Sebastián Alcántara ampliada">
-            <img src="recursos/imagenes/profile-photo.png" alt="Foto de Sebastián Alcántara">
+        <dialog id="profile-photo-dialog" aria-label="Foto de Sebastián Alcántara ampliada" data-english-aria-label="Enlarged photo of Sebastián Alcántara">
+            <img src="recursos/imagenes/profile-photo.png" alt="Foto de Sebastián Alcántara" data-english-alt="Photo of Sebastián Alcántara">
             <form method="dialog">
-                <button type="submit" autofocus>Cerrar</button>
+                <button type="submit" autofocus data-english="Close">Cerrar</button>
             </form>
         </dialog>
-        <nav class="footer" aria-label="Secciones del currículum">
-            <button id="btn-summary" type="button" aria-controls="sec-summary" aria-pressed="true" state="activated">Resumen</button>
-            <button id="btn-journey" type="button" aria-controls="sec-journey" aria-pressed="false" state="deactivated">Mi trayectoria</button>
+        <nav class="footer" aria-label="Secciones del currículum" data-english-aria-label="CV sections">
+            <button id="btn-summary" type="button" aria-controls="sec-summary" aria-pressed="true" state="activated" data-english="Summary">Resumen</button>
+            <button id="btn-journey" type="button" aria-controls="sec-journey" aria-pressed="false" state="deactivated" data-english="My journey">Mi trayectoria</button>
         </nav>
     </div>
     <!-- Datos -->
     <script src="recursos/datos/inei-departamentos.js"></script>
     <script src="recursos/datos/sral-informacion.js"></script>
-    <script src="recursos/datos/sral-information.js"></script>
     <!-- Librerias -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <!-- Logica -->
