@@ -99,11 +99,11 @@ var information = {
                                 english: ["Hydrology","GIS"] 
                             },
                             institution: "Geomática Ambiental",
-                            start: "2026-11-04",
-                            end: "2026-12-04",
-                            date: "2026-12-04",
+                            start: "2026-12-07",
+                            end: "2027-01-31",
+                            date: "2027-01-31",
                             date_label: { spanish: "Finalización", english: "Completion" },
-                            hours: 100,
+                            hours: 40,
                             hour_type: { spanish: "lectivas", english: "instructional" },
                             duration: null,
                             description: null
@@ -221,8 +221,8 @@ var information = {
                                 english: "Statistical Analysis with R" 
                             },
                             subject: { 
-                                spanish: ["Análisis de datos"], 
-                                english: ["Data analysis"] 
+                                spanish: ["Análisis de datos", "Programación"], 
+                                english: ["Data analysis", "Programming"] 
                             },
                             institution: "Instituto Científico del Pacífico",
                             start: null,
@@ -242,8 +242,8 @@ var information = {
                                 english: "Google Earth Engine" 
                             },
                             subject: { 
-                                spanish: ["GIS", "Teledetección"], 
-                                english: ["GIS", "Remote sensing"] 
+                                spanish: ["Teledetección", "Programación"], 
+                                english: ["Remote sensing", "Programming"] 
                             },
                             institution: "MasterGIS",
                             start: null,
@@ -413,7 +413,7 @@ var information = {
         {
             id: 6,
             department: "Lambayeque",
-            province: ["Chiclayo", "Lambayeque"],
+            province: ["Chiclayo"],
             sect: { spanish: "Saneamiento de Agua y Desagüe", english: "Water and wastewater" },
             company: "Epsel S.A.",
             institution_type: "public",

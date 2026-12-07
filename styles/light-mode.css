@@ -296,6 +296,12 @@ body {
     color: var(--colour-secondary-dark);
 }
 
+:where(.contenedor .main .summary-dashboard) .summary-icon,
+:where(.contenedor .main .summary-dashboard .dashboard-search-control) .material-symbols-outlined,
+:where(.contenedor .main .summary-dashboard .summary-label) .material-symbols-outlined {
+    color: var(--colour-primary);
+}
+
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-toolbar) .dashboard-search input,
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard) .dashboard-filters select {
     border: 1px solid var(--panel-border);
@@ -360,6 +366,24 @@ body {
 :where(.contenedor .main .course-dashboard) .course-bars,
 :where(.contenedor .main .course-dashboard) .course-table {
     color: var(--colour-secondary-dark);
+}
+
+:where(.contenedor .main .course-dashboard) .course-bar-label,
+:where(.contenedor .main .course-dashboard) .course-subject-clear {
+    border: 1px solid var(--panel-border);
+    background: var(--panel-bg);
+    color: var(--colour-primary-dark);
+}
+
+:where(.contenedor .main .course-dashboard) .course-bar-label:hover,
+:where(.contenedor .main .course-dashboard) .course-subject-clear:not(:disabled):hover {
+    background: var(--colour-primary-ultralight);
+}
+
+:where(.contenedor .main .course-dashboard) .course-bar-label[aria-pressed="true"] {
+    border-color: var(--colour-primary);
+    background: var(--colour-primary);
+    color: var(--surface);
 }
 
 :where(.contenedor .main .course-dashboard) .course-bar-track {

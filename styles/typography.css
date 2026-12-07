@@ -145,6 +145,11 @@ body {
     font-size: 0.75rem;
 }
 
+:where(.contenedor .main .course-dashboard) .course-bar-label,
+:where(.contenedor .main .course-dashboard) .course-subject-clear {
+    font: inherit;
+}
+
 :where(.contenedor .main .course-dashboard .course-table) caption {
     font-weight: 700;
 }

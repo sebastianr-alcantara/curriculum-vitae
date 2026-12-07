@@ -72,12 +72,12 @@
                 <div class="summary-dashboard">
                     <div class="dashboard-toolbar">
                         <div class="dashboard-heading">
-                            <h3 data-english="Explore my experience">Explora mi experiencia</h3>
+                            <h3><span class="material-symbols-outlined summary-icon" aria-hidden="true">work</span><span data-english="Explore my experience">Explora mi experiencia</span></h3>
                             <p data-english="Search by topic or filter by sector and location.">Busca un tema o filtra por área y ubicación.</p>
                         </div>
                         <label class="dashboard-search" for="experience-search">
                             <span data-english="Search experience">Buscar experiencia</span>
-                            <input id="experience-search" type="search" placeholder="Ej.: QGIS, drenaje, coordinación" data-english-placeholder="E.g. QGIS, drainage, coordination" autocomplete="off">
+                            <span class="dashboard-search-control"><span class="material-symbols-outlined" aria-hidden="true">search</span><input id="experience-search" type="search" placeholder="Ej.: QGIS, drenaje, coordinación" data-english-placeholder="E.g. QGIS, drainage, coordination" autocomplete="off"></span>
                         </label>
                     </div>
                     <div class="dashboard-filters">
@@ -89,14 +89,14 @@
                         <select id="experience-department">
                             <option value="" data-english="All departments">Todos los departamentos</option>
                         </select>
-                        <button id="clear-experience-filters" type="button" data-english="Clear filters">Limpiar filtros</button>
+                        <button id="clear-experience-filters" type="button"><span class="material-symbols-outlined" aria-hidden="true">filter_alt_off</span><span data-english="Clear filters">Limpiar filtros</span></button>
                         <span id="experience-result-count" role="status" aria-live="polite"></span>
                     </div>
                     <div class="dashboard-content">
                         <div id="experience-results" class="dashboard-results" aria-label="Resultados de experiencia" data-english-aria-label="Experience results"></div>
                         <div class="map-panel">
                             <div id="map-summary" class="geovisor" role="img" aria-label="Mapa de Perú. Selecciona un departamento para filtrar la experiencia." data-english-aria-label="Map of Peru. Select a department with experience to filter the results."></div>
-                            <p class="map-hint" data-english="Select a department with experience on the map to filter projects.">Selecciona un departamento en el mapa para filtrar los proyectos.</p>
+                            <p class="map-hint"><span class="material-symbols-outlined" aria-hidden="true">map</span><span data-english="Select a department with experience on the map to filter projects.">Selecciona un departamento en el mapa para filtrar los proyectos.</span></p>
                             <div class="legend">
                                 <div id="experience-class" class="class">
                                     <div class="symbol"></div>
@@ -113,39 +113,37 @@
                 <section class="summary-dashboard course-dashboard" aria-labelledby="course-dashboard-title">
                     <div class="dashboard-toolbar">
                         <div class="dashboard-heading">
-                            <h3 id="course-dashboard-title" data-english="Explore my courses and diplomas">Explora mis cursos y diplomados</h3>
+                            <h3 id="course-dashboard-title"><span class="material-symbols-outlined summary-icon" aria-hidden="true">school</span><span data-english="Explore my courses and diplomas">Explora mis cursos y diplomados</span></h3>
                             <p data-english="Compare recorded hours by subject.">Compara las horas registradas por tema.</p>
                         </div>
                         <label class="dashboard-search" for="course-search">
                             <span data-english="Search courses and diplomas">Buscar cursos y diplomados</span>
-                            <input id="course-search" type="search" placeholder="Ej.: diplomado, QGIS, idiomas" data-english-placeholder="E.g. diploma, QGIS, languages" autocomplete="off">
+                            <span class="dashboard-search-control"><span class="material-symbols-outlined" aria-hidden="true">search</span><input id="course-search" type="search" placeholder="Ej.: diplomado, QGIS, idiomas" data-english-placeholder="E.g. diploma, QGIS, languages" autocomplete="off"></span>
                         </label>
                     </div>
                     <div class="dashboard-filters">
                         <label for="course-type" data-english="Type">Tipo</label>
                         <select id="course-type"></select>
-                        <label for="course-subject" data-english="Subject">Tema</label>
-                        <select id="course-subject"></select>
                         <span id="course-result-count" role="status" aria-live="polite"></span>
                         <span id="course-result-hours" role="status" aria-live="polite"></span>
                     </div>
                     <div class="course-years">
                         <div class="course-years-heading">
-                            <strong data-english="Filter by year">Filtrar por año</strong>
-                            <span id="course-year-hint" data-english="Recorded dates: select two years; a third selection starts a new range.">Fechas registradas: selecciona dos años; la tercera selección inicia otro rango.</span>
+                            <strong class="summary-label"><span class="material-symbols-outlined" aria-hidden="true">date_range</span><span data-english="Filter by year">Filtrar por año</span></strong>
                         </div>
                         <div id="course-year-timeline" class="course-year-timeline" role="group" aria-label="Filtrar cursos y diplomados por año" data-english-aria-label="Filter courses and diplomas by year" aria-describedby="course-year-hint"></div>
                     </div>
                     <section class="course-chart" aria-labelledby="course-chart-title">
-                        <h4 id="course-chart-title" data-english="Cumulative hours by subject">Horas acumuladas por tema</h4>
-                        <p class="course-chart-note" data-english="Each course counts under all its subjects. Hours may be of different types; courses without stated hours are omitted.">Cada curso cuenta en todos sus temas. Las horas pueden ser de distintos tipos; se excluyen los cursos sin horas indicadas.</p>
+                        <div class="course-chart-heading">
+                            <h4 id="course-chart-title" class="summary-label"><span class="material-symbols-outlined" aria-hidden="true">bar_chart</span><span data-english="Cumulative hours by subject">Horas acumuladas por tema</span></h4>
+                            <button id="clear-course-subjects" class="course-subject-clear" type="button" aria-label="Limpiar temas seleccionados" data-english-aria-label="Clear selected subjects" disabled><span class="material-symbols-outlined" aria-hidden="true">filter_alt_off</span></button>
+                        </div>
                         <div id="course-chart" class="course-chart-plot"></div>
                     </section>
                     <div class="course-table-container">
                         <table class="course-table">
-                            <caption data-english="Courses and diplomas included in the results">Cursos y diplomados incluidos en los resultados</caption>
                             <thead>
-                                <tr><th scope="col" data-english="Course or diploma">Curso o diplomado</th><th scope="col" data-english="Subject">Tema</th><th scope="col" data-english="Institution">Institución</th><th scope="col" data-english="Date">Fecha</th><th scope="col" data-english="Duration">Duración</th></tr>
+                                <tr><th scope="col" data-english="Course or diploma">Curso o diplomado</th><th scope="col" data-english="Subject">Tema</th><th scope="col" data-english="Institution">Institución</th><th scope="col" data-english="Year">Año</th><th scope="col" data-english="Duration">Duración</th></tr>
                             </thead>
                             <tbody id="course-results"></tbody>
                         </table>

@@ -402,6 +402,18 @@ body {
     gap: 1rem;
 }
 
+:where(.contenedor .main .summary-dashboard) .dashboard-heading h3,
+:where(.contenedor .main .summary-dashboard) .summary-label {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+:where(.contenedor .main .summary-dashboard) .summary-icon,
+:where(.contenedor .main .summary-dashboard .summary-label) .material-symbols-outlined {
+    font-size: 1.15rem;
+}
+
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-toolbar) .dashboard-heading p,
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .map-panel) .map-hint {
     margin-top: 0.2rem;
@@ -411,6 +423,25 @@ body {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
+}
+
+:where(.contenedor .main .summary-dashboard) .dashboard-search-control {
+    position: relative;
+    display: block;
+}
+
+:where(.contenedor .main .summary-dashboard .dashboard-search-control) .material-symbols-outlined {
+    position: absolute;
+    top: 50%;
+    left: 0.6rem;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+    pointer-events: none;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-toolbar .dashboard-search-control) input {
+    width: 100%;
+    padding-left: 2rem;
 }
 
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-toolbar) .dashboard-search input,
@@ -442,9 +473,16 @@ body {
 }
 
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard) .dashboard-filters button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
     padding: 0.35rem 0.55rem;
     border-radius: 0.4rem;
     cursor: pointer;
+}
+
+:where(.contenedor .main .summary-dashboard .dashboard-filters button) .material-symbols-outlined {
+    font-size: 1rem;
 }
 
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-filters) #experience-result-count,
@@ -454,6 +492,18 @@ body {
 
 :where(.contenedor .main .section[id="sec-summary"] .course-dashboard .dashboard-filters) #course-result-count {
     margin-left: 0;
+}
+
+:where(.contenedor .main .section[id="sec-summary"] .course-dashboard) .dashboard-filters {
+    display: grid;
+    grid-template-columns: auto minmax(7rem, 13rem) minmax(0, 1fr) minmax(0, 1.4fr);
+}
+
+:where(.contenedor .main .course-dashboard .dashboard-filters) #course-result-count,
+:where(.contenedor .main .course-dashboard .dashboard-filters) #course-result-hours {
+    display: flex;
+    align-items: center;
+    min-height: 2.5em;
 }
 
 :where(.contenedor .main .course-dashboard) .course-years {
@@ -496,6 +546,12 @@ body {
     min-width: 0;
 }
 
+:where(.contenedor .main .course-dashboard) .course-chart-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
 :where(.contenedor .main .course-dashboard) .course-table-container {
     max-width: 100%;
     overflow-x: auto;
@@ -511,9 +567,48 @@ body {
 
 :where(.contenedor .main .course-dashboard) .course-bar {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(3rem, 2fr) auto;
+    grid-template-columns: minmax(0, 1fr) minmax(3rem, 2fr) 7rem;
     align-items: center;
     gap: 0.5rem;
+}
+
+:where(.contenedor .main .course-dashboard) .course-bar-label {
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.4rem;
+    cursor: pointer;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+:where(.contenedor .main .course-dashboard) .course-bar-value {
+    overflow-wrap: anywhere;
+}
+
+:where(.contenedor .main .course-dashboard) .course-subject-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 1.8rem;
+    height: 1.8rem;
+    padding: 0;
+    border-radius: 0.4rem;
+    cursor: pointer;
+}
+
+:where(.contenedor .main .course-dashboard .course-subject-clear) .material-symbols-outlined {
+    font-size: 1.1rem;
+}
+
+:where(.contenedor .main .course-dashboard) .course-subject-clear:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+:where(.contenedor .main .course-dashboard) .course-bar-label:focus-visible,
+:where(.contenedor .main .course-dashboard) .course-subject-clear:focus-visible {
+    outline: 2px solid var(--colour-accent);
+    outline-offset: 2px;
 }
 
 :where(.contenedor .main .course-dashboard) .course-bar-track {
@@ -644,10 +739,33 @@ body {
     width: 100%;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.2rem;
-    padding: 0.5rem 0.65rem;
+    gap: 0.25rem;
+    padding: 0.6rem 0.7rem;
     border-radius: 0.2rem;
     cursor: pointer;
+}
+
+:where(.contenedor .main .summary-dashboard .dashboard-result-toggle) .result-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.65rem;
+}
+
+:where(.contenedor .main .summary-dashboard .dashboard-result-toggle) .result-meta-item,
+:where(.contenedor .main .summary-dashboard .dashboard-result-toggle) .result-prompt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+:where(.contenedor .main .summary-dashboard .dashboard-result-toggle) .result-meta-item .material-symbols-outlined,
+:where(.contenedor .main .summary-dashboard .dashboard-result-toggle) .result-prompt .material-symbols-outlined,
+:where(.contenedor .main .summary-dashboard .map-hint) .material-symbols-outlined {
+    font-size: 1rem;
+}
+
+:where(.contenedor .main .summary-dashboard .dashboard-result-toggle[aria-expanded="true"]) .result-expand-icon {
+    transform: rotate(180deg);
 }
 
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .dashboard-results .dashboard-result .dashboard-result-toggle) .result-course-label {
@@ -699,6 +817,9 @@ body {
 }
 
 :where(.contenedor .main .section[id="sec-summary"] .summary-dashboard .dashboard-content .map-panel) .map-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.25rem;
     margin: 0.35rem 0;
 }
 
@@ -1445,7 +1566,7 @@ body {
     }
 
     :where(.contenedor .main .course-dashboard) .course-bar {
-        grid-template-columns: minmax(0, 1.2fr) minmax(2rem, 1fr) auto;
+        grid-template-columns: minmax(0, 1.2fr) minmax(2rem, 1fr) 7rem;
         gap: 0.35rem;
     }
 

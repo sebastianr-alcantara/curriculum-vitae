@@ -7,11 +7,12 @@ const vm = require('node:vm');
 function createContext() {
     const nodes = Object.fromEntries([
         '#course-search', '#course-result-count', '#course-result-hours',
-        '#course-chart', '#course-results', '#course-type', '#course-subject',
+        '#course-chart', '#course-results', '#course-type', '#clear-course-subjects',
         '#course-year-timeline', '#experience-results'
     ].map(selector => [selector, {
         value: '', textContent: '', innerHTML: '', listeners: {},
-        addEventListener(type, listener) { this.listeners[type] = listener; }
+        addEventListener(type, listener) { this.listeners[type] = listener; },
+        querySelectorAll() { return []; }, querySelector() { return null; }, focus() {}
     }]));
     const context = vm.createContext({
         document: {
@@ -66,8 +67,8 @@ test('all course and diploma subjects are matching bilingual arrays', () => {
 test('bars aggregate courses once per subject and exclude unknown hours', () => {
     const { context, nodes } = createContext();
     context.renderCourseDashboard();
-    assert.match(nodes['#course-chart'].innerHTML, /GIS<\/span>[\s\S]*?width: 100%[\s\S]*?100 horas/);
-    assert.match(nodes['#course-chart'].innerHTML, /Agua<\/span>[\s\S]*?width: 40%[\s\S]*?40 horas/);
+    assert.match(nodes['#course-chart'].innerHTML, /GIS<\/button>[\s\S]*?width: 100%[\s\S]*?100 horas/);
+    assert.match(nodes['#course-chart'].innerHTML, /Agua<\/button>[\s\S]*?width: 40%[\s\S]*?40 horas/);
     assert.equal((nodes['#course-chart'].innerHTML.match(/class="course-bar"/g) || []).length, 2);
     assert.equal(nodes['#course-result-hours'].textContent, '100 horas registradas · 1 sin horas indicadas');
     assert.match(nodes['#course-results'].innerHTML, /Sin horas/);
@@ -75,10 +76,10 @@ test('bars aggregate courses once per subject and exclude unknown hours', () => 
 
 test('subject, type and search filters update the chart and handle missing hours', () => {
     const { context, nodes } = createContext();
-    context.selectedCourseSubject = 'GIS';
+    context.selectedCourseSubjects.add('GIS');
     context.selectedCourseType = 'diploma';
     context.renderCourseDashboard();
-    assert.match(nodes['#course-chart'].innerHTML, /GIS<\/span>[\s\S]*?60 horas/);
+    assert.match(nodes['#course-chart'].innerHTML, /GIS<\/button>[\s\S]*?60 horas/);
     assert.doesNotMatch(nodes['#course-chart'].innerHTML, /Agua/);
     assert.equal(nodes['#course-result-hours'].textContent, '60 horas registradas');
 
@@ -86,7 +87,7 @@ test('subject, type and search filters update the chart and handle missing hours
     nodes['#course-search'].value = 'No hours';
     context.renderCourseDashboard();
     assert.equal(nodes['#course-result-hours'].textContent, 'Horas no indicadas · 1 sin horas indicadas');
-    assert.match(nodes['#course-chart'].innerHTML, /No hay horas registradas/);
+    assert.match(nodes['#course-chart'].innerHTML, /GIS<\/button>[\s\S]*?Sin horas registradas/);
 });
 
 test('each bilingual field uses its own English value', () => {
@@ -107,8 +108,107 @@ test('English UI labels and durations do not depend on a translation dictionary'
     context.renderCourseDashboard();
     assert.equal(nodes['#course-result-count'].textContent, '3 courses and diplomas');
     assert.equal(nodes['#course-result-hours'].textContent, '100 recorded hours · 1 without stated hours');
-    assert.match(nodes['#course-chart'].innerHTML, /Water<\/span>[\s\S]*?40 hours/);
+    assert.match(nodes['#course-chart'].innerHTML, /Water<\/button>[\s\S]*?40 hours/);
     assert.match(context.formatExperienceDuration(365), /year/);
+});
+
+test('table displays only the recorded year for full and month-only dates', () => {
+    const { context, nodes } = createContext();
+    context.renderCourseDashboard();
+    assert.match(nodes['#course-results'].innerHTML, /<td>2022<\/td>/);
+    assert.match(nodes['#course-results'].innerHTML, /<td>2023<\/td>/);
+    assert.doesNotMatch(nodes['#course-results'].innerHTML, /Finalización|2022-01-15|2023-02/);
+    context.currentLanguage = 'en-GB';
+    context.renderCourseDashboard();
+    assert.match(nodes['#course-results'].innerHTML, /<td>2022<\/td>/);
+    assert.doesNotMatch(nodes['#course-results'].innerHTML, /Completion/);
+});
+
+test('chart subject buttons match any selection without double-counting and combine with other filters', () => {
+    const { context, nodes } = createContext();
+    const courses = context.cvInformation.education[0].higher_education[0].courses;
+    ['Agua', 'Ciencia'].forEach(subject => courses.push(context.createSpanishCv({
+        course_type: 'course', name: { spanish: `Curso ${subject}`, english: `${subject} course` },
+        subject: { spanish: [subject], english: [subject === 'Agua' ? 'Water' : 'Science'] }, institution: 'Institute',
+        date: '2024-06', date_label: { spanish: 'Finalización', english: 'Completion' },
+        hours: 25, hour_type: { spanish: 'lectivas', english: 'instructional' },
+        duration: null, description: null
+    })));
+    const chart = nodes['#course-chart'];
+    const buttons = ['GIS', 'Agua'].map(subject => ({
+        getAttribute() { return subject; },
+        focus() { this.focused = true; }
+    }));
+    chart.querySelectorAll = () => buttons;
+    chart.querySelector = () => buttons[0];
+    context.initializeCourseDashboard();
+    assert.equal(nodes['#clear-course-subjects'].disabled, true);
+    const clickSubject = subject => chart.listeners.click({
+        target: { closest: () => buttons.find(button => button.getAttribute() === subject) }
+    });
+
+    clickSubject('GIS');
+    clickSubject('Agua');
+    assert.equal(nodes['#course-result-count'].textContent, '4 cursos y diplomados');
+    assert.equal(nodes['#course-result-hours'].textContent, '125 horas registradas · 1 sin horas indicadas');
+    assert.match(nodes['#course-results'].innerHTML, /Primer curso/);
+    assert.match(nodes['#course-results'].innerHTML, /Segundo curso/);
+    assert.match(nodes['#course-results'].innerHTML, /Curso Agua/);
+    assert.match(nodes['#course-results'].innerHTML, /Sin horas/);
+    assert.doesNotMatch(nodes['#course-results'].innerHTML, /Curso Ciencia/);
+    assert.equal((nodes['#course-results'].innerHTML.match(/Primer curso/g) || []).length, 1);
+    assert.match(chart.innerHTML, /data-course-subject="GIS" aria-pressed="true"/);
+    assert.match(chart.innerHTML, /data-course-subject="Agua" aria-pressed="true"/);
+    assert.match(chart.innerHTML, /GIS<\/button>[\s\S]*?100 horas/);
+    assert.equal(nodes['#clear-course-subjects'].disabled, false);
+    assert.equal(buttons[1].focused, true);
+
+    context.selectedCourseStartYear = '2024';
+    context.renderCourseDashboard();
+    assert.equal(nodes['#course-result-count'].textContent, '1 curso o diplomado · 2024');
+    assert.equal(nodes['#course-result-hours'].textContent, '25 horas registradas');
+    assert.match(nodes['#course-results'].innerHTML, /Curso Agua/);
+    context.selectedCourseType = 'diploma';
+    context.renderCourseDashboard();
+    assert.equal(nodes['#course-result-count'].textContent, '0 diplomados · 2024');
+    context.selectedCourseStartYear = '';
+    context.selectedCourseType = '';
+    nodes['#course-search'].value = 'no matching course';
+    context.renderCourseDashboard();
+    assert.match(nodes['#course-results'].innerHTML, /No hay cursos ni diplomados/);
+    assert.match(chart.innerHTML, /data-course-subject="Agua" aria-pressed="true"[^]*?Sin horas registradas/);
+    context.currentLanguage = 'en-GB';
+    context.renderCourseDashboard();
+    assert.match(chart.innerHTML, /aria-pressed="true">Water<\/button>/);
+    assert.equal(nodes['#course-result-count'].textContent, '0 courses and diplomas');
+
+    nodes['#course-search'].value = 'Second';
+    context.renderCourseDashboard();
+    assert.equal(nodes['#course-result-count'].textContent, '1 course or diploma');
+    assert.match(nodes['#course-results'].innerHTML, /Second course/);
+    clickSubject('GIS');
+    assert.equal(nodes['#course-result-count'].textContent, '0 courses and diplomas');
+    nodes['#clear-course-subjects'].listeners.click();
+    assert.equal(nodes['#course-result-count'].textContent, '1 course or diploma');
+    assert.equal(nodes['#clear-course-subjects'].disabled, true);
+});
+
+test('subjects without recorded hours remain selectable', () => {
+    const { context, nodes } = createContext();
+    context.cvInformation.education[0].higher_education[0].courses.push(context.createSpanishCv({
+        course_type: 'course', name: { spanish: 'Biología', english: 'Biology' },
+        subject: { spanish: ['Ciencia'], english: ['Science'] }, institution: 'Institute',
+        date: '2023-02', date_label: { spanish: 'Finalización', english: 'Completion' },
+        hours: null, hour_type: null, duration: null, description: null
+    }));
+    context.initializeCourseDashboard();
+    assert.match(nodes['#course-chart'].innerHTML, /data-course-subject="Ciencia" aria-pressed="false">Ciencia<\/button>[\s\S]*?Sin horas registradas/);
+    const button = { getAttribute: () => 'Ciencia', focus() {} };
+    nodes['#course-chart'].querySelectorAll = () => [button];
+    nodes['#course-chart'].listeners.click({ target: { closest: () => button } });
+    assert.equal(nodes['#course-result-count'].textContent, '1 curso o diplomado');
+    assert.equal(nodes['#course-result-hours'].textContent, 'Horas no indicadas · 1 sin horas indicadas');
+    assert.match(nodes['#course-results'].innerHTML, /Biología/);
 });
 
 test('year timeline combines with other filters and resets to all years', () => {
@@ -136,22 +236,22 @@ test('year timeline combines with other filters and resets to all years', () => 
     assert.doesNotMatch(nodes['#course-results'].innerHTML, /Sin horas/);
 
     context.selectedCourseType = 'diploma';
-    context.selectedCourseSubject = 'GIS';
+    context.selectedCourseSubjects.add('GIS');
     nodes['#course-search'].value = 'Second';
     context.renderCourseDashboard();
-    assert.equal(nodes['#course-result-count'].textContent, '1 diplomado · 2022 · GIS');
+    assert.equal(nodes['#course-result-count'].textContent, '1 diplomado · 2022');
     assert.equal(nodes['#course-result-hours'].textContent, '60 horas registradas');
     assert.match(nodes['#course-chart'].innerHTML, /60 horas/);
     assert.match(nodes['#course-results'].innerHTML, /Segundo curso/);
 
     clickYear('2023');
-    assert.equal(nodes['#course-result-count'].textContent, '1 diplomado · 2022–2023 · GIS');
+    assert.equal(nodes['#course-result-count'].textContent, '1 diplomado · 2022–2023');
     clickYear('2023');
     assert.match(nodes['#course-results'].innerHTML, /No hay cursos ni diplomados/);
-    assert.match(nodes['#course-chart'].innerHTML, /No hay horas registradas/);
+    assert.match(nodes['#course-chart'].innerHTML, /Sin horas registradas/);
     assert.equal(nodes['#course-result-hours'].textContent, '0 horas registradas');
     clickYear('');
-    assert.equal(nodes['#course-result-count'].textContent, '1 diplomado · GIS');
+    assert.equal(nodes['#course-result-count'].textContent, '1 diplomado');
     assert.equal(buttons[0].getAttribute('aria-pressed'), 'true');
 });
 
