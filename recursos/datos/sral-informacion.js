@@ -98,7 +98,7 @@ var information = {
                                 spanish: ["Programación", "Base de Datos", "GIS"], 
                                 english: ["Programming", "Database", "GIS"] 
                             },
-                            institution: "Geomática Ambiental",
+                            institution: "CAEG",
                             start: "2026-09-01",
                             end: "2026-12-31",
                             date: "2026-12-31",
