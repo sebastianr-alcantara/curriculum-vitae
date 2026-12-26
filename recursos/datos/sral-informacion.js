@@ -91,18 +91,18 @@ var information = {
                             id: 12,
                             course_type: "course",
                             name: { 
-                                spanish: "Análisis Espacial y Administración de Base de Datos Espaciales con PostgreSQL y QGIS", 
-                                english: "Spatial Analysis and Management of Spatial Databases with PostgreSQL and QGIS" 
+                                spanish: "Experto en Administración de Geodatabases y Análisis Espacial con PostGIS", 
+                                english: "Expert in Geodatabase Administration and Spatial Analysis with PostGIS" 
                             },
                             subject: { 
-                                spanish: ["Programación", "Base de Datos", "GIS"], 
-                                english: ["Programming", "Database", "GIS"] 
+                                spanish: ["Administración de geodatabases", "Análisis espacial", "PostGIS"], 
+                                english: ["Geodatabase administration", "Spatial analysis", "PostGIS"] 
                             },
                             institution: "CAEG",
                             start: "2026-09-01",
-                            end: "2026-12-31",
-                            date: "2026-12-31",
-                            date_label: { spanish: "Finalización", english: "Completion" },
+                            end: "2026-09-30",
+                            date: "2026-10-01",
+                            date_label: { spanish: "Fecha del certificado", english: "Certificate date" },
                             hours: 100,
                             hour_type: { spanish: "lectivas", english: "instructional" },
                             duration: null,

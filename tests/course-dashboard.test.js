@@ -76,6 +76,20 @@ test('all course and diploma subjects are matching bilingual arrays', () => {
     });
 });
 
+test('CAEG PostGIS course matches the issued certificate', () => {
+    const { context } = createContext();
+    const studies = context.information.education.flatMap(education => education.higher_education);
+    const courses = studies.flatMap(study => study.courses);
+    const course = courses.find(candidate => candidate.id === 12);
+
+    assert.equal(course.name.spanish, "Experto en Administración de Geodatabases y Análisis Espacial con PostGIS");
+    assert.equal(course.institution, "CAEG");
+    assert.equal(course.start, "2026-09-01");
+    assert.equal(course.end, "2026-09-30");
+    assert.equal(course.date, "2026-10-01");
+    assert.equal(course.hours, 100);
+});
+
 test('bars aggregate courses once per subject and exclude unknown hours', () => {
     const { context, nodes } = createContext();
     context.renderCourseDashboard();
