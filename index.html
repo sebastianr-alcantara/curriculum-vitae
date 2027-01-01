@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="styles/light-mode.css">
     <link rel="stylesheet" href="styles/dark-mode.css">
     <link rel="stylesheet" href="styles/typography.css">
+    <link rel="stylesheet" href="styles/ats.css">
 </head>
 <body>
     <div id="contenedor" class="contenedor">
@@ -213,6 +214,68 @@
                     </form>
                 </dialog>
             </section>
+            <section id="sec-ats" class="section" state="deactivated" role="region" aria-labelledby="ats-section-title" aria-hidden="true" tabindex="0">
+                <div class="ats-actions">
+                    <h2 id="ats-section-title" data-english="ATS CV">CV para ATS</h2>
+                    <button id="ats-print" type="button" data-english="Print or save as PDF">Imprimir o guardar como PDF</button>
+                </div>
+                <fieldset class="ats-options">
+                    <legend data-english="Information to include">Información a incluir</legend>
+                    <div class="ats-option-list">
+                        <label><input type="checkbox" aria-controls="ats-section-contact" checked> <span data-english="Contact details">Datos de contacto</span></label>
+                        <label><input type="checkbox" aria-controls="ats-section-summary" checked> <span data-english="Professional summary">Resumen profesional</span></label>
+                        <label><input type="checkbox" aria-controls="ats-section-experience" checked> <span data-english="Professional experience">Experiencia profesional</span></label>
+                        <label><input type="checkbox" aria-controls="ats-section-education" checked> <span data-english="Higher education">Educación superior</span></label>
+                        <label><input type="checkbox" aria-controls="ats-section-courses" checked> <span data-english="Courses and diplomas">Cursos y diplomados</span></label>
+                        <label><input type="checkbox" aria-controls="ats-section-skills" checked> <span data-english="Skills">Competencias</span></label>
+                        <label><input type="checkbox" aria-controls="ats-section-certifications" checked> <span data-english="Certifications">Certificaciones</span></label>
+                        <label><input type="checkbox" aria-controls="ats-section-languages" checked> <span data-english="Languages">Idiomas</span></label>
+                        <label><input type="checkbox" aria-controls="ats-section-achievements" checked> <span data-english="Achievements">Logros</span></label>
+                    </div>
+                </fieldset>
+                <div class="ats-cv">
+                    <div class="ats-header">
+                        <h1>Sebastián Alcántara</h1>
+                        <p data-english="Geographical Engineer">Ingeniero Geógrafo</p>
+                        <div id="ats-section-contact">
+                            <p><span data-english="Lima, Peru">Lima, Perú</span> | <a href="mailto:sebastianr.alcantara@gmail.com">sebastianr.alcantara@gmail.com</a></p>
+                            <p><a href="https://linkedin.com/in/sebastianr-alcantara">linkedin.com/in/sebastianr-alcantara</a> | <a href="https://github.com/sebastianr-alcantara">github.com/sebastianr-alcantara</a></p>
+                        </div>
+                    </div>
+                    <section id="ats-section-summary">
+                        <h2 data-english="Professional summary">Resumen profesional</h2>
+                        <div id="ats-summary"></div>
+                    </section>
+                    <section id="ats-section-experience">
+                        <h2 data-english="Professional experience">Experiencia profesional</h2>
+                        <div id="ats-experience"></div>
+                    </section>
+                    <section id="ats-section-education">
+                        <h2 data-english="Higher education">Educación superior</h2>
+                        <div id="ats-education"></div>
+                    </section>
+                    <section id="ats-section-courses">
+                        <h2 data-english="Courses and diplomas">Cursos y diplomados</h2>
+                        <div id="ats-courses"></div>
+                    </section>
+                    <section id="ats-section-skills">
+                        <h2 data-english="Skills">Competencias</h2>
+                        <div id="ats-skills"></div>
+                    </section>
+                    <section id="ats-section-certifications">
+                        <h2 data-english="Certifications">Certificaciones</h2>
+                        <div id="ats-certifications"></div>
+                    </section>
+                    <section id="ats-section-languages">
+                        <h2 data-english="Languages">Idiomas</h2>
+                        <div id="ats-languages"></div>
+                    </section>
+                    <section id="ats-section-achievements">
+                        <h2 data-english="Achievements">Logros</h2>
+                        <div id="ats-achievements"></div>
+                    </section>
+                </div>
+            </section>
         </main>
         <dialog id="profile-photo-dialog" aria-label="Foto de Sebastián Alcántara ampliada" data-english-aria-label="Enlarged photo of Sebastián Alcántara">
             <img src="recursos/imagenes/profile-photo.png" alt="Foto de Sebastián Alcántara" data-english-alt="Photo of Sebastián Alcántara">
@@ -223,6 +286,7 @@
         <nav class="footer" aria-label="Secciones del currículum" data-english-aria-label="CV sections">
             <button id="btn-summary" type="button" aria-controls="sec-summary" aria-pressed="true" state="activated" data-english="Summary">Resumen</button>
             <button id="btn-journey" type="button" aria-controls="sec-journey" aria-pressed="false" state="deactivated" data-english="My journey">Mi trayectoria</button>
+            <button id="btn-ats" type="button" aria-controls="sec-ats" aria-pressed="false" state="deactivated" data-english="ATS CV">CV para ATS</button>
         </nav>
     </div>
     <!-- Datos -->
@@ -235,6 +299,7 @@
     <script src="scripts/dates.js"></script>
     <script src="scripts/dashboard.js"></script>
     <script src="scripts/timeline.js"></script>
+    <script src="scripts/ats.js"></script>
     <script src="index.js"></script>
 </body>
 </html>

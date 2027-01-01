@@ -105,6 +105,7 @@ function initializePreferences() {
             }
         });
         document.querySelector('.about-me').innerHTML = getProfessionalSummary();
+        renderAtsCv();
         document.querySelectorAll('#experience-sector option').forEach(function(option) {
             if (option.value) {
                 option.textContent = translate(option.value);

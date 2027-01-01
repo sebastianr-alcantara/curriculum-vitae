@@ -48,6 +48,7 @@ function getList(value) {
 
 // Keep navigation state and section accessibility in sync.
 function changeSectionView(buttonIDSelected, sectionIDSelected) {
+    document.body.classList.toggle('ats-active', sectionIDSelected === 'sec-ats');
     // Activamos y desactivamos los botones
     const buttons = document.querySelectorAll('.footer button');
     buttons.forEach(btn => {
@@ -79,6 +80,7 @@ function changeSectionView(buttonIDSelected, sectionIDSelected) {
 // Initialize the static-page components after their DOM elements exist.
 document.addEventListener('DOMContentLoaded', () => {
     initializePreferences();
+    initializeAts();
     const headerToggle = document.querySelector('.header-toggle');
     headerToggle.addEventListener('click', function() {
         const expanded = headerToggle.getAttribute('aria-expanded') === 'true';

@@ -32,7 +32,7 @@ var information = {
         }
     ],
 
-    // Education includes undergraduate study, mobility, courses, and postgraduate study.
+    // Education includes undergraduate study, mobility, and courses.
     education: [
         {
             school_education: [
@@ -336,19 +336,7 @@ var information = {
                             duration: null,
                             description: null
                         }
-                    ],
-
-                    postgraduated: {
-                        id: 1,
-                        state: { spanish: 'En planificación', english: "Planned" },
-                        level: { spanish: 'Maestría', english: "Master's degree" },
-                        university: 'Edinburgh University',
-                        specialization: { spanish: 'Geo-Information Science and Earth Observation', english: "Geo-Information Science and Earth Observation" },
-                        start: null,
-                        end: null,
-                        title: null,
-                        thesys: null
-                    }
+                    ]
                 }
             ]
         }

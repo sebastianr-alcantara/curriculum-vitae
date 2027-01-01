@@ -288,17 +288,19 @@ function buildJourneyEntries() {
             });
         }
 
-        entries.push({
-            type: 'education',
-            start: postgraduate.start,
-            title: getCvField(postgraduate, 'level') + ' · ' + getCvField(postgraduate, 'specialization'),
-            career: getCvField(postgraduate, 'specialization'),
-            level: getCvField(postgraduate, 'level'),
-            organization: postgraduate.university,
-            description: getCvField(postgraduate, 'state'),
-            planned: !postgraduate.start,
-            tags: [localize('Próximo paso', 'Next step')]
-        });
+        if (postgraduate) {
+            entries.push({
+                type: 'education',
+                start: postgraduate.start,
+                title: getCvField(postgraduate, 'level') + ' · ' + getCvField(postgraduate, 'specialization'),
+                career: getCvField(postgraduate, 'specialization'),
+                level: getCvField(postgraduate, 'level'),
+                organization: postgraduate.university,
+                description: getCvField(postgraduate, 'state'),
+                planned: !postgraduate.start,
+                tags: [localize('Próximo paso', 'Next step')]
+            });
+        }
         undergraduate.academic_mobility.forEach(function(mobility) {
             entries.push({
                 type: 'education',
